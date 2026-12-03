@@ -1,0 +1,70 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - "*.qmd"
+    - "weeks/*.qmd"
+    - "labs/*.qmd"
+  resources:
+    - "archive/2025/**"
+    - "data_and_codes/**"
+    - "resources/**"
+
+execute:
+  freeze: auto
+
+website:
+  title: "EDPY 507"
+  site-url: "https://www.okanbulut.com/edpy507/"
+  description: "Measurement Theory I, University of Alberta, Winter 2027"
+  favicon: figures/sticker.png
+  page-navigation: true
+  navbar:
+    background: "#14284B"
+    foreground: "#FFFFFF"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: schedule.qmd
+        text: Schedule
+      - text: Lectures
+        menu:
+          - weeks/week-01.qmd
+          - weeks/week-02.qmd
+          - weeks/week-03.qmd
+          - weeks/week-04.qmd
+          - weeks/week-05.qmd
+          - weeks/week-06.qmd
+          - weeks/week-07.qmd
+          - weeks/week-08.qmd
+          - weeks/week-09.qmd
+          - weeks/week-10.qmd
+      - text: Labs
+        menu:
+          - labs/index.qmd
+          - labs/ctt.qmd
+          - labs/irt.qmd
+      - href: getting-started.qmd
+        text: Getting started
+      - href: resources.qmd
+        text: Resources
+    right:
+      - icon: github
+        href: https://github.com/okanbulut/edpy507
+        aria-label: GitHub
+  page-footer:
+    background: "#F4F8FC"
+    left: "EDPY 507, Measurement Theory I · University of Alberta"
+    right: "Analyses run with [mirtverse](https://www.okanbulut.com/mirtverse/) · [Winter 2025 archive](archive/2025/index.html)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme.scss]
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github
+    fig-align: center
+    fig-width: 7
+    fig-height: 4.5

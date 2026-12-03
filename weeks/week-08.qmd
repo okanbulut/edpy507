@@ -1,0 +1,38 @@
+---
+title: "8. Test Fairness, DIF and Bias"
+---
+
+::: {.week-meta}
+<span>Week 8</span><span>March 17</span>
+:::
+
+::: {.idea}
+**The big idea.** A fair item works the same way for everyone at the same trait level. Differential item functioning (DIF) compares groups matched on the trait. It is different from impact (real group differences) and is only a flag: Content experts decide whether an item is biased.
+:::
+
+## Topics
+
+- Fairness in the Standards: Fairness in treatment, access and interpretation
+- Impact, DIF and bias
+- Mantel-Haenszel and the ETS A, B and C classes
+- Logistic regression DIF: Uniform and non-uniform
+- IRT-based DIF and purifying the anchor
+- From a statistical flag to an expert review
+
+## Readings
+
+- The textbook chapters for this week are listed on Canvas.
+- [Book chapter 9: Differential item functioning and fairness](https://www.okanbulut.com/mirtverse/book/dif.html)
+
+## Lab
+
+In `launch_ctt()`, run the Fairness step on the NFC data (women and men). Then run IRT-based DIF on the same items in the workbench.
+
+::: {.callout-tip}
+## Try this
+Run Mantel-Haenszel and logistic regression on the same 0/1 items. Do they flag the same items? Look at the curves of one flagged item: Do the lines cross?
+:::
+
+::: {.callout-note appearance="simple"}
+**The validity question this week:** Do the scores mean the same thing for every group?
+:::

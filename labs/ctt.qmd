@@ -1,0 +1,170 @@
+---
+title: "Lab: Classical test theory"
+subtitle: "Weeks 2, 3 and 8 · Need for Cognition data"
+aliases:
+  - ../ctt.html
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(comment = "#>", collapse = TRUE)
+```
+
+This lab runs a complete classical test theory (CTT) analysis. Every result here can also be produced by clicking through `launch_ctt()`, which shows the same code in its "Show me the R code" panels.
+
+```{r}
+library(mirtverse)
+```
+
+## The data
+
+The Need for Cognition (NFC) scale measures the tendency to engage in and enjoy effortful thinking. The data come from 1,209 adults in Germany who answered the 16-item German NFC scale on a 7-point scale, together with three criterion measures: Action orientation, effortful control and self-control (Grass et al., 2019). The data ship with mirtverse as `nfc`.
+
+```{r}
+head(nfc[, 1:10])
+```
+
+Ten items are worded against the trait ("I only think as hard as I have to") and must be reversed before scoring. `nfc_key` marks them with `-1`. `ctt_data()` collects the items, reverses the right ones and keeps the criteria and groups for later steps:
+
+```{r}
+x <- ctt_data(nfc, items = sprintf("nfc%02d", 1:16), reverse = nfc_key,
+              criteria = c("action_orientation", "effortful_control", "self_control"),
+              groups = "sex")
+x
+```
+
+## Explore the answers
+
+Look before you compute: Did people use the whole scale, and do some items pile up at one end?
+
+```{r}
+#| fig-height: 5.5
+d <- ctt_describe(x)
+d
+gg_responses(d)
+```
+
+## Do the items go together?
+
+Items that measure one trait should correlate positively. For rating scales, polychoric correlations estimate the correlation between the continuous traits behind the answers. Before reversing, the negatively worded items stand out in red:
+
+```{r}
+#| fig-height: 6.5
+gg_cormat(ctt_data(nfc, items = sprintf("nfc%02d", 1:16)))
+```
+
+After reversing, every correlation is positive:
+
+```{r}
+r <- ctt_cor(x)
+interpret(r)
+```
+
+## Item analysis
+
+```{r}
+it <- ctt_items(x)
+it
+```
+
+**Difficulty** is the proportion correct for 0/1 items and the mean on a 0 to 1 scale for rating items. **Discrimination** is the item-rest correlation (`rir`): Do people who score high on the other items also score high on this one? Many authors look twice at items below .20. `uli` compares the top and bottom 27% of people, and `alpha_if_dropped` shows alpha without the item.
+
+```{r}
+gg_dd(it)
+interpret(it)
+```
+
+### Multiple-choice items and distractors
+
+For multiple-choice items, give the answer key. The items are scored 0/1 and the raw answers are kept for the distractor analysis. The SAT12 data from mirt has 32 science items; 8 means no answer.
+
+```{r}
+sat_key <- c(1, 4, 5, 2, 3, 1, 2, 1, 3, 1, 2, 4, 2, 1, 5, 3, 4, 4, 1, 4, 3, 3, 4,
+             1, 3, 5, 1, 3, 1, 5, 4, 5)
+s <- ctt_items(ctt_data(SAT12, key = sat_key, missing = 8))
+gg_distractors(s, "Item.1")
+```
+
+The key should attract more of the upper group than the lower group; each distractor should do the opposite.
+
+## Reliability {#reliability}
+
+```{r}
+rel <- ctt_reliability(x)
+rel
+interpret(rel)
+```
+
+The standard error of measurement turns reliability into score points. A person with a total of 80 most likely has a true score in this band:
+
+```{r}
+score_band(rel, 80)
+```
+
+## Split-half reliability and the Spearman-Brown formula
+
+Split the test in two, correlate the half scores, and step the correlation up to the full length with 2r / (1 + r):
+
+```{r}
+split_half(x)                         # odd versus even items
+split_half(x, "random", seed = 2022)  # one random split
+```
+
+Every split gives a slightly different answer. Coefficient alpha is close to their mean:
+
+```{r}
+gg_splits(split_half(x, "all", seed = 1))
+```
+
+The Spearman-Brown formula also predicts reliability for a shorter or longer test, and the length needed for a target:
+
+```{r}
+spearman_brown(rel$alpha, k = 0.5, items = 16)
+spearman_brown(rel$alpha, target = 0.90, items = 16)
+gg_prophecy(rel$alpha, items = 16, target = 0.90)
+```
+
+## Criterion-related validity
+
+The NFC score should relate to self-control and action orientation (Grass et al., 2019). With the reliabilities of the criteria, the correlations can be corrected for attenuation:
+
+```{r}
+v <- ctt_validity(x, rel_criteria = c(0.791, 0.817, 0.783))
+v
+gg_validity(v, "action_orientation")
+```
+
+The item validity index shows which items carry the link to a criterion:
+
+```{r}
+#| fig-height: 5
+gg_validity(v, "action_orientation", type = "ivi")
+```
+
+## Fairness: DIF (Week 8)
+
+Do women and men with the same total score answer each item the same way? For rating items, logistic regression compares an ordinal model with and without the group:
+
+```{r}
+dif_sex <- ctt_dif(x, group = "sex", method = "logistic")
+interpret(dif_sex)
+gg_dif(dif_sex)
+```
+
+For 0/1 items, `method = "MH"` runs the Mantel-Haenszel test with the ETS A, B and C classes.
+
+## Save a report
+
+`ctt_report()` writes the whole analysis to one HTML page:
+
+```{r}
+#| eval: false
+ctt_report(x, "nfc-report.html")
+```
+
+## Reference
+
+Grass, J., Krieger, F., Paulus, P., Greiff, S., Strobel, A., & Strobel, A. (2019). Thinking in action: Need for Cognition predicts self-control together with action orientation. *PLOS ONE, 14*(8), e0220282. <https://doi.org/10.1371/journal.pone.0220282>. Data: <https://osf.io/wn8xm/>.

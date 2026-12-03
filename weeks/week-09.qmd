@@ -1,0 +1,39 @@
+---
+title: "9. Modern Test Administration"
+---
+
+::: {.week-meta}
+<span>Week 9</span><span>March 24</span>
+:::
+
+::: {.idea}
+**The big idea.** Tests are now delivered on screens, often adaptively, sometimes at home, and sometimes scored by machines. Each change can improve measurement and each brings new threats to validity, security and fairness.
+:::
+
+## Topics
+
+- Computerized adaptive testing (CAT) and multistage testing
+- Item banks, exposure control and test security
+- Remote proctoring: Benefits, privacy and fairness concerns
+- Process data and response times
+- Automated scoring of written answers and how to check it
+- Accessibility, universal design and accommodations
+
+## Readings
+
+- The textbook chapters for this week are listed on Canvas.
+- [Book chapter 11: Item banks, test assembly and adaptive testing](https://www.okanbulut.com/mirtverse/book/banks-cat.html)
+- [Book chapter 16: Automated scoring](https://www.okanbulut.com/mirtverse/book/auto-scoring.html)
+
+## Lab
+
+Follow Example 2 of book chapter 11 to build a short adaptive test, then repeat it with the SAPA item parameters from the [IRT lab](../labs/irt.qmd) and compare the adaptive scores with the full-test scores.
+
+::: {.callout-tip}
+## Try this
+How many items does the adaptive test need to match the precision of the full 16-item test? What would you lose by stopping earlier?
+:::
+
+::: {.callout-note appearance="simple"}
+**The validity question this week:** Do delivery and scoring choices change what the scores mean?
+:::

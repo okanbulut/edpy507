@@ -1,0 +1,38 @@
+---
+title: "1. Introduction to Measurement Theory"
+---
+
+::: {.week-meta}
+<span>Week 1</span><span>January 6</span>
+:::
+
+::: {.idea}
+**The big idea.** Measurement turns observations into numbers that support a decision. Validity is the degree to which evidence and theory support the interpretations and uses of those numbers. Every week of this course adds one kind of evidence to that argument.
+:::
+
+## Topics
+
+- What we measure: Constructs, indicators and scales of measurement
+- Tests, scores and decisions: Norm-referenced and criterion-referenced interpretations
+- Validity as an argument: Interpretation and use, and the five sources of evidence
+- The Standards for Educational and Psychological Testing
+- Two test theories, one goal: A first look at CTT and IRT
+- Setting up R, RStudio and mirtverse
+
+## Readings
+
+- The textbook chapters for this week are listed on Canvas.
+- [Book chapter 1: Measurement, scoring and classical item analysis](https://www.okanbulut.com/mirtverse/book/measurement.html)
+
+## Lab
+
+Install R, RStudio and mirtverse, then run the setup check on the [Getting started](../getting-started.qmd) page. Open the CTT app with `launch_ctt()` and click through the welcome page and the example data.
+
+::: {.callout-tip}
+## Try this
+Pick a test you know well (a driving test, a course exam, a depression screener). Write one sentence on what its scores are used for, and list two kinds of evidence you would want before trusting that use.
+:::
+
+::: {.callout-note appearance="simple"}
+**The validity question this week:** What is the intended interpretation and use of the scores?
+:::

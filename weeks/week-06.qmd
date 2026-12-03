@@ -1,0 +1,38 @@
+---
+title: "6. Scaling Using IRT; Item Analysis, Part II"
+---
+
+::: {.week-meta}
+<span>Week 6</span><span>February 24</span>
+:::
+
+::: {.idea}
+**The big idea.** IRT scores come with their own precision: The standard error changes along the scale. Test information tells you where the test measures well, and response times add evidence about how people answered.
+:::
+
+## Topics
+
+- Ability estimation: ML, MAP, EAP and sum-score EAP
+- Conditional standard errors and the test information function
+- IRT reliability (empirical and marginal) next to alpha
+- Score scales and score reporting
+- Response times as extra evidence: Rapid guessing and effort
+
+## Readings
+
+- The textbook chapters for this week are listed on Canvas.
+- [Book chapter 6: Information, precision and reliability](https://www.okanbulut.com/mirtverse/book/information.html)
+- [Book chapter 7: Scoring people](https://www.okanbulut.com/mirtverse/book/scoring.html)
+
+## Lab
+
+Finish the [IRT lab](../labs/irt.qmd) (scores and reliability). In the workbench, open the Scores tab, and try the Response times tab with the simulated example.
+
+::: {.callout-tip}
+## Try this
+For the SAPA test, where on the ability scale is the standard error smallest? Who would this test serve best, and who least?
+:::
+
+::: {.callout-note appearance="simple"}
+**The validity question this week:** How precise are the scores, and for whom?
+:::

@@ -1,0 +1,40 @@
+---
+title: "5. Scaling Using IRT; Item Analysis, Part I"
+---
+
+::: {.week-meta}
+<span>Week 5</span><span>February 10</span>
+:::
+
+::: {.idea}
+**The big idea.** Once a model is fitted, each item gets a health check: Does it fit, does it measure the same trait as the others, and where on the scale does it give information? The Wright map shows items and people on one line.
+:::
+
+## Topics
+
+- Item parameters and their interpretation
+- Item fit (S-X2, RMSEA) and person fit
+- Dimensionality and local dependence (Q3)
+- Item and test information
+- The Wright map
+- Polytomous models: GRM and PCM
+
+## Readings
+
+- The textbook chapters for this week are listed on Canvas.
+- [Book chapter 4: Dimensionality and local independence](https://www.okanbulut.com/mirtverse/book/dimensionality.html)
+- [Book chapter 5: Item fit, person fit and item quality](https://www.okanbulut.com/mirtverse/book/fit.html)
+- [Book chapter 8: Polytomous items](https://www.okanbulut.com/mirtverse/book/polytomous.html)
+
+## Lab
+
+Work through sections 1 to 4 of the [IRT lab](../labs/irt.qmd). In the workbench, open the item health cards and read `interpret()` for your model.
+
+::: {.callout-tip}
+## Try this
+Find the SAPA item with the worst fit. Look at its item characteristic curve against the observed proportions. What does the misfit look like?
+:::
+
+::: {.callout-note appearance="simple"}
+**The validity question this week:** Does each item measure the intended trait, for everyone?
+:::

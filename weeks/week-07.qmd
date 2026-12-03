@@ -1,0 +1,39 @@
+---
+title: "7. Item and Test Development"
+---
+
+::: {.week-meta}
+<span>Week 7</span><span>March 3</span><span>Pre-recorded</span><span class="due">Due: Assignment I (10%)</span>
+:::
+
+::: {.idea}
+**The big idea.** Good items start with a clear purpose and a blueprint. Writing, reviewing and field testing items is where most validity evidence about content is built, and where the newest tools, including AI item generators, need the most scrutiny.
+:::
+
+## Topics
+
+- Test purpose, construct definition and the test blueprint
+- Item formats and item-writing guidelines
+- Item review: Content, bias and sensitivity, and accessibility
+- Field testing and the item analysis loop
+- AI-generated items: A critical look at what they get wrong and why every item needs human review
+- Assembling forms from an item bank
+
+## Readings
+
+- The textbook chapters for this week are listed on Canvas.
+- [Book chapter 15: Generating items](https://www.okanbulut.com/mirtverse/book/aig.html)
+- [Article: The assessment pipeline](https://www.okanbulut.com/mirtverse/articles/assessment-pipeline.html)
+
+## Lab
+
+This week's lecture is pre-recorded. Review the example AI-generated items posted on Canvas and flag each problem you find, using the item-writing guidelines.
+
+::: {.callout-tip}
+## Try this
+Take one item you flagged and rewrite it so it meets the guidelines. Note which flaws a field test would catch and which only a human review would catch.
+:::
+
+::: {.callout-note appearance="simple"}
+**The validity question this week:** Does the content of the test represent the construct?
+:::
