@@ -162,3 +162,8 @@ table { font-size: .95rem; }
 .sim-reveal summary { font-weight: 700; color: #14284B; cursor: pointer; }
 .sim-reveal ul { margin: 8px 0; }
 .sim-truth { display: flex; flex-wrap: wrap; gap: 8px; }
+
+// Tools line on the class project steps
+.tools { background: #F4F8FC; border-left: 5px solid #1F6FB5; border-radius: .6rem; padding: 10px 16px; margin: .6rem 0 1.4rem; }
+.tools p:last-child { margin-bottom: 0; }
+.tools pre { margin: .5rem 0; }

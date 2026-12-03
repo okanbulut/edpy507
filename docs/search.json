@@ -599,70 +599,70 @@
     "href": "labs/project.html#step-1",
     "title": "Build a test together",
     "section": "Step 1: Choose a construct and a use",
-    "text": "Step 1: Choose a construct and a use\nPick something your group knows well and can write items for, such as statistics anxiety, reading graphs, or knowing the rules of a sport. Write one paragraph that names the construct, the people who will take the test and the decision the scores will support. Validity link: Every later step is judged against this use."
+    "text": "Step 1: Choose a construct and a use\nPick something your group knows well and can write items for, such as statistics anxiety, reading graphs, or knowing the rules of a sport. Write one paragraph that names the construct, the people who will take the test and the decision the scores will support. Validity link: Every later step is judged against this use.\n\nTools: None needed: This step is writing. Keep the paragraph, because Steps 7, 8 and 10 come back to it. (Later in the course, validity_argument() lays out the claims and the evidence for a use like yours.)"
   },
   {
     "objectID": "labs/project.html#step-2",
     "href": "labs/project.html#step-2",
     "title": "Build a test together",
     "section": "Step 2: Plan the length",
-    "text": "Step 2: Plan the length\nDecide how reliable the scores must be for your use (Lecture 2 has rules of thumb). Assume your first items will reach an alpha of about .60 with 8 items, and use the Spearman-Brown formula (spearman_brown(0.60, target = ..., items = 8)) to find how many items you need. Is that number realistic for your test takers?"
+    "text": "Step 2: Plan the length\nDecide how reliable the scores must be for your use (Lecture 2 has rules of thumb). Assume your first items will reach an alpha of about .60 with 8 items, and use the Spearman-Brown formula (spearman_brown(0.60, target = ..., items = 8)) to find how many items you need. Is that number realistic for your test takers?\n\nTools: spearman_brown(0.60, target = 0.80, items = 8) gives the length you need, and gg_prophecy(0.60, items = 8, target = 0.80) draws reliability against test length. The Split-half step of launch_ctt() shows the same formula on real data."
   },
   {
     "objectID": "labs/project.html#step-3",
     "href": "labs/project.html#step-3",
     "title": "Build a test together",
     "section": "Step 3: Write and try eight items",
-    "text": "Step 3: Write and try eight items\nWrite eight right/wrong or rating items. In class, classmates answer every group’s items on paper or a Canvas survey, without names. Load your responses into launch_ctt() and look at difficulty, item-rest correlations and alpha. Which item would you fix first, and why are these statistics shaky with so few people? Then simulate 500 people for the same eight items and compare."
+    "text": "Step 3: Write and try eight items\nWrite eight right/wrong or rating items. In class, classmates answer every group’s items on paper or a Canvas survey, without names. Load your responses into launch_ctt() and look at difficulty, item-rest correlations and alpha. Which item would you fix first, and why are these statistics shaky with so few people? Then simulate 500 people for the same eight items and compare.\n\nTools: launch_ctt(): Load your file in Your data, then read Item analysis and Reliability. In code:\nresp &lt;- read.csv(\"our-items.csv\")\nitems &lt;- grep(\"^item\", names(resp), value = TRUE)\nd &lt;- ctt_data(resp, items = items)\nctt_items(d)        # difficulty, item-rest correlations, alpha if dropped\nctt_reliability(d)  # alpha, omega and the SEM"
   },
   {
     "objectID": "labs/project.html#step-4",
     "href": "labs/project.html#step-4",
     "title": "Build a test together",
     "section": "Step 4: Pick a model",
-    "text": "Step 4: Pick a model\nYour class data are too small for IRT, so simulate 1,000 people for your items, or use a course dataset with the same kind of items (numeracy for right/wrong items, NFC for rating items). Run select_model() and decide whether a Rasch or a 2PL model would suit a test like yours. With simulated data, check whether it picks the model you simulated. What would you gain or lose with each?"
+    "text": "Step 4: Pick a model\nYour class data are too small for IRT, so simulate 1,000 people for your items, or use a course dataset with the same kind of items (numeracy for right/wrong items, NFC for rating items). Run select_model() and decide whether a Rasch or a 2PL model would suit a test like yours. With simulated data, check whether it picks the model you simulated. What would you gain or lose with each?\n\nTools: select_model(resp[items]) fits the Rasch, 2PL and 3PL models and explains which one fits best. In launch_workbench(), the same comparison is in the 3. Model tab."
   },
   {
     "objectID": "labs/project.html#step-5",
     "href": "labs/project.html#step-5",
     "title": "Build a test together",
     "section": "Step 5: Check the assumptions",
-    "text": "Step 5: Check the assumptions\nRead your eight items again and list pairs that might depend on each other beyond the trait, such as two items on the same graph or one item that gives away another. How would you find out with data (Q3), and how would you fix the pair? Simulated Realistic data sometimes hide such a pair: Can you find it before you open the answer?"
+    "text": "Step 5: Check the assumptions\nRead your eight items again and list pairs that might depend on each other beyond the trait, such as two items on the same graph or one item that gives away another. How would you find out with data (Q3), and how would you fix the pair? Simulated Realistic data sometimes hide such a pair: Can you find it before you open the answer?\n\nTools: Fit a model to a simulated file and draw the Q3 heatmap:\nm &lt;- mirt::mirt(resp[items], 1, \"2PL\")\ngg_q3(m)   # pairs well above the average Q3 are marked"
   },
   {
     "objectID": "labs/project.html#step-6",
     "href": "labs/project.html#step-6",
     "title": "Build a test together",
     "section": "Step 6: Decide where the test should measure best",
-    "text": "Step 6: Decide where the test should measure best\nFrom your use in Step 1, decide which trait levels matter most. A screening test needs precision near the cut; a placement test needs it everywhere. Use the item curve explorable to sketch which item difficulties you would add."
+    "text": "Step 6: Decide where the test should measure best\nFrom your use in Step 1, decide which trait levels matter most. A screening test needs precision near the cut; a placement test needs it everywhere. Use the item curve explorable to sketch which item difficulties you would add.\n\nTools: gg_info(m) draws the test information and the standard error across the trait scale, and gg_info(m, type = \"items\") shows which items do the work where. The item curve explorable needs no R at all."
   },
   {
     "objectID": "labs/project.html#step-7",
     "href": "labs/project.html#step-7",
     "title": "Build a test together",
     "section": "Step 7: Review and revise",
-    "text": "Step 7: Review and revise\nWrite a blueprint (content areas and how many items each) and check every item against the item-writing guidelines from Lecture 7. Revise at least three items, and keep the old and new versions side by side."
+    "text": "Step 7: Review and revise\nWrite a blueprint (content areas and how many items each) and check every item against the item-writing guidelines from Lecture 7. Revise at least three items, and keep the old and new versions side by side.\n\nTools: This step is done by hand: A table of content areas and item counts, and the guideline checklist from Lecture 7. Keep the old and new versions of each item in one document so you can see what changed."
   },
   {
     "objectID": "labs/project.html#step-8",
     "href": "labs/project.html#step-8",
     "title": "Build a test together",
     "section": "Step 8: Fairness review",
-    "text": "Step 8: Fairness review\nSwap items with another group. Review their items for content that might work differently for some test takers, such as unfamiliar contexts, idioms or reading load. Then discuss: Which of your concerns could a DIF analysis confirm, and which only a human review would catch? To see DIF in action, simulate two groups, tick DIF for the item you worry about most and check whether the DIF step finds it."
+    "text": "Step 8: Fairness review\nSwap items with another group. Review their items for content that might work differently for some test takers, such as unfamiliar contexts, idioms or reading load. Then discuss: Which of your concerns could a DIF analysis confirm, and which only a human review would catch? To see DIF in action, simulate two groups, tick DIF for the item you worry about most and check whether the DIF step finds it.\n\nTools: The Fairness (DIF) step of launch_ctt(), or ctt_dif(d, group = \"group\", focal = \"B\") in code. For IRT-based DIF, use dif() and gg_dif(). Simulate at least 1,000 people for this step: DIF tests need large groups."
   },
   {
     "objectID": "labs/project.html#step-9",
     "href": "labs/project.html#step-9",
     "title": "Build a test together",
     "section": "Step 9: Make it adaptive",
-    "text": "Step 9: Make it adaptive\nSketch how your test would work as an adaptive test: How many items would the bank need, what content rules would each test follow, and when would it stop (a fixed length or a target standard error)?"
+    "text": "Step 9: Make it adaptive\nSketch how your test would work as an adaptive test: How many items would the bank need, what content rules would each test follow, and when would it stop (a fixed length or a target standard error)?\n\nTools: simulate_cat() runs a make-believe adaptive test on a calibrated item bank (it needs the mirtCAT package: install.packages(\"mirtCAT\")). Simulate 40 items for 1,000 people first, then:\nbank &lt;- read.csv(\"responses-seed507.csv\")\np &lt;- mv_pipeline(\"Our item bank\")\np &lt;- add_responses(p, bank, id = \"id\")\np &lt;- calibrate(p, model = \"2PL\")\np &lt;- simulate_cat(p, n = 500, max_items = 20, min_sem = 0.4)\np                   # average test length and standard error\np$forms$exposure    # how often each item was used\nThe pipeline prints flags as it goes, such as possible miskeys. They are warnings to look at, not errors. Try a different min_sem or max_items: How short can the test get before the standard error grows?"
   },
   {
     "objectID": "labs/project.html#step-10",
     "href": "labs/project.html#step-10",
     "title": "Build a test together",
     "section": "Step 10: Set a cut score",
-    "text": "Step 10: Set a cut score\nClassmates act as your panel. Describe the borderline test taker, then each panelist rates every item on a rating_sheet(). Compute the Angoff cut and look at how much the panelists agree. Then use the cut score explorable to see how many people your cut would misclassify at the reliability you found in Step 3."
+    "text": "Step 10: Set a cut score\nClassmates act as your panel. Describe the borderline test taker, then each panelist rates every item on a rating_sheet(). Compute the Angoff cut and look at how much the panelists agree. Then use the cut score explorable to see how many people your cut would misclassify at the reliability you found in Step 3.\n\nTools: rating_sheet() makes the panel’s rating sheet, and set_standards() turns the ratings into a cut. The 11. Standard setting tab of launch_workbench() does the same by clicking. In code, with p calibrated as in Step 9:\nsheet &lt;- rating_sheet(p, panelists = 5)\nwrite.csv(sheet, \"angoff-sheet.csv\", row.names = FALSE)  # panelists fill in the rating column\nratings &lt;- read.csv(\"angoff-sheet.csv\")\np &lt;- set_standards(p, ratings, method = \"angoff\")\np$standards$panel   # the cut, the panel's spread and its standard error\ngg_standards(p)"
   },
   {
     "objectID": "resources.html",

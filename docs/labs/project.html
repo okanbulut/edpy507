@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -47,7 +82,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2a9b553b7179b9b378681ae2d0e18ca1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7de92525338127360037bff3263356ba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -333,42 +368,93 @@ ul.task-list li input[type="checkbox"] {
 <section id="step-1" class="level2">
 <h2 class="anchored" data-anchor-id="step-1">Step 1: Choose a construct and a use</h2>
 <p>Pick something your group knows well and can write items for, such as statistics anxiety, reading graphs, or knowing the rules of a sport. Write one paragraph that names the construct, the people who will take the test and the decision the scores will support. <strong>Validity link:</strong> Every later step is judged against this use.</p>
+<div class="tools">
+<p><strong>Tools:</strong> None needed: This step is writing. Keep the paragraph, because Steps 7, 8 and 10 come back to it. (Later in the course, <code>validity_argument()</code> lays out the claims and the evidence for a use like yours.)</p>
+</div>
 </section>
 <section id="step-2" class="level2">
 <h2 class="anchored" data-anchor-id="step-2">Step 2: Plan the length</h2>
 <p>Decide how reliable the scores must be for your use (Lecture 2 has rules of thumb). Assume your first items will reach an alpha of about .60 with 8 items, and use the Spearman-Brown formula (<code>spearman_brown(0.60, target = ..., items = 8)</code>) to find how many items you need. Is that number realistic for your test takers?</p>
+<div class="tools">
+<p><strong>Tools:</strong> <code>spearman_brown(0.60, target = 0.80, items = 8)</code> gives the length you need, and <code>gg_prophecy(0.60, items = 8, target = 0.80)</code> draws reliability against test length. The <strong>Split-half</strong> step of <code>launch_ctt()</code> shows the same formula on real data.</p>
+</div>
 </section>
 <section id="step-3" class="level2">
 <h2 class="anchored" data-anchor-id="step-3">Step 3: Write and try eight items</h2>
 <p>Write eight right/wrong or rating items. In class, classmates answer every group’s items on paper or a Canvas survey, without names. Load your responses into <code>launch_ctt()</code> and look at difficulty, item-rest correlations and alpha. Which item would you fix first, and why are these statistics shaky with so few people? Then <a href="../labs/simulate.html">simulate</a> 500 people for the same eight items and compare.</p>
+<div class="tools">
+<p><strong>Tools:</strong> <code>launch_ctt()</code>: Load your file in <strong>Your data</strong>, then read <strong>Item analysis</strong> and <strong>Reliability</strong>. In code:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>resp <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"our-items.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>items <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="st">"^item"</span>, <span class="fu">names</span>(resp), <span class="at">value =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">ctt_data</span>(resp, <span class="at">items =</span> items)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ctt_items</span>(d)        <span class="co"># difficulty, item-rest correlations, alpha if dropped</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ctt_reliability</span>(d)  <span class="co"># alpha, omega and the SEM</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="step-4" class="level2">
 <h2 class="anchored" data-anchor-id="step-4">Step 4: Pick a model</h2>
 <p>Your class data are too small for IRT, so <a href="../labs/simulate.html">simulate</a> 1,000 people for your items, or use a course dataset with the same kind of items (numeracy for right/wrong items, NFC for rating items). Run <code>select_model()</code> and decide whether a Rasch or a 2PL model would suit a test like yours. With simulated data, check whether it picks the model you simulated. What would you gain or lose with each?</p>
+<div class="tools">
+<p><strong>Tools:</strong> <code>select_model(resp[items])</code> fits the Rasch, 2PL and 3PL models and explains which one fits best. In <code>launch_workbench()</code>, the same comparison is in the <strong>3. Model</strong> tab.</p>
+</div>
 </section>
 <section id="step-5" class="level2">
 <h2 class="anchored" data-anchor-id="step-5">Step 5: Check the assumptions</h2>
 <p>Read your eight items again and list pairs that might depend on each other beyond the trait, such as two items on the same graph or one item that gives away another. How would you find out with data (Q3), and how would you fix the pair? Simulated <strong>Realistic</strong> data sometimes hide such a pair: Can you find it before you open the answer?</p>
+<div class="tools">
+<p><strong>Tools:</strong> Fit a model to a <a href="../labs/simulate.html">simulated file</a> and draw the Q3 heatmap:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> mirt<span class="sc">::</span><span class="fu">mirt</span>(resp[items], <span class="dv">1</span>, <span class="st">"2PL"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">gg_q3</span>(m)   <span class="co"># pairs well above the average Q3 are marked</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="step-6" class="level2">
 <h2 class="anchored" data-anchor-id="step-6">Step 6: Decide where the test should measure best</h2>
 <p>From your use in Step 1, decide which trait levels matter most. A screening test needs precision near the cut; a placement test needs it everywhere. Use the <a href="../labs/explore.html#icc">item curve explorable</a> to sketch which item difficulties you would add.</p>
+<div class="tools">
+<p><strong>Tools:</strong> <code>gg_info(m)</code> draws the test information and the standard error across the trait scale, and <code>gg_info(m, type = "items")</code> shows which items do the work where. The <a href="../labs/explore.html#icc">item curve explorable</a> needs no R at all.</p>
+</div>
 </section>
 <section id="step-7" class="level2">
 <h2 class="anchored" data-anchor-id="step-7">Step 7: Review and revise</h2>
 <p>Write a blueprint (content areas and how many items each) and check every item against the item-writing guidelines from Lecture 7. Revise at least three items, and keep the old and new versions side by side.</p>
+<div class="tools">
+<p><strong>Tools:</strong> This step is done by hand: A table of content areas and item counts, and the guideline checklist from Lecture 7. Keep the old and new versions of each item in one document so you can see what changed.</p>
+</div>
 </section>
 <section id="step-8" class="level2">
 <h2 class="anchored" data-anchor-id="step-8">Step 8: Fairness review</h2>
 <p>Swap items with another group. Review their items for content that might work differently for some test takers, such as unfamiliar contexts, idioms or reading load. Then discuss: Which of your concerns could a DIF analysis confirm, and which only a human review would catch? To see DIF in action, <a href="../labs/simulate.html">simulate</a> two groups, tick DIF for the item you worry about most and check whether the DIF step finds it.</p>
+<div class="tools">
+<p><strong>Tools:</strong> The <strong>Fairness (DIF)</strong> step of <code>launch_ctt()</code>, or <code>ctt_dif(d, group = "group", focal = "B")</code> in code. For IRT-based DIF, use <code>dif()</code> and <code>gg_dif()</code>. Simulate at least 1,000 people for this step: DIF tests need large groups.</p>
+</div>
 </section>
 <section id="step-9" class="level2">
 <h2 class="anchored" data-anchor-id="step-9">Step 9: Make it adaptive</h2>
 <p>Sketch how your test would work as an adaptive test: How many items would the bank need, what content rules would each test follow, and when would it stop (a fixed length or a target standard error)?</p>
+<div class="tools">
+<p><strong>Tools:</strong> <code>simulate_cat()</code> runs a make-believe adaptive test on a calibrated item bank (it needs the mirtCAT package: <code>install.packages("mirtCAT")</code>). <a href="../labs/simulate.html">Simulate</a> 40 items for 1,000 people first, then:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>bank <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"responses-seed507.csv"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">mv_pipeline</span>(<span class="st">"Our item bank"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">add_responses</span>(p, bank, <span class="at">id =</span> <span class="st">"id"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">calibrate</span>(p, <span class="at">model =</span> <span class="st">"2PL"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">simulate_cat</span>(p, <span class="at">n =</span> <span class="dv">500</span>, <span class="at">max_items =</span> <span class="dv">20</span>, <span class="at">min_sem =</span> <span class="fl">0.4</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>p                   <span class="co"># average test length and standard error</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>p<span class="sc">$</span>forms<span class="sc">$</span>exposure    <span class="co"># how often each item was used</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The pipeline prints flags as it goes, such as possible miskeys. They are warnings to look at, not errors. Try a different <code>min_sem</code> or <code>max_items</code>: How short can the test get before the standard error grows?</p>
+</div>
 </section>
 <section id="step-10" class="level2">
 <h2 class="anchored" data-anchor-id="step-10">Step 10: Set a cut score</h2>
 <p>Classmates act as your panel. Describe the borderline test taker, then each panelist rates every item on a <code>rating_sheet()</code>. Compute the Angoff cut and look at how much the panelists agree. Then use the <a href="../labs/explore.html#cut">cut score explorable</a> to see how many people your cut would misclassify at the reliability you found in Step 3.</p>
+<div class="tools">
+<p><strong>Tools:</strong> <code>rating_sheet()</code> makes the panel’s rating sheet, and <code>set_standards()</code> turns the ratings into a cut. The <strong>11. Standard setting</strong> tab of <code>launch_workbench()</code> does the same by clicking. In code, with <code>p</code> calibrated as in Step 9:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sheet <span class="ot">&lt;-</span> <span class="fu">rating_sheet</span>(p, <span class="at">panelists =</span> <span class="dv">5</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(sheet, <span class="st">"angoff-sheet.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)  <span class="co"># panelists fill in the rating column</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>ratings <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"angoff-sheet.csv"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">set_standards</span>(p, ratings, <span class="at">method =</span> <span class="st">"angoff"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>p<span class="sc">$</span>standards<span class="sc">$</span>panel   <span class="co"># the cut, the panel's spread and its standard error</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">gg_standards</span>(p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 
 
 </section>
