@@ -15,6 +15,6 @@ Both apps run on your own computer. To see what they look like, watch the short 
 ## More ways to learn
 
 - [Explorables](explore.qmd): Interactive figures for item curves, score bands and cut scores that run in your browser.
-- [Simulate responses](simulate.qmd): Make up responses to your own items, with realistic problems to find.
 - [Build a test together](project.qmd): An ungraded class project, one step per week, from a construct to a cut score.
+- [Simulate responses](simulate.qmd): Make up responses to your own items, with realistic problems to find.
 - **Item detective:** Lectures 2 to 6 and 8 each have a case with a planted problem in a course dataset. Find it, then open the reveal.
