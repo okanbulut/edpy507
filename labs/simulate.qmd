@@ -1,0 +1,56 @@
+---
+title: "Simulate responses"
+subtitle: "Try your group's test on hundreds of make-believe test takers"
+toc: true
+---
+
+Your class project test is answered by 15 to 30 classmates, which is too few for most analyses. This page makes up responses to **your** items: You decide how hard and how discriminating each item is, which model is behind the data and who takes the test. Then the simulator does what real data do: It adds a few problems you did not ask for. Your job is to find them.
+
+Everything runs in your browser. Nothing you type here is sent or saved anywhere.
+
+## How it works
+
+1. Describe your test: How many items, right/wrong or rating, and the model behind the data.
+2. Describe the test takers: How many, and whether there are two groups.
+3. Choose how real the data should be. **Clean** data follow the model exactly. **Realistic** data have a few problems. **Messy** data have more, like a rushed pilot.
+4. Set each item's difficulty (and discrimination, if your model has it). Use your own item names if you like.
+5. Download `responses.csv` and analyse it in `launch_ctt()` or `launch_workbench()`.
+6. Only then open **What went wrong in these data?** to check what you found.
+
+::: {#simulator .explore .simulator}
+:::
+
+## What can go wrong
+
+In **Realistic** and **Messy** data, you may meet any of these. The simulator picks which ones at random, so two seeds give two different stories.
+
+- **Missing answers:** Single skipped items, people who stop before the end, and (in messy data) missing answers typed as 9.
+- **Unusual test takers:** People who answer at random, or who give the same rating to every item.
+- **Items that misbehave:** An item scored with the wrong key, an item that mostly measures something else, two items that depend on each other, or an item with confusing wording.
+- **Items that drift:** No item comes out exactly as you set it, just as real items never match the writer's plan.
+
+::: {.callout-tip}
+## Try this
+1. Simulate **Clean** data with 300 people and note alpha. Keep the seed, switch to **Realistic**, and simulate again. What changed, and which items does `launch_ctt()` flag?
+2. Simulate 1,000 people from a Rasch model and run `select_model()`. Then do the same with a 2PL model whose items differ in discrimination. Does it pick the model you used?
+3. Turn on two groups with a gap of −0.5 and tick DIF for one item. Does the DIF step find your item? Does it flag the others, which differ only by impact?
+4. Simulate 30 people, then 1,000, with the same seed. How much do the item statistics move?
+:::
+
+## Using the file in R
+
+The app reads the file directly: In `launch_ctt()`, choose **My own file** and pick the file. Tick your item columns, add `group` as a group column if you have one, and type `9` under **Missing-value codes** if your file uses it. In code:
+
+```r
+library(mirtverse)
+resp <- read.csv("responses-seed507.csv")
+items <- setdiff(names(resp), c("id", "group"))
+d <- ctt_data(resp, items = items, missing = 9)  # add reverse = and groups = "group" as needed
+d
+```
+
+::: {.callout-note appearance="simple"}
+**Made-up data teach the methods, not the test.** A simulated file shows how your analyses behave when you know the truth. It says nothing about how your real items will work with real people. Only real answers can tell you that, which is why validity evidence always comes from real test takers.
+:::
+
+<script src="../assets/simulate.js"></script>
