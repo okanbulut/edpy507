@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a60f3ac7d389571e77654c2379d67ea7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2a9b553b7179b9b378681ae2d0e18ca1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -176,6 +176,10 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">Explorables</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../labs/simulate.html">
+ <span class="dropdown-text">Simulate responses</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../labs/project.html">
  <span class="dropdown-text">Build a test together</span></a>
   </li>  
@@ -258,7 +262,7 @@ ul.task-list li input[type="checkbox"] {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>About the data.</strong> Classmates answer each group’s items in class, without names. The responses stay within the class and are never published. With 15 to 30 answers, item statistics are rough, and that is part of the lesson: For IRT models you will use the course datasets, which have thousands of people.</p>
+<p><strong>About the data.</strong> Classmates answer each group’s items in class, without names. The responses stay within the class and are never published. With 15 to 30 answers, item statistics are rough, and that is part of the lesson: For bigger samples, the <a href="../labs/simulate.html">response simulator</a> makes up answers to your own items, with a few realistic problems for you to find.</p>
 </div>
 </div>
 </div>
@@ -336,15 +340,15 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="step-3" class="level2">
 <h2 class="anchored" data-anchor-id="step-3">Step 3: Write and try eight items</h2>
-<p>Write eight right/wrong or rating items. In class, classmates answer every group’s items on paper or a Canvas survey, without names. Load your responses into <code>launch_ctt()</code> and look at difficulty, item-rest correlations and alpha. Which item would you fix first, and why are these statistics shaky with so few people?</p>
+<p>Write eight right/wrong or rating items. In class, classmates answer every group’s items on paper or a Canvas survey, without names. Load your responses into <code>launch_ctt()</code> and look at difficulty, item-rest correlations and alpha. Which item would you fix first, and why are these statistics shaky with so few people? Then <a href="../labs/simulate.html">simulate</a> 500 people for the same eight items and compare.</p>
 </section>
 <section id="step-4" class="level2">
 <h2 class="anchored" data-anchor-id="step-4">Step 4: Pick a model</h2>
-<p>Your class data are too small for IRT, so use a course dataset with the same kind of items (numeracy for right/wrong items, NFC for rating items). Run <code>select_model()</code> and decide whether a Rasch or a 2PL model would suit a test like yours. What would you gain or lose with each?</p>
+<p>Your class data are too small for IRT, so <a href="../labs/simulate.html">simulate</a> 1,000 people for your items, or use a course dataset with the same kind of items (numeracy for right/wrong items, NFC for rating items). Run <code>select_model()</code> and decide whether a Rasch or a 2PL model would suit a test like yours. With simulated data, check whether it picks the model you simulated. What would you gain or lose with each?</p>
 </section>
 <section id="step-5" class="level2">
 <h2 class="anchored" data-anchor-id="step-5">Step 5: Check the assumptions</h2>
-<p>Read your eight items again and list pairs that might depend on each other beyond the trait, such as two items on the same graph or one item that gives away another. How would you find out with data (Q3), and how would you fix the pair?</p>
+<p>Read your eight items again and list pairs that might depend on each other beyond the trait, such as two items on the same graph or one item that gives away another. How would you find out with data (Q3), and how would you fix the pair? Simulated <strong>Realistic</strong> data sometimes hide such a pair: Can you find it before you open the answer?</p>
 </section>
 <section id="step-6" class="level2">
 <h2 class="anchored" data-anchor-id="step-6">Step 6: Decide where the test should measure best</h2>
@@ -356,7 +360,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="step-8" class="level2">
 <h2 class="anchored" data-anchor-id="step-8">Step 8: Fairness review</h2>
-<p>Swap items with another group. Review their items for content that might work differently for some test takers, such as unfamiliar contexts, idioms or reading load. Then discuss: Which of your concerns could a DIF analysis confirm, and which only a human review would catch?</p>
+<p>Swap items with another group. Review their items for content that might work differently for some test takers, such as unfamiliar contexts, idioms or reading load. Then discuss: Which of your concerns could a DIF analysis confirm, and which only a human review would catch? To see DIF in action, <a href="../labs/simulate.html">simulate</a> two groups, tick DIF for the item you worry about most and check whether the DIF step finds it.</p>
 </section>
 <section id="step-9" class="level2">
 <h2 class="anchored" data-anchor-id="step-9">Step 9: Make it adaptive</h2>

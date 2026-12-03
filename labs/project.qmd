@@ -9,7 +9,7 @@ Each week, your group takes one more step toward a short test of your own, from 
 Work in the same groups as your assignments. Most steps happen in class; each takes 20 to 30 minutes.
 
 ::: {.callout-note appearance="simple"}
-**About the data.** Classmates answer each group's items in class, without names. The responses stay within the class and are never published. With 15 to 30 answers, item statistics are rough, and that is part of the lesson: For IRT models you will use the course datasets, which have thousands of people.
+**About the data.** Classmates answer each group's items in class, without names. The responses stay within the class and are never published. With 15 to 30 answers, item statistics are rough, and that is part of the lesson: For bigger samples, the [response simulator](simulate.qmd) makes up answers to your own items, with a few realistic problems for you to find.
 :::
 
 ## The steps
@@ -37,15 +37,15 @@ Decide how reliable the scores must be for your use (Lecture 2 has rules of thum
 
 ## Step 3: Write and try eight items {#step-3}
 
-Write eight right/wrong or rating items. In class, classmates answer every group's items on paper or a Canvas survey, without names. Load your responses into `launch_ctt()` and look at difficulty, item-rest correlations and alpha. Which item would you fix first, and why are these statistics shaky with so few people?
+Write eight right/wrong or rating items. In class, classmates answer every group's items on paper or a Canvas survey, without names. Load your responses into `launch_ctt()` and look at difficulty, item-rest correlations and alpha. Which item would you fix first, and why are these statistics shaky with so few people? Then [simulate](simulate.qmd) 500 people for the same eight items and compare.
 
 ## Step 4: Pick a model {#step-4}
 
-Your class data are too small for IRT, so use a course dataset with the same kind of items (numeracy for right/wrong items, NFC for rating items). Run `select_model()` and decide whether a Rasch or a 2PL model would suit a test like yours. What would you gain or lose with each?
+Your class data are too small for IRT, so [simulate](simulate.qmd) 1,000 people for your items, or use a course dataset with the same kind of items (numeracy for right/wrong items, NFC for rating items). Run `select_model()` and decide whether a Rasch or a 2PL model would suit a test like yours. With simulated data, check whether it picks the model you simulated. What would you gain or lose with each?
 
 ## Step 5: Check the assumptions {#step-5}
 
-Read your eight items again and list pairs that might depend on each other beyond the trait, such as two items on the same graph or one item that gives away another. How would you find out with data (Q3), and how would you fix the pair?
+Read your eight items again and list pairs that might depend on each other beyond the trait, such as two items on the same graph or one item that gives away another. How would you find out with data (Q3), and how would you fix the pair? Simulated **Realistic** data sometimes hide such a pair: Can you find it before you open the answer?
 
 ## Step 6: Decide where the test should measure best {#step-6}
 
@@ -57,7 +57,7 @@ Write a blueprint (content areas and how many items each) and check every item a
 
 ## Step 8: Fairness review {#step-8}
 
-Swap items with another group. Review their items for content that might work differently for some test takers, such as unfamiliar contexts, idioms or reading load. Then discuss: Which of your concerns could a DIF analysis confirm, and which only a human review would catch?
+Swap items with another group. Review their items for content that might work differently for some test takers, such as unfamiliar contexts, idioms or reading load. Then discuss: Which of your concerns could a DIF analysis confirm, and which only a human review would catch? To see DIF in action, [simulate](simulate.qmd) two groups, tick DIF for the item you worry about most and check whether the DIF step finds it.
 
 ## Step 9: Make it adaptive {#step-9}
 

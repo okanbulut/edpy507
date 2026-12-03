@@ -259,102 +259,235 @@
     "text": "Week by week\n\n\n\nDate\nLecture\nDue\n\n\n\n\nJanuary 6\n1. Introduction to Measurement Theory\n\n\n\nJanuary 13\n2. Classical Test Theory\n\n\n\nJanuary 20\n3. Scaling Using CTT; Item Analysis\n\n\n\nJanuary 27\nNo lecture\nCTT Quiz (25%)\n\n\nFebruary 3\n4. Item Response Theory\n\n\n\nFebruary 10\n5. Scaling Using IRT; Item Analysis, Part I\n\n\n\nFebruary 17\nNo class\nReading Week\n\n\nFebruary 24\n6. Scaling Using IRT; Item Analysis, Part II\n\n\n\nMarch 3\n7. Item and Test Development (pre-recorded)\nAssignment I (10%)\n\n\nMarch 10\nNo lecture\nIRT Quiz (25%)\n\n\nMarch 17\n8. Test Fairness, DIF and Bias\n\n\n\nMarch 24\n9. Modern Test Administration\n\n\n\nMarch 31\n10. Standard Setting\nAssignment II (10%)\n\n\nApril 7\nNo lecture\nFinal Exam (30%)\n\n\n\nQuizzes and the final exam are completed on Canvas. Assignments are completed in groups of up to three."
   },
   {
-    "objectID": "labs/project.html",
-    "href": "labs/project.html",
-    "title": "Build a test together",
+    "objectID": "labs/simulate.html",
+    "href": "labs/simulate.html",
+    "title": "Simulate responses",
     "section": "",
-    "text": "Each week, your group takes one more step toward a short test of your own, from the first idea to a cut score. The project is not graded. It is where the ideas from the lectures meet: You will see why a blueprint matters when you write items, why reliability matters when you set a cut, and why fairness review matters before anyone takes the test.\nWork in the same groups as your assignments. Most steps happen in class; each takes 20 to 30 minutes."
+    "text": "Your class project test is answered by 15 to 30 classmates, which is too few for most analyses. This page makes up responses to your items: You decide how hard and how discriminating each item is, which model is behind the data and who takes the test. Then the simulator does what real data do: It adds a few problems you did not ask for. Your job is to find them.\nEverything runs in your browser. Nothing you type here is sent or saved anywhere."
   },
   {
-    "objectID": "labs/project.html#the-steps",
-    "href": "labs/project.html#the-steps",
-    "title": "Build a test together",
-    "section": "The steps",
-    "text": "The steps\n\n\n\nWeek\nStep\nWhat you produce\n\n\n\n\n1\nChoose a construct and a use\nOne paragraph: What you measure, for whom, and what the scores will be used for\n\n\n2\nPlan the length\nA target reliability and the number of items you need\n\n\n3\nWrite and try eight items\nEight items, answered by classmates, with a first item analysis\n\n\n4\nPick a model\nA choice between the Rasch and 2PL models for a test like yours\n\n\n5\nCheck the assumptions\nA list of item pairs that might depend on each other\n\n\n6\nDecide where the test should measure best\nThe trait range your test must cover and the items it would need\n\n\n7\nReview and revise\nA blueprint and revised items, checked against the item-writing guidelines\n\n\n8\nFairness review\nNotes from a sensitivity review of another group’s items\n\n\n9\nMake it adaptive\nA sketch of an item bank and a stopping rule\n\n\n10\nSet a cut score\nA cut from an Angoff panel of classmates, with its agreement"
+    "objectID": "labs/simulate.html#how-it-works",
+    "href": "labs/simulate.html#how-it-works",
+    "title": "Simulate responses",
+    "section": "How it works",
+    "text": "How it works\n\nDescribe your test: How many items, right/wrong or rating, and the model behind the data.\nDescribe the test takers: How many, and whether there are two groups.\nChoose how real the data should be. Clean data follow the model exactly. Realistic data have a few problems. Messy data have more, like a rushed pilot.\nSet each item’s difficulty (and discrimination, if your model has it). Use your own item names if you like.\nDownload responses.csv and analyse it in launch_ctt() or launch_workbench().\nOnly then open What went wrong in these data? to check what you found."
   },
   {
-    "objectID": "labs/project.html#step-1",
-    "href": "labs/project.html#step-1",
-    "title": "Build a test together",
-    "section": "Step 1: Choose a construct and a use",
-    "text": "Step 1: Choose a construct and a use\nPick something your group knows well and can write items for, such as statistics anxiety, reading graphs, or knowing the rules of a sport. Write one paragraph that names the construct, the people who will take the test and the decision the scores will support. Validity link: Every later step is judged against this use."
+    "objectID": "labs/simulate.html#what-can-go-wrong",
+    "href": "labs/simulate.html#what-can-go-wrong",
+    "title": "Simulate responses",
+    "section": "What can go wrong",
+    "text": "What can go wrong\nIn Realistic and Messy data, you may meet any of these. The simulator picks which ones at random, so two seeds give two different stories.\n\nMissing answers: Single skipped items, people who stop before the end, and (in messy data) missing answers typed as 9.\nUnusual test takers: People who answer at random, or who give the same rating to every item.\nItems that misbehave: An item scored with the wrong key, an item that mostly measures something else, two items that depend on each other, or an item with confusing wording.\nItems that drift: No item comes out exactly as you set it, just as real items never match the writer’s plan.\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nSimulate Clean data with 300 people and note alpha. Keep the seed, switch to Realistic, and simulate again. What changed, and which items does launch_ctt() flag?\nSimulate 1,000 people from a Rasch model and run select_model(). Then do the same with a 2PL model whose items differ in discrimination. Does it pick the model you used?\nTurn on two groups with a gap of −0.5 and tick DIF for one item. Does the DIF step find your item? Does it flag the others, which differ only by impact?\nSimulate 30 people, then 1,000, with the same seed. How much do the item statistics move?"
   },
   {
-    "objectID": "labs/project.html#step-2",
-    "href": "labs/project.html#step-2",
-    "title": "Build a test together",
-    "section": "Step 2: Plan the length",
-    "text": "Step 2: Plan the length\nDecide how reliable the scores must be for your use (Lecture 2 has rules of thumb). Assume your first items will reach an alpha of about .60 with 8 items, and use the Spearman-Brown formula (spearman_brown(0.60, target = ..., items = 8)) to find how many items you need. Is that number realistic for your test takers?"
+    "objectID": "labs/simulate.html#using-the-file-in-r",
+    "href": "labs/simulate.html#using-the-file-in-r",
+    "title": "Simulate responses",
+    "section": "Using the file in R",
+    "text": "Using the file in R\nThe app reads the file directly: In launch_ctt(), choose My own file and pick the file. Tick your item columns, add group as a group column if you have one, and type 9 under Missing-value codes if your file uses it. In code:\nlibrary(mirtverse)\nresp &lt;- read.csv(\"responses-seed507.csv\")\nitems &lt;- setdiff(names(resp), c(\"id\", \"group\"))\nd &lt;- ctt_data(resp, items = items, missing = 9)  # add reverse = and groups = \"group\" as needed\nd\n\n\n\n\n\n\nMade-up data teach the methods, not the test. A simulated file shows how your analyses behave when you know the truth. It says nothing about how your real items will work with real people. Only real answers can tell you that, which is why validity evidence always comes from real test takers."
   },
   {
-    "objectID": "labs/project.html#step-3",
-    "href": "labs/project.html#step-3",
-    "title": "Build a test together",
-    "section": "Step 3: Write and try eight items",
-    "text": "Step 3: Write and try eight items\nWrite eight right/wrong or rating items. In class, classmates answer every group’s items on paper or a Canvas survey, without names. Load your responses into launch_ctt() and look at difficulty, item-rest correlations and alpha. Which item would you fix first, and why are these statistics shaky with so few people?"
-  },
-  {
-    "objectID": "labs/project.html#step-4",
-    "href": "labs/project.html#step-4",
-    "title": "Build a test together",
-    "section": "Step 4: Pick a model",
-    "text": "Step 4: Pick a model\nYour class data are too small for IRT, so use a course dataset with the same kind of items (numeracy for right/wrong items, NFC for rating items). Run select_model() and decide whether a Rasch or a 2PL model would suit a test like yours. What would you gain or lose with each?"
-  },
-  {
-    "objectID": "labs/project.html#step-5",
-    "href": "labs/project.html#step-5",
-    "title": "Build a test together",
-    "section": "Step 5: Check the assumptions",
-    "text": "Step 5: Check the assumptions\nRead your eight items again and list pairs that might depend on each other beyond the trait, such as two items on the same graph or one item that gives away another. How would you find out with data (Q3), and how would you fix the pair?"
-  },
-  {
-    "objectID": "labs/project.html#step-6",
-    "href": "labs/project.html#step-6",
-    "title": "Build a test together",
-    "section": "Step 6: Decide where the test should measure best",
-    "text": "Step 6: Decide where the test should measure best\nFrom your use in Step 1, decide which trait levels matter most. A screening test needs precision near the cut; a placement test needs it everywhere. Use the item curve explorable to sketch which item difficulties you would add."
-  },
-  {
-    "objectID": "labs/project.html#step-7",
-    "href": "labs/project.html#step-7",
-    "title": "Build a test together",
-    "section": "Step 7: Review and revise",
-    "text": "Step 7: Review and revise\nWrite a blueprint (content areas and how many items each) and check every item against the item-writing guidelines from Lecture 7. Revise at least three items, and keep the old and new versions side by side."
-  },
-  {
-    "objectID": "labs/project.html#step-8",
-    "href": "labs/project.html#step-8",
-    "title": "Build a test together",
-    "section": "Step 8: Fairness review",
-    "text": "Step 8: Fairness review\nSwap items with another group. Review their items for content that might work differently for some test takers, such as unfamiliar contexts, idioms or reading load. Then discuss: Which of your concerns could a DIF analysis confirm, and which only a human review would catch?"
-  },
-  {
-    "objectID": "labs/project.html#step-9",
-    "href": "labs/project.html#step-9",
-    "title": "Build a test together",
-    "section": "Step 9: Make it adaptive",
-    "text": "Step 9: Make it adaptive\nSketch how your test would work as an adaptive test: How many items would the bank need, what content rules would each test follow, and when would it stop (a fixed length or a target standard error)?"
-  },
-  {
-    "objectID": "labs/project.html#step-10",
-    "href": "labs/project.html#step-10",
-    "title": "Build a test together",
-    "section": "Step 10: Set a cut score",
-    "text": "Step 10: Set a cut score\nClassmates act as your panel. Describe the borderline test taker, then each panelist rates every item on a rating_sheet(). Compute the Angoff cut and look at how much the panelists agree. Then use the cut score explorable to see how many people your cut would misclassify at the reliability you found in Step 3."
-  },
-  {
-    "objectID": "labs/index.html",
-    "href": "labs/index.html",
-    "title": "Labs",
+    "objectID": "labs/irt.html",
+    "href": "labs/irt.html",
+    "title": "Lab: Item response theory",
     "section": "",
-    "text": "Each lab is a complete analysis you can run in two ways: By clicking in a mirtverse app, or by running the R code on the lab page. The app and the page use the same functions and give the same numbers, so you can start with clicks and move to code at your own pace.\nBoth apps run on your own computer. To see what they look like, watch the short tours on the Start here page."
+    "text": "This lab fits IRT models to a short ability test, checks the items, and scores the test takers. The same steps can be clicked through in launch_workbench(), which writes the R code for you.\nlibrary(mirtverse)"
   },
   {
-    "objectID": "labs/index.html#more-ways-to-learn",
-    "href": "labs/index.html#more-ways-to-learn",
-    "title": "Labs",
-    "section": "More ways to learn",
-    "text": "More ways to learn\n\nExplorables: Interactive figures for item curves, score bands and cut scores that run in your browser.\nBuild a test together: An ungraded class project, one step per week, from a construct to a cut score.\nItem detective: Lectures 2 to 6 and 8 each have a case with a planted problem in a course dataset. Find it, then open the reveal."
+    "objectID": "labs/irt.html#the-data",
+    "href": "labs/irt.html#the-data",
+    "title": "Lab: Item response theory",
+    "section": "The data",
+    "text": "The data\nThe Synthetic Aperture Personality Assessment (SAPA) is an online project on how people differ (Condon & Revelle, 2014). We use 16 multiple-choice ability items from four item types: Verbal reasoning (reason), letter series (letter), matrix reasoning (matrix) and three-dimensional rotation (rotate). The 1,525 people’s answers are scored 1 (correct) or 0 (incorrect). The file is in this site’s data folder:\n\nsapa &lt;- read.csv(\"https://www.okanbulut.com/edpy507/data_and_codes/sapa_data.csv\")\n\n\ndim(sapa)\n#&gt; [1] 1525   16\ncolMeans(sapa, na.rm = TRUE)   # proportion correct (CTT difficulty)\n#&gt;  reason.4 reason.16 reason.17 reason.19  letter.7 letter.33 letter.34 letter.58 \n#&gt; 0.6401838 0.6981627 0.6973079 0.6152331 0.5997375 0.5712410 0.6132633 0.4439344 \n#&gt; matrix.45 matrix.46 matrix.47 matrix.55  rotate.3  rotate.4  rotate.6  rotate.8 \n#&gt; 0.5259357 0.5498688 0.6139199 0.3740157 0.1936967 0.2127380 0.2994091 0.1850394"
+  },
+  {
+    "objectID": "labs/irt.html#step-1-check-the-classical-statistics-first",
+    "href": "labs/irt.html#step-1-check-the-classical-statistics-first",
+    "title": "Lab: Item response theory",
+    "section": "Step 1: Check the classical statistics first",
+    "text": "Step 1: Check the classical statistics first\nBefore IRT, a quick classical look catches most data problems (Week 3):\n\nx &lt;- ctt_data(sapa)\nctt_reliability(x)\n#&gt; Reliability of the total score: 16 items, 1523 complete cases\n#&gt; \n#&gt;               coefficient estimate lower upper\n#&gt;         Coefficient alpha    0.841 0.829 0.852\n#&gt;                     KR-20    0.841 0.829 0.852\n#&gt;                     KR-21    0.809    NA    NA\n#&gt;          Guttman lambda 2    0.843    NA    NA\n#&gt;          Guttman lambda 6    0.844    NA    NA\n#&gt;  Omega total (one factor)    0.842    NA    NA\n#&gt; \n#&gt; Total score: Mean 7.83, SD 4.07, SEM 1.63 (based on alpha)\ngg_dd(ctt_items(x))"
+  },
+  {
+    "objectID": "labs/irt.html#step-2-choose-a-model-week-4",
+    "href": "labs/irt.html#step-2-choose-a-model-week-4",
+    "title": "Lab: Item response theory",
+    "section": "Step 2: Choose a model (Week 4)",
+    "text": "Step 2: Choose a model (Week 4)\nselect_model() fits the Rasch, 2PL and 3PL models, compares them, and recommends one:\n\nsel &lt;- select_model(sapa, verbose = FALSE)\nsel\n#&gt; mirtverse model selection (ranked by BIC)\n#&gt; \n#&gt;  model npar    logLik      AIC      BIC    SABIC RMSEA   CFI   delta weight\n#&gt;    2PL   32 -13200.40 26464.79 26635.34 26533.69 0.059 0.954   0.000      1\n#&gt;  Rasch   17 -13266.25 26566.51 26657.12 26603.11 0.062 0.943  21.771      0\n#&gt;    3PL   48 -13120.37 26336.74 26592.56 26440.08 0.035 0.987 -42.782      0\n#&gt; \n#&gt; The 2PL model is recommended because it has the lowest BIC (26635.3). The\n#&gt; runner-up, Rasch, is 21.8 BIC points worse, which is very strong evidence for\n#&gt; the 2PL model. Likelihood-ratio test Rasch vs. 2PL: chi-square(15) = 131.72, p\n#&gt; &lt; .001; the 2PL model fits significantly better. Likelihood-ratio test 2PL vs.\n#&gt; 3PL: chi-square(16) = 160.06, p &lt; .001; the 3PL model fits significantly\n#&gt; better. Note the tension: the likelihood-ratio test prefers 3PL, while BIC\n#&gt; penalizes extra parameters and prefers 2PL. Choose 2PL if parsimony matters\n#&gt; most, or 3PL if fit to these data matters most. Absolute fit of the 2PL model:\n#&gt; RMSEA = 0.059 (reasonable fit), CFI = 0.954, SRMSR = 0.050. Not converged\n#&gt; (excluded from the recommendation): 3PL.\n\n\nmod &lt;- sel$best\ninterpret(mod)\n#&gt; Overview\n#&gt; --------\n#&gt; * A 2PL model with 1 dimension was fitted to 1525 respondents and 16 items\n#&gt;   (EM estimation). \n#&gt; * The estimation converged normally. \n#&gt; * 0.1% of responses are missing. \n#&gt; \n#&gt; Model fit\n#&gt; ---------\n#&gt; * Overall model fit is reasonable: M2 = 658.74, df = 104, RMSEA = 0.059, CFI\n#&gt;   = 0.954, SRMSR = 0.050. \n#&gt; \n#&gt; Reliability\n#&gt; -----------\n#&gt; * Marginal reliability is 0.84 (good). \n#&gt; \n#&gt; Targeting\n#&gt; ---------\n#&gt; * The average item location is 0.05 and the average person score is 0.00, so\n#&gt;   the test is well targeted for this group. \n#&gt; * Measurement is most precise around theta = -0.20 (information = 6.81, SE =\n#&gt;   0.38). \n#&gt; \n#&gt; Items\n#&gt; -----\n#&gt; * Misfit: letter.34 (S-X2 p = .007), rotate.3 (S-X2 p &lt; .001), rotate.4 (S-X2\n#&gt;   p &lt; .001), rotate.6 (S-X2 p = .009), rotate.8 (S-X2 p = .001). The model\n#&gt;   does not describe responses to these items well (alpha = 0.01); inspect\n#&gt;   them with gg_empirical() or item_card(). \n#&gt; \n#&gt; Local dependence\n#&gt; ----------------\n#&gt; * 1 item pair shows possible local dependence (Q3 exceeds the average of\n#&gt;   -0.06 by more than 0.2). \n#&gt; * Strongest: matrix.45 & matrix.46 (Q3 = 0.15). \n#&gt; * Check whether these items share a stimulus, wording, or content; consider a\n#&gt;   testlet or bifactor model. \n#&gt; \n#&gt; Person fit\n#&gt; ----------\n#&gt; * 3.1% of respondents have unusual response patterns (Zh &lt; -1.96), which is\n#&gt;   within what chance alone would produce."
+  },
+  {
+    "objectID": "labs/irt.html#step-3-check-the-items-week-5",
+    "href": "labs/irt.html#step-3-check-the-items-week-5",
+    "title": "Lab: Item response theory",
+    "section": "Step 3: Check the items (Week 5)",
+    "text": "Step 3: Check the items (Week 5)\nThe item table collects the parameters, item fit and flags:\n\nitem_table(mod)\n#&gt; # A tibble: 16 × 12\n#&gt;    item   itemtype     N  mean item_total_r discrimination location   S_X2    df\n#&gt;    &lt;chr&gt;  &lt;chr&gt;    &lt;int&gt; &lt;dbl&gt;        &lt;dbl&gt;          &lt;dbl&gt;    &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;\n#&gt;  1 reaso… 2PL       1523 0.640        0.502          1.69    -0.513  16.9     12\n#&gt;  2 reaso… 2PL       1524 0.698        0.444          1.46    -0.797  10.9     12\n#&gt;  3 reaso… 2PL       1523 0.697        0.504          1.86    -0.705   8.37    11\n#&gt;  4 reaso… 2PL       1523 0.615        0.467          1.44    -0.454  25.7     12\n#&gt;  5 lette… 2PL       1524 0.600        0.495          1.57    -0.375   9.93    12\n#&gt;  6 lette… 2PL       1523 0.571        0.464          1.35    -0.291  22.2     13\n#&gt;  7 lette… 2PL       1523 0.613        0.509          1.66    -0.417  27.2     12\n#&gt;  8 lette… 2PL       1525 0.444        0.484          1.46     0.209  19.3     13\n#&gt;  9 matri… 2PL       1523 0.526        0.410          1.06    -0.124  12.4     13\n#&gt; 10 matri… 2PL       1524 0.550        0.415          1.11    -0.229  23.1     13\n#&gt; 11 matri… 2PL       1523 0.614        0.456          1.35    -0.467  11.3     13\n#&gt; 12 matri… 2PL       1524 0.374        0.344          0.879    0.679   9.50    13\n#&gt; 13 rotat… 2PL       1523 0.194        0.433          1.79     1.20  113.      11\n#&gt; 14 rotat… 2PL       1523 0.213        0.481          2.08     1.03   42.7     11\n#&gt; 15 rotat… 2PL       1523 0.299        0.469          1.64     0.752  26.6     12\n#&gt; 16 rotat… 2PL       1524 0.185        0.402          1.59     1.32   32.1     12\n#&gt; # ℹ 3 more variables: RMSEA &lt;dbl&gt;, p.value &lt;dbl&gt;, flag &lt;chr&gt;\ngg_itemfit(mod)\n\n\n\n\n\n\n\n\nItem characteristic curves show how the probability of a correct answer rises with ability:\n\ngg_trace(mod)\n\n\n\n\n\n\n\n\nIs the test unidimensional? Residual correlations (Q3) near zero mean local independence holds. The rotation items share a format and may correlate beyond the common trait:\n\ngg_q3(mod)\n\n\n\n\n\n\n\n\nThe Wright map places items and people on the same scale:\n\ngg_wright(mod)\n\n\n\n\n\n\n\n\nAn item health card puts one item’s information on one page:\n\nitem_card(mod, \"rotate.8\")"
+  },
+  {
+    "objectID": "labs/irt.html#step-4-precision-and-scores-week-6",
+    "href": "labs/irt.html#step-4-precision-and-scores-week-6",
+    "title": "Lab: Item response theory",
+    "section": "Step 4: Precision and scores (Week 6)",
+    "text": "Step 4: Precision and scores (Week 6)\nTest information and the conditional standard error show where the test measures well:\n\ngg_info(mod)\n\n\n\n\n\n\n\ngg_info(mod, type = \"se\")\n\n\n\n\n\n\n\n\nAbility estimates (EAP) with their standard errors, and the empirical reliability:\n\ntheta &lt;- mirt::fscores(mod, method = \"EAP\", full.scores.SE = TRUE)\nhead(theta)\n#&gt;              F1     SE_F1\n#&gt; [1,] -1.4067370 0.4596439\n#&gt; [2,] -0.6505215 0.3774360\n#&gt; [3,] -0.6028731 0.3748245\n#&gt; [4,] -1.1870565 0.4278918\n#&gt; [5,] -0.6343019 0.3765149\n#&gt; [6,]  1.4935857 0.4486395\nmirt::empirical_rxx(theta)\n#&gt;        F1 \n#&gt; 0.8387967\ngg_scores(mod)"
+  },
+  {
+    "objectID": "labs/irt.html#polytomous-items",
+    "href": "labs/irt.html#polytomous-items",
+    "title": "Lab: Item response theory",
+    "section": "Polytomous items",
+    "text": "Polytomous items\nFor rating-scale items, the graded response model (GRM) and the partial credit model (PCM) take the place of the 2PL and Rasch models. The Science data in mirt has four 4-category attitude items:\n\ngrm &lt;- mirt::mirt(Science, 1, itemtype = \"graded\", verbose = FALSE)\ninterpret(grm)\n#&gt; Overview\n#&gt; --------\n#&gt; * A graded model with 1 dimension was fitted to 392 respondents and 4 items\n#&gt;   (EM estimation). \n#&gt; * The estimation converged normally. \n#&gt; \n#&gt; Model fit\n#&gt; ---------\n#&gt; * Overall model fit is poor: C2 = 19.18, df = 2, RMSEA = 0.148, CFI = 0.910,\n#&gt;   SRMSR = 0.073. \n#&gt; \n#&gt; Reliability\n#&gt; -----------\n#&gt; * Marginal reliability is 0.67 (low). \n#&gt; * Scores are too imprecise for decisions about individuals; consider adding\n#&gt;   items or using the scores only for group-level summaries. \n#&gt; \n#&gt; Targeting\n#&gt; ---------\n#&gt; * The average item location is -0.99 and the average person score is 0.00, so\n#&gt;   the test is relatively easy for this group. \n#&gt; * Measurement is most precise around theta = -2.20 (information = 2.42, SE =\n#&gt;   0.64). \n#&gt; \n#&gt; Items\n#&gt; -----\n#&gt; * No items were flagged for low discrimination, extreme location, or misfit. \n#&gt; \n#&gt; Local dependence\n#&gt; ----------------\n#&gt; * 1 item pair shows possible local dependence (Q3 exceeds the average of\n#&gt;   -0.19 by more than 0.2). \n#&gt; * Strongest: Comfort & Benefit (Q3 = 0.08). \n#&gt; * Check whether these items share a stimulus, wording, or content; consider a\n#&gt;   testlet or bifactor model. \n#&gt; \n#&gt; Person fit\n#&gt; ----------\n#&gt; * 4.8% of respondents have unusual response patterns (Zh &lt; -1.96), which is\n#&gt;   within what chance alone would produce.\ngg_trace(grm)"
+  },
+  {
+    "objectID": "labs/irt.html#next-adaptive-testing-week-9",
+    "href": "labs/irt.html#next-adaptive-testing-week-9",
+    "title": "Lab: Item response theory",
+    "section": "Next: Adaptive testing (Week 9)",
+    "text": "Next: Adaptive testing (Week 9)\nThe item parameters from Step 2 are all an adaptive test needs. Chapter 11 of the mirtverse book builds a short adaptive test step by step; try it with mod from this lab."
+  },
+  {
+    "objectID": "labs/irt.html#reference",
+    "href": "labs/irt.html#reference",
+    "title": "Lab: Item response theory",
+    "section": "Reference",
+    "text": "Reference\nCondon, D. M., & Revelle, W. (2014). The International Cognitive Ability Resource: Development and initial validation of a public-domain measure. Intelligence, 43, 52-64. https://doi.org/10.1016/j.intell.2014.01.004"
+  },
+  {
+    "objectID": "labs/explore.html",
+    "href": "labs/explore.html",
+    "title": "Explorables",
+    "section": "",
+    "text": "These small interactive figures run in your browser, so you don’t need R for them. Each one goes with a lecture, and each has a few questions to try. Hover over a chart to read exact values."
+  },
+  {
+    "objectID": "labs/explore.html#icc",
+    "href": "labs/explore.html#icc",
+    "title": "Explorables",
+    "section": "Item curves and information",
+    "text": "Item curves and information\nGoes with Lectures 4 to 6. Change the three parameters of the 3PL model and compare your item with a reference item (dashed).\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nSet c to 0 and move b. What happens to the curve, and where is the information highest?\nRaise a from 0.5 to 2.5. What does a steeper curve buy you, and what does it cost?\nRaise c from 0 to 0.3. Why does guessing lower the information, most of all for low θ?"
+  },
+  {
+    "objectID": "labs/explore.html#sem",
+    "href": "labs/explore.html#sem",
+    "title": "Explorables",
+    "section": "Reliability and score bands",
+    "text": "Reliability and score bands\nGoes with Lecture 2. Ana and Ben took the same test. Is the difference between their scores real, or could it be measurement error?\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nKeep the scores at 62 and 70. How high must reliability be before the bands stop overlapping?\nKeep reliability at .80 and raise the score SD. Why does the band get wider even though reliability did not change?\nMove Ana’s score to 98. What happens to her band, and why?"
+  },
+  {
+    "objectID": "labs/explore.html#cut",
+    "href": "labs/explore.html#cut",
+    "title": "Explorables",
+    "section": "Cut scores and classification errors",
+    "text": "Cut scores and classification errors\nGoes with Lecture 10. The curve shows the observed scores of all candidates. Every cut passes some people whose true score is below it and fails some whose true score is above it.\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nWith reliability at .85, where do you put the cut to make the most errors? Why there?\nRaise reliability to .95. How many misclassifications disappear?\nA licensing board cares more about false passes than false fails. Which way would you move the cut, and what is the price?"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "EDPY 507: Measurement Theory I",
+    "section": "",
+    "text": "This course introduces the measurement concepts and models behind classical test theory (CTT) and item response theory (IRT). You will build, analyse and evaluate tests, and you will run every analysis yourself in R."
+  },
+  {
+    "objectID": "index.html#welcome-to-edpy-507",
+    "href": "index.html#welcome-to-edpy-507",
+    "title": "EDPY 507: Measurement Theory I",
+    "section": "",
+    "text": "This course introduces the measurement concepts and models behind classical test theory (CTT) and item response theory (IRT). You will build, analyse and evaluate tests, and you will run every analysis yourself in R."
+  },
+  {
+    "objectID": "index.html#about-the-course",
+    "href": "index.html#about-the-course",
+    "title": "EDPY 507: Measurement Theory I",
+    "section": "About the course",
+    "text": "About the course\nEDPY 507 is for graduate students, researchers and practitioners who develop, evaluate and select measurement instruments. We start with the foundations of measurement and validity, then apply CTT and IRT to current problems in educational and psychological measurement. The course outline (syllabus) will be posted on Canvas.\nAfter this course, you should be able to:\n\nRead, interpret and critically evaluate measurement methods and results in the educational and psychological literature.\nUnderstand the procedures used to develop and analyse test items.\nCalculate and interpret reliability and validity evidence.\nConduct a complete item and test analysis from both CTT and IRT perspectives in R."
+  },
+  {
+    "objectID": "index.html#how-this-site-works",
+    "href": "index.html#how-this-site-works",
+    "title": "EDPY 507: Measurement Theory I",
+    "section": "How this site works",
+    "text": "How this site works\n\nSchedule lists every week with its lecture, readings and due dates.\nEach lecture page has the big idea, the topics, the readings, a hands-on lab and a short “Try this” exercise.\nThe Labs walk through complete analyses with mirtverse, an R package that adds point-and-click apps, plain-language interpretations and ready-made plots to the mirt package.\nStart here helps you install R, RStudio and mirtverse before the first class.\n\nLecture slides, readings and grades are on Canvas."
+  },
+  {
+    "objectID": "index.html#instructor",
+    "href": "index.html#instructor",
+    "title": "EDPY 507: Measurement Theory I",
+    "section": "Instructor",
+    "text": "Instructor\nDr. Okan Bulut, Centre for Research in Applied Measurement and Evaluation\nEducation Centre North 6-110\nEmail: bulut@ualberta.ca (email to book an in-person or virtual meeting)\nWebsite: www.okanbulut.com · Blog: okan.cloud"
+  },
+  {
+    "objectID": "index.html#textbooks",
+    "href": "index.html#textbooks",
+    "title": "EDPY 507: Measurement Theory I",
+    "section": "Textbooks",
+    "text": "Textbooks\n\nDesjardins, C. D., & Bulut, O. (2018). Handbook of educational measurement and psychometrics using R. CRC Press.\nFinch, W. H., & French, B. F. (2018). Educational and psychological measurement. Routledge.\nFree companion: Bulut, O. Item response theory with mirt and mirtverse, an online book whose chapters match the IRT weeks.\n\nBoth textbooks are available online through the University of Alberta Library."
+  },
+  {
+    "objectID": "index.html#generative-ai",
+    "href": "index.html#generative-ai",
+    "title": "EDPY 507: Measurement Theory I",
+    "section": "Generative AI",
+    "text": "Generative AI\nGenerative AI tools may not be used to complete quizzes, assignments or the final exam. The mirtverse apps and functions used in this course run entirely on your own computer and do not use AI."
+  },
+  {
+    "objectID": "getting-started.html",
+    "href": "getting-started.html",
+    "title": "Start here",
+    "section": "",
+    "text": "This page gets your computer ready for EDPY 507. It takes about 20 minutes. If anything goes wrong, bring your laptop to the first class or email the instructor; nobody is expected to know R already."
+  },
+  {
+    "objectID": "getting-started.html#install-r-and-rstudio",
+    "href": "getting-started.html#install-r-and-rstudio",
+    "title": "Start here",
+    "section": "1. Install R and RStudio",
+    "text": "1. Install R and RStudio\n\nR is the language that runs every analysis. Download the latest version for your system from CRAN and install it with the default options.\nRStudio Desktop is the program you will work in. Download it from Posit and install it.\nWindows only: Some packages need Rtools. Install the version that matches your R version.\n\nOpen RStudio (not R). You should see four panes: The script editor, the console, the environment and the files/plots/help pane.\n\n\n\n\n\n\nTipNo laptop, or installation fails?\n\n\n\nUse Posit Cloud, which runs RStudio in your browser. Create a free account, start a new project and follow step 2 below."
+  },
+  {
+    "objectID": "getting-started.html#install-mirtverse",
+    "href": "getting-started.html#install-mirtverse",
+    "title": "Start here",
+    "section": "2. Install mirtverse",
+    "text": "2. Install mirtverse\nCopy this line into the RStudio console and press Enter. It installs mirtverse and everything it needs (mirt, psych, ggplot2, shiny and more):\ninstall.packages(\"mirtverse\",\n                 repos = c(\"https://okanbulut.r-universe.dev\", \"https://cloud.r-project.org\"))\nThe first installation can take several minutes."
+  },
+  {
+    "objectID": "getting-started.html#check-your-setup",
+    "href": "getting-started.html#check-your-setup",
+    "title": "Start here",
+    "section": "3. Check your setup",
+    "text": "3. Check your setup\nRun these lines. If you see the welcome page of the classical test theory app, you are ready:\nlibrary(mirtverse)\nlaunch_ctt()\nClose the app with the stop button in RStudio (the red sign above the console) or by closing the browser tab and pressing Esc in the console."
+  },
+  {
+    "objectID": "getting-started.html#meet-the-two-apps",
+    "href": "getting-started.html#meet-the-two-apps",
+    "title": "Start here",
+    "section": "4. Meet the two apps",
+    "text": "4. Meet the two apps\nYou will do most of the analyses in two mirtverse apps. They run on your own computer, don’t send your data anywhere and don’t use AI.\nlaunch_ctt() walks you through a classical analysis in nine steps: Your data, Explore, Correlations, Item analysis, Reliability, Split-half, Validity, Fairness and Wrap up. Every step explains the idea, says what your result means, and shows the R code. At the end, download a report and an R script, or continue in the IRT workbench with the same items.\nlaunch_workbench() fits IRT models with clicks: It compares models, explains the results in plain language, draws item and test plots, scores people, checks DIF and runs standard setting.\nlibrary(mirtverse)\nlaunch_ctt()          # classical test theory\nlaunch_workbench()    # item response theory\n\nA quick tour of the CTT app\n\n\n\n\n\n\n\n\n\nThe welcome page\n\n\n\n\n\n\n\nItem analysis: Difficulty and discrimination\n\n\n\n\n\n\n\n\n\nReliability: Alpha, omega and the SEM\n\n\n\n\n\n\n\nFairness: Checking items for DIF\n\n\n\n\n\n\n\nA quick tour of the IRT workbench\n\n\n\n\n\n\n\n\n\nData: Pick the item columns\n\n\n\n\n\n\n\nModel: Compare models and fit one\n\n\n\n\n\n\n\n\n\nResults in plain language\n\n\n\n\n\n\n\nItem characteristic curves\n\n\n\n\n\nClick a screenshot to enlarge it. The videos have no sound."
+  },
+  {
+    "objectID": "getting-started.html#the-r-you-will-need",
+    "href": "getting-started.html#the-r-you-will-need",
+    "title": "Start here",
+    "section": "5. The R you will need",
+    "text": "5. The R you will need\nYou will mostly click in the apps, and each app shows the R code it ran. These are the few things worth knowing to run that code yourself.\nScripts. Open a new script with File &gt; New File &gt; R Script. Run the current line with Ctrl+Enter (Cmd+Enter on a Mac). Save scripts so you can rerun an analysis later.\nObjects. &lt;- stores a result under a name:\nscores &lt;- c(12, 15, 9, 18)\nmean(scores)\nPackages. Install a package once with install.packages(\"name\"), then load it in every session with library(name).\nProjects. Use File &gt; New Project to keep a course folder together. RStudio then reads and saves files in that folder, so you don’t need setwd()."
+  },
+  {
+    "objectID": "getting-started.html#reading-your-own-data",
+    "href": "getting-started.html#reading-your-own-data",
+    "title": "Start here",
+    "section": "6. Reading your own data",
+    "text": "6. Reading your own data\nPut the data file in your project folder and read it with one of these:\n\n\n\nFile type\nCode\n\n\n\n\nCSV\ndata &lt;- read.csv(\"mydata.csv\")\n\n\nExcel\ndata &lt;- readxl::read_excel(\"mydata.xlsx\")\n\n\nSPSS\ndata &lt;- haven::read_sav(\"mydata.sav\")\n\n\nStata\ndata &lt;- haven::read_dta(\"mydata.dta\")\n\n\n\nThe apps can also read these files directly: Choose “Use my own data” in launch_ctt() or “Upload a file” in launch_workbench()."
+  },
+  {
+    "objectID": "getting-started.html#getting-help",
+    "href": "getting-started.html#getting-help",
+    "title": "Start here",
+    "section": "Getting help",
+    "text": "Getting help\n\n?mean opens the help page of a function; example(mean) runs its examples.\nEvery mirtverse function has a help page with examples, for example ?ctt_items.\nThe mirtverse website has a guide for people new to R.\nChapter 1 of Desjardins and Bulut (2018) introduces R for measurement."
+  },
+  {
+    "objectID": "glossary.html",
+    "href": "glossary.html",
+    "title": "Glossary",
+    "section": "",
+    "text": "Each term links to the lecture where it first comes up. On the lecture pages, terms with a dotted underline show this definition when you hover over or tap them. Where the mirtverse glossary has a longer entry with pictures and R code, “More” links to it.\n\n\n2PL model\n\nAn IRT model with a difficulty (b) and a discrimination (a) parameter for each item. Lecture 4 More\n\n3PL model\n\nThe 2PL model plus a lower asymptote (c) for each item, so low-ability examinees can still answer correctly, for example by guessing. Lecture 4 More\n\nAngoff method\n\nA standard-setting method in which panelists estimate the chance that a borderline examinee answers each item correctly. Lecture 10 More\n\nBookmark method\n\nA standard-setting method in which panelists place a bookmark in a booklet of items ordered by IRT difficulty. Lecture 10 More\n\nCoefficient alpha\n\nAn internal-consistency estimate of reliability based on how strongly items covary. A lower bound when items are not tau-equivalent. Lecture 2\n\nComputerized adaptive testing (CAT)\n\nA test that picks each next item for the person from an item bank, based on the answers so far. Lecture 9 More\n\nConditional standard error\n\nThe standard error of a trait estimate at a given trait level. In IRT it changes along the scale. Lecture 6 More\n\nCongeneric\n\nMeasures of the same construct whose true scores are linear functions of each other. Items may differ in strength and in error. Lecture 2\n\nConstruct\n\nThe trait or attribute a test is meant to measure, such as numeracy or anxiety. It cannot be observed directly, so we infer it from responses. Lecture 1\n\nCorrection for attenuation\n\nEstimates the correlation between true scores by dividing the observed correlation by the square root of the product of the reliabilities. Lecture 3\n\nCriterion-referenced\n\nA score interpretation that compares a person with a defined standard of performance, such as a cut score. Lecture 1\n\nCut score\n\nThe score that separates two performance levels, such as pass and fail. Lecture 10 More\n\nDifferential item functioning (DIF)\n\nAn item works differently for groups of people with the same trait level. A statistical flag, not proof of bias. Lecture 8 More\n\nDistractor analysis\n\nChecks who chose each wrong option. A good distractor attracts more low scorers than high scorers. Lecture 3\n\nEAP\n\nExpected a posteriori: A trait estimate that is the mean of the person’s posterior distribution. Works for every response pattern. Lecture 6 More\n\nExposure control\n\nLimits on how often an item is used in adaptive testing, to protect test security. Lecture 9 More\n\nField test\n\nTrying new items on a sample from the target population to collect item statistics before the items count. Lecture 7\n\nGraded response model (GRM)\n\nAn IRT model for ordered categories, such as rating scales, that models the chance of reaching each category or higher. Lecture 5 More\n\nImpact\n\nA real difference in the trait between groups. Unlike DIF, impact does not mean an item is unfair. Lecture 8\n\nItem bank\n\nA collection of calibrated items, with their content codes and statistics, from which forms are built. Lecture 7 More\n\nItem characteristic curve (ICC)\n\nThe S-shaped curve that gives the probability of a correct (or higher) response at each trait level. Lecture 4 More\n\nItem difficulty (p-value)\n\nIn CTT, the proportion of people who answer an item correctly. Higher p means an easier item. Lecture 3 More\n\nItem discrimination\n\nHow well an item separates people with high and low scores. In CTT, often the item-rest correlation; in IRT, the a parameter. Lecture 3 More\n\nItem fit\n\nWhether an item’s observed responses match what the model predicts. S-X2 and RMSEA are common checks. Lecture 5 More\n\nItem parameters\n\nThe numbers that describe an item in an IRT model, such as difficulty (b), discrimination (a) and lower asymptote (c). Lecture 5 More\n\nItem-rest correlation\n\nThe correlation between an item and the total of the other items. Items below about .20 deserve a second look. Lecture 3 More\n\nLocal independence\n\nThe assumption that item responses are unrelated once the trait is taken into account. Lecture 4 More\n\nMantel-Haenszel\n\nA DIF method for 0/1 items that compares groups at each total score. ETS classes A, B and C describe its size. Lecture 8\n\nMeasurement error\n\nThe difference between an observed score and the true score. In CTT it is random, averages zero and is unrelated to the true score. Lecture 2\n\nMultistage testing\n\nAn adaptive test that routes people between preassembled modules instead of single items. Lecture 9 More\n\nNorm-referenced\n\nA score interpretation that compares a person with a reference group, such as a percentile rank. Lecture 1\n\nOmega\n\nA reliability estimate from a factor model that lets items differ in how strongly they reflect the trait. Lecture 2\n\nParallel tests\n\nTests that give every person the same true score and have equal error variances. Their scores correlate at the level of the reliability. Lecture 2 More\n\nQ3\n\nThe correlation between two items’ residuals after the trait is taken out. Large values flag local dependence. Lecture 5 More\n\nRapid guessing\n\nAnswers given too quickly to reflect real effort. Response times help flag them. Lecture 6 More\n\nRasch model\n\nAn IRT model with one difficulty parameter per item and the same discrimination for all items. The sum score holds all the information about the trait. Lecture 4 More\n\nReliability\n\nThe share of observed-score variance that is true-score variance. It runs from 0 (all error) to 1 (no error). Lecture 2 More\n\nResponse probability (RP)\n\nThe chance of success that defines mastery of an item in the Bookmark method, often .67. Lecture 10 More\n\nScale of measurement\n\nHow numbers relate to the property measured: Nominal, ordinal, interval or ratio. It decides which summaries make sense. Lecture 1\n\nSpearman-Brown formula\n\nPredicts the reliability of a longer or shorter test built from parallel items. Lecture 2\n\nStandard error of measurement (SEM)\n\nThe typical size of measurement error in score points: SD times the square root of (1 - reliability). Used to put a band around a score. Lecture 2 More\n\nTau-equivalent\n\nMeasures with the same true score for each person but possibly different error variances. Coefficient alpha equals reliability only under this condition. Lecture 2\n\nTest blueprint\n\nA plan that lists the content and skills a test covers and how many items each gets. Lecture 7\n\nTest information\n\nHow precisely a test measures at each trait level. The standard error is 1 over the square root of information. Lecture 5 More\n\nTrue score\n\nIn CTT, the average score a person would get over endless independent repetitions of the same test. Observed score = true score + error. Lecture 2 More\n\nUnidimensionality\n\nThe assumption that one latent trait explains the item responses. Lecture 4 More\n\nValidity\n\nThe degree to which evidence and theory support a specific interpretation and use of test scores. It is a property of a use, not of a test. Lecture 1 More\n\nWright map\n\nA picture that puts people and items on the same scale, so you can see whether the items target the people. Lecture 5 More"
   },
   {
     "objectID": "labs/ctt.html",
@@ -434,207 +567,102 @@
     "text": "Reference\nGrass, J., Krieger, F., Paulus, P., Greiff, S., Strobel, A., & Strobel, A. (2019). Thinking in action: Need for Cognition predicts self-control together with action orientation. PLOS ONE, 14(8), e0220282. https://doi.org/10.1371/journal.pone.0220282. Data: https://osf.io/wn8xm/."
   },
   {
-    "objectID": "glossary.html",
-    "href": "glossary.html",
-    "title": "Glossary",
+    "objectID": "labs/index.html",
+    "href": "labs/index.html",
+    "title": "Labs",
     "section": "",
-    "text": "Each term links to the lecture where it first comes up. On the lecture pages, terms with a dotted underline show this definition when you hover over or tap them. Where the mirtverse glossary has a longer entry with pictures and R code, “More” links to it.\n\n\n2PL model\n\nAn IRT model with a difficulty (b) and a discrimination (a) parameter for each item. Lecture 4 More\n\n3PL model\n\nThe 2PL model plus a lower asymptote (c) for each item, so low-ability examinees can still answer correctly, for example by guessing. Lecture 4 More\n\nAngoff method\n\nA standard-setting method in which panelists estimate the chance that a borderline examinee answers each item correctly. Lecture 10 More\n\nBookmark method\n\nA standard-setting method in which panelists place a bookmark in a booklet of items ordered by IRT difficulty. Lecture 10 More\n\nCoefficient alpha\n\nAn internal-consistency estimate of reliability based on how strongly items covary. A lower bound when items are not tau-equivalent. Lecture 2\n\nComputerized adaptive testing (CAT)\n\nA test that picks each next item for the person from an item bank, based on the answers so far. Lecture 9 More\n\nConditional standard error\n\nThe standard error of a trait estimate at a given trait level. In IRT it changes along the scale. Lecture 6 More\n\nCongeneric\n\nMeasures of the same construct whose true scores are linear functions of each other. Items may differ in strength and in error. Lecture 2\n\nConstruct\n\nThe trait or attribute a test is meant to measure, such as numeracy or anxiety. It cannot be observed directly, so we infer it from responses. Lecture 1\n\nCorrection for attenuation\n\nEstimates the correlation between true scores by dividing the observed correlation by the square root of the product of the reliabilities. Lecture 3\n\nCriterion-referenced\n\nA score interpretation that compares a person with a defined standard of performance, such as a cut score. Lecture 1\n\nCut score\n\nThe score that separates two performance levels, such as pass and fail. Lecture 10 More\n\nDifferential item functioning (DIF)\n\nAn item works differently for groups of people with the same trait level. A statistical flag, not proof of bias. Lecture 8 More\n\nDistractor analysis\n\nChecks who chose each wrong option. A good distractor attracts more low scorers than high scorers. Lecture 3\n\nEAP\n\nExpected a posteriori: A trait estimate that is the mean of the person’s posterior distribution. Works for every response pattern. Lecture 6 More\n\nExposure control\n\nLimits on how often an item is used in adaptive testing, to protect test security. Lecture 9 More\n\nField test\n\nTrying new items on a sample from the target population to collect item statistics before the items count. Lecture 7\n\nGraded response model (GRM)\n\nAn IRT model for ordered categories, such as rating scales, that models the chance of reaching each category or higher. Lecture 5 More\n\nImpact\n\nA real difference in the trait between groups. Unlike DIF, impact does not mean an item is unfair. Lecture 8\n\nItem bank\n\nA collection of calibrated items, with their content codes and statistics, from which forms are built. Lecture 7 More\n\nItem characteristic curve (ICC)\n\nThe S-shaped curve that gives the probability of a correct (or higher) response at each trait level. Lecture 4 More\n\nItem difficulty (p-value)\n\nIn CTT, the proportion of people who answer an item correctly. Higher p means an easier item. Lecture 3 More\n\nItem discrimination\n\nHow well an item separates people with high and low scores. In CTT, often the item-rest correlation; in IRT, the a parameter. Lecture 3 More\n\nItem fit\n\nWhether an item’s observed responses match what the model predicts. S-X2 and RMSEA are common checks. Lecture 5 More\n\nItem parameters\n\nThe numbers that describe an item in an IRT model, such as difficulty (b), discrimination (a) and lower asymptote (c). Lecture 5 More\n\nItem-rest correlation\n\nThe correlation between an item and the total of the other items. Items below about .20 deserve a second look. Lecture 3 More\n\nLocal independence\n\nThe assumption that item responses are unrelated once the trait is taken into account. Lecture 4 More\n\nMantel-Haenszel\n\nA DIF method for 0/1 items that compares groups at each total score. ETS classes A, B and C describe its size. Lecture 8\n\nMeasurement error\n\nThe difference between an observed score and the true score. In CTT it is random, averages zero and is unrelated to the true score. Lecture 2\n\nMultistage testing\n\nAn adaptive test that routes people between preassembled modules instead of single items. Lecture 9 More\n\nNorm-referenced\n\nA score interpretation that compares a person with a reference group, such as a percentile rank. Lecture 1\n\nOmega\n\nA reliability estimate from a factor model that lets items differ in how strongly they reflect the trait. Lecture 2\n\nParallel tests\n\nTests that give every person the same true score and have equal error variances. Their scores correlate at the level of the reliability. Lecture 2 More\n\nQ3\n\nThe correlation between two items’ residuals after the trait is taken out. Large values flag local dependence. Lecture 5 More\n\nRapid guessing\n\nAnswers given too quickly to reflect real effort. Response times help flag them. Lecture 6 More\n\nRasch model\n\nAn IRT model with one difficulty parameter per item and the same discrimination for all items. The sum score holds all the information about the trait. Lecture 4 More\n\nReliability\n\nThe share of observed-score variance that is true-score variance. It runs from 0 (all error) to 1 (no error). Lecture 2 More\n\nResponse probability (RP)\n\nThe chance of success that defines mastery of an item in the Bookmark method, often .67. Lecture 10 More\n\nScale of measurement\n\nHow numbers relate to the property measured: Nominal, ordinal, interval or ratio. It decides which summaries make sense. Lecture 1\n\nSpearman-Brown formula\n\nPredicts the reliability of a longer or shorter test built from parallel items. Lecture 2\n\nStandard error of measurement (SEM)\n\nThe typical size of measurement error in score points: SD times the square root of (1 - reliability). Used to put a band around a score. Lecture 2 More\n\nTau-equivalent\n\nMeasures with the same true score for each person but possibly different error variances. Coefficient alpha equals reliability only under this condition. Lecture 2\n\nTest blueprint\n\nA plan that lists the content and skills a test covers and how many items each gets. Lecture 7\n\nTest information\n\nHow precisely a test measures at each trait level. The standard error is 1 over the square root of information. Lecture 5 More\n\nTrue score\n\nIn CTT, the average score a person would get over endless independent repetitions of the same test. Observed score = true score + error. Lecture 2 More\n\nUnidimensionality\n\nThe assumption that one latent trait explains the item responses. Lecture 4 More\n\nValidity\n\nThe degree to which evidence and theory support a specific interpretation and use of test scores. It is a property of a use, not of a test. Lecture 1 More\n\nWright map\n\nA picture that puts people and items on the same scale, so you can see whether the items target the people. Lecture 5 More"
+    "text": "Each lab is a complete analysis you can run in two ways: By clicking in a mirtverse app, or by running the R code on the lab page. The app and the page use the same functions and give the same numbers, so you can start with clicks and move to code at your own pace.\nBoth apps run on your own computer. To see what they look like, watch the short tours on the Start here page."
   },
   {
-    "objectID": "getting-started.html",
-    "href": "getting-started.html",
-    "title": "Start here",
+    "objectID": "labs/index.html#more-ways-to-learn",
+    "href": "labs/index.html#more-ways-to-learn",
+    "title": "Labs",
+    "section": "More ways to learn",
+    "text": "More ways to learn\n\nExplorables: Interactive figures for item curves, score bands and cut scores that run in your browser.\nSimulate responses: Make up responses to your own items, with realistic problems to find.\nBuild a test together: An ungraded class project, one step per week, from a construct to a cut score.\nItem detective: Lectures 2 to 6 and 8 each have a case with a planted problem in a course dataset. Find it, then open the reveal."
+  },
+  {
+    "objectID": "labs/project.html",
+    "href": "labs/project.html",
+    "title": "Build a test together",
     "section": "",
-    "text": "This page gets your computer ready for EDPY 507. It takes about 20 minutes. If anything goes wrong, bring your laptop to the first class or email the instructor; nobody is expected to know R already."
+    "text": "Each week, your group takes one more step toward a short test of your own, from the first idea to a cut score. The project is not graded. It is where the ideas from the lectures meet: You will see why a blueprint matters when you write items, why reliability matters when you set a cut, and why fairness review matters before anyone takes the test.\nWork in the same groups as your assignments. Most steps happen in class; each takes 20 to 30 minutes."
   },
   {
-    "objectID": "getting-started.html#install-r-and-rstudio",
-    "href": "getting-started.html#install-r-and-rstudio",
-    "title": "Start here",
-    "section": "1. Install R and RStudio",
-    "text": "1. Install R and RStudio\n\nR is the language that runs every analysis. Download the latest version for your system from CRAN and install it with the default options.\nRStudio Desktop is the program you will work in. Download it from Posit and install it.\nWindows only: Some packages need Rtools. Install the version that matches your R version.\n\nOpen RStudio (not R). You should see four panes: The script editor, the console, the environment and the files/plots/help pane.\n\n\n\n\n\n\nTipNo laptop, or installation fails?\n\n\n\nUse Posit Cloud, which runs RStudio in your browser. Create a free account, start a new project and follow step 2 below."
+    "objectID": "labs/project.html#the-steps",
+    "href": "labs/project.html#the-steps",
+    "title": "Build a test together",
+    "section": "The steps",
+    "text": "The steps\n\n\n\nWeek\nStep\nWhat you produce\n\n\n\n\n1\nChoose a construct and a use\nOne paragraph: What you measure, for whom, and what the scores will be used for\n\n\n2\nPlan the length\nA target reliability and the number of items you need\n\n\n3\nWrite and try eight items\nEight items, answered by classmates, with a first item analysis\n\n\n4\nPick a model\nA choice between the Rasch and 2PL models for a test like yours\n\n\n5\nCheck the assumptions\nA list of item pairs that might depend on each other\n\n\n6\nDecide where the test should measure best\nThe trait range your test must cover and the items it would need\n\n\n7\nReview and revise\nA blueprint and revised items, checked against the item-writing guidelines\n\n\n8\nFairness review\nNotes from a sensitivity review of another group’s items\n\n\n9\nMake it adaptive\nA sketch of an item bank and a stopping rule\n\n\n10\nSet a cut score\nA cut from an Angoff panel of classmates, with its agreement"
   },
   {
-    "objectID": "getting-started.html#install-mirtverse",
-    "href": "getting-started.html#install-mirtverse",
-    "title": "Start here",
-    "section": "2. Install mirtverse",
-    "text": "2. Install mirtverse\nCopy this line into the RStudio console and press Enter. It installs mirtverse and everything it needs (mirt, psych, ggplot2, shiny and more):\ninstall.packages(\"mirtverse\",\n                 repos = c(\"https://okanbulut.r-universe.dev\", \"https://cloud.r-project.org\"))\nThe first installation can take several minutes."
+    "objectID": "labs/project.html#step-1",
+    "href": "labs/project.html#step-1",
+    "title": "Build a test together",
+    "section": "Step 1: Choose a construct and a use",
+    "text": "Step 1: Choose a construct and a use\nPick something your group knows well and can write items for, such as statistics anxiety, reading graphs, or knowing the rules of a sport. Write one paragraph that names the construct, the people who will take the test and the decision the scores will support. Validity link: Every later step is judged against this use."
   },
   {
-    "objectID": "getting-started.html#check-your-setup",
-    "href": "getting-started.html#check-your-setup",
-    "title": "Start here",
-    "section": "3. Check your setup",
-    "text": "3. Check your setup\nRun these lines. If you see the welcome page of the classical test theory app, you are ready:\nlibrary(mirtverse)\nlaunch_ctt()\nClose the app with the stop button in RStudio (the red sign above the console) or by closing the browser tab and pressing Esc in the console."
+    "objectID": "labs/project.html#step-2",
+    "href": "labs/project.html#step-2",
+    "title": "Build a test together",
+    "section": "Step 2: Plan the length",
+    "text": "Step 2: Plan the length\nDecide how reliable the scores must be for your use (Lecture 2 has rules of thumb). Assume your first items will reach an alpha of about .60 with 8 items, and use the Spearman-Brown formula (spearman_brown(0.60, target = ..., items = 8)) to find how many items you need. Is that number realistic for your test takers?"
   },
   {
-    "objectID": "getting-started.html#meet-the-two-apps",
-    "href": "getting-started.html#meet-the-two-apps",
-    "title": "Start here",
-    "section": "4. Meet the two apps",
-    "text": "4. Meet the two apps\nYou will do most of the analyses in two mirtverse apps. They run on your own computer, don’t send your data anywhere and don’t use AI.\nlaunch_ctt() walks you through a classical analysis in nine steps: Your data, Explore, Correlations, Item analysis, Reliability, Split-half, Validity, Fairness and Wrap up. Every step explains the idea, says what your result means, and shows the R code. At the end, download a report and an R script, or continue in the IRT workbench with the same items.\nlaunch_workbench() fits IRT models with clicks: It compares models, explains the results in plain language, draws item and test plots, scores people, checks DIF and runs standard setting.\nlibrary(mirtverse)\nlaunch_ctt()          # classical test theory\nlaunch_workbench()    # item response theory\n\nA quick tour of the CTT app\n\n\n\n\n\n\n\n\n\nThe welcome page\n\n\n\n\n\n\n\nItem analysis: Difficulty and discrimination\n\n\n\n\n\n\n\n\n\nReliability: Alpha, omega and the SEM\n\n\n\n\n\n\n\nFairness: Checking items for DIF\n\n\n\n\n\n\n\nA quick tour of the IRT workbench\n\n\n\n\n\n\n\n\n\nData: Pick the item columns\n\n\n\n\n\n\n\nModel: Compare models and fit one\n\n\n\n\n\n\n\n\n\nResults in plain language\n\n\n\n\n\n\n\nItem characteristic curves\n\n\n\n\n\nClick a screenshot to enlarge it. The videos have no sound."
+    "objectID": "labs/project.html#step-3",
+    "href": "labs/project.html#step-3",
+    "title": "Build a test together",
+    "section": "Step 3: Write and try eight items",
+    "text": "Step 3: Write and try eight items\nWrite eight right/wrong or rating items. In class, classmates answer every group’s items on paper or a Canvas survey, without names. Load your responses into launch_ctt() and look at difficulty, item-rest correlations and alpha. Which item would you fix first, and why are these statistics shaky with so few people? Then simulate 500 people for the same eight items and compare."
   },
   {
-    "objectID": "getting-started.html#the-r-you-will-need",
-    "href": "getting-started.html#the-r-you-will-need",
-    "title": "Start here",
-    "section": "5. The R you will need",
-    "text": "5. The R you will need\nYou will mostly click in the apps, and each app shows the R code it ran. These are the few things worth knowing to run that code yourself.\nScripts. Open a new script with File &gt; New File &gt; R Script. Run the current line with Ctrl+Enter (Cmd+Enter on a Mac). Save scripts so you can rerun an analysis later.\nObjects. &lt;- stores a result under a name:\nscores &lt;- c(12, 15, 9, 18)\nmean(scores)\nPackages. Install a package once with install.packages(\"name\"), then load it in every session with library(name).\nProjects. Use File &gt; New Project to keep a course folder together. RStudio then reads and saves files in that folder, so you don’t need setwd()."
+    "objectID": "labs/project.html#step-4",
+    "href": "labs/project.html#step-4",
+    "title": "Build a test together",
+    "section": "Step 4: Pick a model",
+    "text": "Step 4: Pick a model\nYour class data are too small for IRT, so simulate 1,000 people for your items, or use a course dataset with the same kind of items (numeracy for right/wrong items, NFC for rating items). Run select_model() and decide whether a Rasch or a 2PL model would suit a test like yours. With simulated data, check whether it picks the model you simulated. What would you gain or lose with each?"
   },
   {
-    "objectID": "getting-started.html#reading-your-own-data",
-    "href": "getting-started.html#reading-your-own-data",
-    "title": "Start here",
-    "section": "6. Reading your own data",
-    "text": "6. Reading your own data\nPut the data file in your project folder and read it with one of these:\n\n\n\nFile type\nCode\n\n\n\n\nCSV\ndata &lt;- read.csv(\"mydata.csv\")\n\n\nExcel\ndata &lt;- readxl::read_excel(\"mydata.xlsx\")\n\n\nSPSS\ndata &lt;- haven::read_sav(\"mydata.sav\")\n\n\nStata\ndata &lt;- haven::read_dta(\"mydata.dta\")\n\n\n\nThe apps can also read these files directly: Choose “Use my own data” in launch_ctt() or “Upload a file” in launch_workbench()."
+    "objectID": "labs/project.html#step-5",
+    "href": "labs/project.html#step-5",
+    "title": "Build a test together",
+    "section": "Step 5: Check the assumptions",
+    "text": "Step 5: Check the assumptions\nRead your eight items again and list pairs that might depend on each other beyond the trait, such as two items on the same graph or one item that gives away another. How would you find out with data (Q3), and how would you fix the pair? Simulated Realistic data sometimes hide such a pair: Can you find it before you open the answer?"
   },
   {
-    "objectID": "getting-started.html#getting-help",
-    "href": "getting-started.html#getting-help",
-    "title": "Start here",
-    "section": "Getting help",
-    "text": "Getting help\n\n?mean opens the help page of a function; example(mean) runs its examples.\nEvery mirtverse function has a help page with examples, for example ?ctt_items.\nThe mirtverse website has a guide for people new to R.\nChapter 1 of Desjardins and Bulut (2018) introduces R for measurement."
+    "objectID": "labs/project.html#step-6",
+    "href": "labs/project.html#step-6",
+    "title": "Build a test together",
+    "section": "Step 6: Decide where the test should measure best",
+    "text": "Step 6: Decide where the test should measure best\nFrom your use in Step 1, decide which trait levels matter most. A screening test needs precision near the cut; a placement test needs it everywhere. Use the item curve explorable to sketch which item difficulties you would add."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "EDPY 507: Measurement Theory I",
-    "section": "",
-    "text": "This course introduces the measurement concepts and models behind classical test theory (CTT) and item response theory (IRT). You will build, analyse and evaluate tests, and you will run every analysis yourself in R."
+    "objectID": "labs/project.html#step-7",
+    "href": "labs/project.html#step-7",
+    "title": "Build a test together",
+    "section": "Step 7: Review and revise",
+    "text": "Step 7: Review and revise\nWrite a blueprint (content areas and how many items each) and check every item against the item-writing guidelines from Lecture 7. Revise at least three items, and keep the old and new versions side by side."
   },
   {
-    "objectID": "index.html#welcome-to-edpy-507",
-    "href": "index.html#welcome-to-edpy-507",
-    "title": "EDPY 507: Measurement Theory I",
-    "section": "",
-    "text": "This course introduces the measurement concepts and models behind classical test theory (CTT) and item response theory (IRT). You will build, analyse and evaluate tests, and you will run every analysis yourself in R."
+    "objectID": "labs/project.html#step-8",
+    "href": "labs/project.html#step-8",
+    "title": "Build a test together",
+    "section": "Step 8: Fairness review",
+    "text": "Step 8: Fairness review\nSwap items with another group. Review their items for content that might work differently for some test takers, such as unfamiliar contexts, idioms or reading load. Then discuss: Which of your concerns could a DIF analysis confirm, and which only a human review would catch? To see DIF in action, simulate two groups, tick DIF for the item you worry about most and check whether the DIF step finds it."
   },
   {
-    "objectID": "index.html#about-the-course",
-    "href": "index.html#about-the-course",
-    "title": "EDPY 507: Measurement Theory I",
-    "section": "About the course",
-    "text": "About the course\nEDPY 507 is for graduate students, researchers and practitioners who develop, evaluate and select measurement instruments. We start with the foundations of measurement and validity, then apply CTT and IRT to current problems in educational and psychological measurement. The course outline (syllabus) will be posted on Canvas.\nAfter this course, you should be able to:\n\nRead, interpret and critically evaluate measurement methods and results in the educational and psychological literature.\nUnderstand the procedures used to develop and analyse test items.\nCalculate and interpret reliability and validity evidence.\nConduct a complete item and test analysis from both CTT and IRT perspectives in R."
+    "objectID": "labs/project.html#step-9",
+    "href": "labs/project.html#step-9",
+    "title": "Build a test together",
+    "section": "Step 9: Make it adaptive",
+    "text": "Step 9: Make it adaptive\nSketch how your test would work as an adaptive test: How many items would the bank need, what content rules would each test follow, and when would it stop (a fixed length or a target standard error)?"
   },
   {
-    "objectID": "index.html#how-this-site-works",
-    "href": "index.html#how-this-site-works",
-    "title": "EDPY 507: Measurement Theory I",
-    "section": "How this site works",
-    "text": "How this site works\n\nSchedule lists every week with its lecture, readings and due dates.\nEach lecture page has the big idea, the topics, the readings, a hands-on lab and a short “Try this” exercise.\nThe Labs walk through complete analyses with mirtverse, an R package that adds point-and-click apps, plain-language interpretations and ready-made plots to the mirt package.\nStart here helps you install R, RStudio and mirtverse before the first class.\n\nLecture slides, readings and grades are on Canvas."
-  },
-  {
-    "objectID": "index.html#instructor",
-    "href": "index.html#instructor",
-    "title": "EDPY 507: Measurement Theory I",
-    "section": "Instructor",
-    "text": "Instructor\nDr. Okan Bulut, Centre for Research in Applied Measurement and Evaluation\nEducation Centre North 6-110\nEmail: bulut@ualberta.ca (email to book an in-person or virtual meeting)\nWebsite: www.okanbulut.com · Blog: okan.cloud"
-  },
-  {
-    "objectID": "index.html#textbooks",
-    "href": "index.html#textbooks",
-    "title": "EDPY 507: Measurement Theory I",
-    "section": "Textbooks",
-    "text": "Textbooks\n\nDesjardins, C. D., & Bulut, O. (2018). Handbook of educational measurement and psychometrics using R. CRC Press.\nFinch, W. H., & French, B. F. (2018). Educational and psychological measurement. Routledge.\nFree companion: Bulut, O. Item response theory with mirt and mirtverse, an online book whose chapters match the IRT weeks.\n\nBoth textbooks are available online through the University of Alberta Library."
-  },
-  {
-    "objectID": "index.html#generative-ai",
-    "href": "index.html#generative-ai",
-    "title": "EDPY 507: Measurement Theory I",
-    "section": "Generative AI",
-    "text": "Generative AI\nGenerative AI tools may not be used to complete quizzes, assignments or the final exam. The mirtverse apps and functions used in this course run entirely on your own computer and do not use AI."
-  },
-  {
-    "objectID": "labs/explore.html",
-    "href": "labs/explore.html",
-    "title": "Explorables",
-    "section": "",
-    "text": "These small interactive figures run in your browser, so you don’t need R for them. Each one goes with a lecture, and each has a few questions to try. Hover over a chart to read exact values."
-  },
-  {
-    "objectID": "labs/explore.html#icc",
-    "href": "labs/explore.html#icc",
-    "title": "Explorables",
-    "section": "Item curves and information",
-    "text": "Item curves and information\nGoes with Lectures 4 to 6. Change the three parameters of the 3PL model and compare your item with a reference item (dashed).\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nSet c to 0 and move b. What happens to the curve, and where is the information highest?\nRaise a from 0.5 to 2.5. What does a steeper curve buy you, and what does it cost?\nRaise c from 0 to 0.3. Why does guessing lower the information, most of all for low θ?"
-  },
-  {
-    "objectID": "labs/explore.html#sem",
-    "href": "labs/explore.html#sem",
-    "title": "Explorables",
-    "section": "Reliability and score bands",
-    "text": "Reliability and score bands\nGoes with Lecture 2. Ana and Ben took the same test. Is the difference between their scores real, or could it be measurement error?\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nKeep the scores at 62 and 70. How high must reliability be before the bands stop overlapping?\nKeep reliability at .80 and raise the score SD. Why does the band get wider even though reliability did not change?\nMove Ana’s score to 98. What happens to her band, and why?"
-  },
-  {
-    "objectID": "labs/explore.html#cut",
-    "href": "labs/explore.html#cut",
-    "title": "Explorables",
-    "section": "Cut scores and classification errors",
-    "text": "Cut scores and classification errors\nGoes with Lecture 10. The curve shows the observed scores of all candidates. Every cut passes some people whose true score is below it and fails some whose true score is above it.\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nWith reliability at .85, where do you put the cut to make the most errors? Why there?\nRaise reliability to .95. How many misclassifications disappear?\nA licensing board cares more about false passes than false fails. Which way would you move the cut, and what is the price?"
-  },
-  {
-    "objectID": "labs/irt.html",
-    "href": "labs/irt.html",
-    "title": "Lab: Item response theory",
-    "section": "",
-    "text": "This lab fits IRT models to a short ability test, checks the items, and scores the test takers. The same steps can be clicked through in launch_workbench(), which writes the R code for you.\nlibrary(mirtverse)"
-  },
-  {
-    "objectID": "labs/irt.html#the-data",
-    "href": "labs/irt.html#the-data",
-    "title": "Lab: Item response theory",
-    "section": "The data",
-    "text": "The data\nThe Synthetic Aperture Personality Assessment (SAPA) is an online project on how people differ (Condon & Revelle, 2014). We use 16 multiple-choice ability items from four item types: Verbal reasoning (reason), letter series (letter), matrix reasoning (matrix) and three-dimensional rotation (rotate). The 1,525 people’s answers are scored 1 (correct) or 0 (incorrect). The file is in this site’s data folder:\n\nsapa &lt;- read.csv(\"https://www.okanbulut.com/edpy507/data_and_codes/sapa_data.csv\")\n\n\ndim(sapa)\n#&gt; [1] 1525   16\ncolMeans(sapa, na.rm = TRUE)   # proportion correct (CTT difficulty)\n#&gt;  reason.4 reason.16 reason.17 reason.19  letter.7 letter.33 letter.34 letter.58 \n#&gt; 0.6401838 0.6981627 0.6973079 0.6152331 0.5997375 0.5712410 0.6132633 0.4439344 \n#&gt; matrix.45 matrix.46 matrix.47 matrix.55  rotate.3  rotate.4  rotate.6  rotate.8 \n#&gt; 0.5259357 0.5498688 0.6139199 0.3740157 0.1936967 0.2127380 0.2994091 0.1850394"
-  },
-  {
-    "objectID": "labs/irt.html#step-1-check-the-classical-statistics-first",
-    "href": "labs/irt.html#step-1-check-the-classical-statistics-first",
-    "title": "Lab: Item response theory",
-    "section": "Step 1: Check the classical statistics first",
-    "text": "Step 1: Check the classical statistics first\nBefore IRT, a quick classical look catches most data problems (Week 3):\n\nx &lt;- ctt_data(sapa)\nctt_reliability(x)\n#&gt; Reliability of the total score: 16 items, 1523 complete cases\n#&gt; \n#&gt;               coefficient estimate lower upper\n#&gt;         Coefficient alpha    0.841 0.829 0.852\n#&gt;                     KR-20    0.841 0.829 0.852\n#&gt;                     KR-21    0.809    NA    NA\n#&gt;          Guttman lambda 2    0.843    NA    NA\n#&gt;          Guttman lambda 6    0.844    NA    NA\n#&gt;  Omega total (one factor)    0.842    NA    NA\n#&gt; \n#&gt; Total score: Mean 7.83, SD 4.07, SEM 1.63 (based on alpha)\ngg_dd(ctt_items(x))"
-  },
-  {
-    "objectID": "labs/irt.html#step-2-choose-a-model-week-4",
-    "href": "labs/irt.html#step-2-choose-a-model-week-4",
-    "title": "Lab: Item response theory",
-    "section": "Step 2: Choose a model (Week 4)",
-    "text": "Step 2: Choose a model (Week 4)\nselect_model() fits the Rasch, 2PL and 3PL models, compares them, and recommends one:\n\nsel &lt;- select_model(sapa, verbose = FALSE)\nsel\n#&gt; mirtverse model selection (ranked by BIC)\n#&gt; \n#&gt;  model npar    logLik      AIC      BIC    SABIC RMSEA   CFI   delta weight\n#&gt;    2PL   32 -13200.40 26464.79 26635.34 26533.69 0.059 0.954   0.000      1\n#&gt;  Rasch   17 -13266.25 26566.51 26657.12 26603.11 0.062 0.943  21.771      0\n#&gt;    3PL   48 -13120.37 26336.74 26592.56 26440.08 0.035 0.987 -42.782      0\n#&gt; \n#&gt; The 2PL model is recommended because it has the lowest BIC (26635.3). The\n#&gt; runner-up, Rasch, is 21.8 BIC points worse, which is very strong evidence for\n#&gt; the 2PL model. Likelihood-ratio test Rasch vs. 2PL: chi-square(15) = 131.72, p\n#&gt; &lt; .001; the 2PL model fits significantly better. Likelihood-ratio test 2PL vs.\n#&gt; 3PL: chi-square(16) = 160.06, p &lt; .001; the 3PL model fits significantly\n#&gt; better. Note the tension: the likelihood-ratio test prefers 3PL, while BIC\n#&gt; penalizes extra parameters and prefers 2PL. Choose 2PL if parsimony matters\n#&gt; most, or 3PL if fit to these data matters most. Absolute fit of the 2PL model:\n#&gt; RMSEA = 0.059 (reasonable fit), CFI = 0.954, SRMSR = 0.050. Not converged\n#&gt; (excluded from the recommendation): 3PL.\n\n\nmod &lt;- sel$best\ninterpret(mod)\n#&gt; Overview\n#&gt; --------\n#&gt; * A 2PL model with 1 dimension was fitted to 1525 respondents and 16 items\n#&gt;   (EM estimation). \n#&gt; * The estimation converged normally. \n#&gt; * 0.1% of responses are missing. \n#&gt; \n#&gt; Model fit\n#&gt; ---------\n#&gt; * Overall model fit is reasonable: M2 = 658.74, df = 104, RMSEA = 0.059, CFI\n#&gt;   = 0.954, SRMSR = 0.050. \n#&gt; \n#&gt; Reliability\n#&gt; -----------\n#&gt; * Marginal reliability is 0.84 (good). \n#&gt; \n#&gt; Targeting\n#&gt; ---------\n#&gt; * The average item location is 0.05 and the average person score is 0.00, so\n#&gt;   the test is well targeted for this group. \n#&gt; * Measurement is most precise around theta = -0.20 (information = 6.81, SE =\n#&gt;   0.38). \n#&gt; \n#&gt; Items\n#&gt; -----\n#&gt; * Misfit: letter.34 (S-X2 p = .007), rotate.3 (S-X2 p &lt; .001), rotate.4 (S-X2\n#&gt;   p &lt; .001), rotate.6 (S-X2 p = .009), rotate.8 (S-X2 p = .001). The model\n#&gt;   does not describe responses to these items well (alpha = 0.01); inspect\n#&gt;   them with gg_empirical() or item_card(). \n#&gt; \n#&gt; Local dependence\n#&gt; ----------------\n#&gt; * 1 item pair shows possible local dependence (Q3 exceeds the average of\n#&gt;   -0.06 by more than 0.2). \n#&gt; * Strongest: matrix.45 & matrix.46 (Q3 = 0.15). \n#&gt; * Check whether these items share a stimulus, wording, or content; consider a\n#&gt;   testlet or bifactor model. \n#&gt; \n#&gt; Person fit\n#&gt; ----------\n#&gt; * 3.1% of respondents have unusual response patterns (Zh &lt; -1.96), which is\n#&gt;   within what chance alone would produce."
-  },
-  {
-    "objectID": "labs/irt.html#step-3-check-the-items-week-5",
-    "href": "labs/irt.html#step-3-check-the-items-week-5",
-    "title": "Lab: Item response theory",
-    "section": "Step 3: Check the items (Week 5)",
-    "text": "Step 3: Check the items (Week 5)\nThe item table collects the parameters, item fit and flags:\n\nitem_table(mod)\n#&gt; # A tibble: 16 × 12\n#&gt;    item   itemtype     N  mean item_total_r discrimination location   S_X2    df\n#&gt;    &lt;chr&gt;  &lt;chr&gt;    &lt;int&gt; &lt;dbl&gt;        &lt;dbl&gt;          &lt;dbl&gt;    &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;\n#&gt;  1 reaso… 2PL       1523 0.640        0.502          1.69    -0.513  16.9     12\n#&gt;  2 reaso… 2PL       1524 0.698        0.444          1.46    -0.797  10.9     12\n#&gt;  3 reaso… 2PL       1523 0.697        0.504          1.86    -0.705   8.37    11\n#&gt;  4 reaso… 2PL       1523 0.615        0.467          1.44    -0.454  25.7     12\n#&gt;  5 lette… 2PL       1524 0.600        0.495          1.57    -0.375   9.93    12\n#&gt;  6 lette… 2PL       1523 0.571        0.464          1.35    -0.291  22.2     13\n#&gt;  7 lette… 2PL       1523 0.613        0.509          1.66    -0.417  27.2     12\n#&gt;  8 lette… 2PL       1525 0.444        0.484          1.46     0.209  19.3     13\n#&gt;  9 matri… 2PL       1523 0.526        0.410          1.06    -0.124  12.4     13\n#&gt; 10 matri… 2PL       1524 0.550        0.415          1.11    -0.229  23.1     13\n#&gt; 11 matri… 2PL       1523 0.614        0.456          1.35    -0.467  11.3     13\n#&gt; 12 matri… 2PL       1524 0.374        0.344          0.879    0.679   9.50    13\n#&gt; 13 rotat… 2PL       1523 0.194        0.433          1.79     1.20  113.      11\n#&gt; 14 rotat… 2PL       1523 0.213        0.481          2.08     1.03   42.7     11\n#&gt; 15 rotat… 2PL       1523 0.299        0.469          1.64     0.752  26.6     12\n#&gt; 16 rotat… 2PL       1524 0.185        0.402          1.59     1.32   32.1     12\n#&gt; # ℹ 3 more variables: RMSEA &lt;dbl&gt;, p.value &lt;dbl&gt;, flag &lt;chr&gt;\ngg_itemfit(mod)\n\n\n\n\n\n\n\n\nItem characteristic curves show how the probability of a correct answer rises with ability:\n\ngg_trace(mod)\n\n\n\n\n\n\n\n\nIs the test unidimensional? Residual correlations (Q3) near zero mean local independence holds. The rotation items share a format and may correlate beyond the common trait:\n\ngg_q3(mod)\n\n\n\n\n\n\n\n\nThe Wright map places items and people on the same scale:\n\ngg_wright(mod)\n\n\n\n\n\n\n\n\nAn item health card puts one item’s information on one page:\n\nitem_card(mod, \"rotate.8\")"
-  },
-  {
-    "objectID": "labs/irt.html#step-4-precision-and-scores-week-6",
-    "href": "labs/irt.html#step-4-precision-and-scores-week-6",
-    "title": "Lab: Item response theory",
-    "section": "Step 4: Precision and scores (Week 6)",
-    "text": "Step 4: Precision and scores (Week 6)\nTest information and the conditional standard error show where the test measures well:\n\ngg_info(mod)\n\n\n\n\n\n\n\ngg_info(mod, type = \"se\")\n\n\n\n\n\n\n\n\nAbility estimates (EAP) with their standard errors, and the empirical reliability:\n\ntheta &lt;- mirt::fscores(mod, method = \"EAP\", full.scores.SE = TRUE)\nhead(theta)\n#&gt;              F1     SE_F1\n#&gt; [1,] -1.4067370 0.4596439\n#&gt; [2,] -0.6505215 0.3774360\n#&gt; [3,] -0.6028731 0.3748245\n#&gt; [4,] -1.1870565 0.4278918\n#&gt; [5,] -0.6343019 0.3765149\n#&gt; [6,]  1.4935857 0.4486395\nmirt::empirical_rxx(theta)\n#&gt;        F1 \n#&gt; 0.8387967\ngg_scores(mod)"
-  },
-  {
-    "objectID": "labs/irt.html#polytomous-items",
-    "href": "labs/irt.html#polytomous-items",
-    "title": "Lab: Item response theory",
-    "section": "Polytomous items",
-    "text": "Polytomous items\nFor rating-scale items, the graded response model (GRM) and the partial credit model (PCM) take the place of the 2PL and Rasch models. The Science data in mirt has four 4-category attitude items:\n\ngrm &lt;- mirt::mirt(Science, 1, itemtype = \"graded\", verbose = FALSE)\ninterpret(grm)\n#&gt; Overview\n#&gt; --------\n#&gt; * A graded model with 1 dimension was fitted to 392 respondents and 4 items\n#&gt;   (EM estimation). \n#&gt; * The estimation converged normally. \n#&gt; \n#&gt; Model fit\n#&gt; ---------\n#&gt; * Overall model fit is poor: C2 = 19.18, df = 2, RMSEA = 0.148, CFI = 0.910,\n#&gt;   SRMSR = 0.073. \n#&gt; \n#&gt; Reliability\n#&gt; -----------\n#&gt; * Marginal reliability is 0.67 (low). \n#&gt; * Scores are too imprecise for decisions about individuals; consider adding\n#&gt;   items or using the scores only for group-level summaries. \n#&gt; \n#&gt; Targeting\n#&gt; ---------\n#&gt; * The average item location is -0.99 and the average person score is 0.00, so\n#&gt;   the test is relatively easy for this group. \n#&gt; * Measurement is most precise around theta = -2.20 (information = 2.42, SE =\n#&gt;   0.64). \n#&gt; \n#&gt; Items\n#&gt; -----\n#&gt; * No items were flagged for low discrimination, extreme location, or misfit. \n#&gt; \n#&gt; Local dependence\n#&gt; ----------------\n#&gt; * 1 item pair shows possible local dependence (Q3 exceeds the average of\n#&gt;   -0.19 by more than 0.2). \n#&gt; * Strongest: Comfort & Benefit (Q3 = 0.08). \n#&gt; * Check whether these items share a stimulus, wording, or content; consider a\n#&gt;   testlet or bifactor model. \n#&gt; \n#&gt; Person fit\n#&gt; ----------\n#&gt; * 4.8% of respondents have unusual response patterns (Zh &lt; -1.96), which is\n#&gt;   within what chance alone would produce.\ngg_trace(grm)"
-  },
-  {
-    "objectID": "labs/irt.html#next-adaptive-testing-week-9",
-    "href": "labs/irt.html#next-adaptive-testing-week-9",
-    "title": "Lab: Item response theory",
-    "section": "Next: Adaptive testing (Week 9)",
-    "text": "Next: Adaptive testing (Week 9)\nThe item parameters from Step 2 are all an adaptive test needs. Chapter 11 of the mirtverse book builds a short adaptive test step by step; try it with mod from this lab."
-  },
-  {
-    "objectID": "labs/irt.html#reference",
-    "href": "labs/irt.html#reference",
-    "title": "Lab: Item response theory",
-    "section": "Reference",
-    "text": "Reference\nCondon, D. M., & Revelle, W. (2014). The International Cognitive Ability Resource: Development and initial validation of a public-domain measure. Intelligence, 43, 52-64. https://doi.org/10.1016/j.intell.2014.01.004"
+    "objectID": "labs/project.html#step-10",
+    "href": "labs/project.html#step-10",
+    "title": "Build a test together",
+    "section": "Step 10: Set a cut score",
+    "text": "Step 10: Set a cut score\nClassmates act as your panel. Describe the borderline test taker, then each panelist rates every item on a rating_sheet(). Compute the Angoff cut and look at how much the panelists agree. Then use the cut score explorable to see how many people your cut would misclassify at the reliability you found in Step 3."
   },
   {
     "objectID": "resources.html",

@@ -49,6 +49,7 @@ website:
           - labs/ctt.qmd
           - labs/irt.qmd
           - labs/explore.qmd
+          - labs/simulate.qmd
           - labs/project.qmd
       - href: glossary.qmd
         text: Glossary
