@@ -26,7 +26,7 @@ title: "1. Introduction to Measurement Theory"
 
 ## Lab
 
-Install R, RStudio and mirtverse, then run the setup check on the [Getting started](../getting-started.qmd) page. Open the CTT app with `launch_ctt()` and click through the welcome page and the example data.
+Install R, RStudio and mirtverse, then run the setup check on the [Start here](../getting-started.qmd) page. Open the CTT app with `launch_ctt()` and click through the welcome page and the example data.
 
 ::: {.callout-tip}
 ## Try this

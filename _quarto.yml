@@ -25,6 +25,8 @@ website:
     left:
       - href: index.qmd
         text: Home
+      - href: getting-started.qmd
+        text: Start here
       - href: schedule.qmd
         text: Schedule
       - text: Lectures
@@ -44,8 +46,6 @@ website:
           - labs/index.qmd
           - labs/ctt.qmd
           - labs/irt.qmd
-      - href: getting-started.qmd
-        text: Getting started
       - href: resources.qmd
         text: Resources
     right:
