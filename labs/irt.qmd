@@ -1,0 +1,136 @@
+---
+title: "Lab: Item response theory"
+subtitle: "Weeks 4, 5, 6 and 9 · SAPA ability items"
+aliases:
+  - ../irt.html
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(comment = "#>", collapse = TRUE)
+```
+
+This lab fits IRT models to a short ability test, checks the items, and scores the test takers. The same steps can be clicked through in `launch_workbench()`, which writes the R code for you.
+
+```{r}
+library(mirtverse)
+```
+
+## The data
+
+The Synthetic Aperture Personality Assessment (SAPA) is an online project on how people differ (Condon & Revelle, 2014). We use 16 multiple-choice ability items from four item types: Verbal reasoning (`reason`), letter series (`letter`), matrix reasoning (`matrix`) and three-dimensional rotation (`rotate`). The 1,525 people's answers are scored 1 (correct) or 0 (incorrect). The file is in this site's [data folder](../data_and_codes/sapa_data.csv):
+
+```{r}
+#| eval: false
+sapa <- read.csv("https://www.okanbulut.com/edpy507/data_and_codes/sapa_data.csv")
+```
+
+```{r}
+#| include: false
+sapa <- read.csv("../data_and_codes/sapa_data.csv")
+```
+
+```{r}
+dim(sapa)
+colMeans(sapa, na.rm = TRUE)   # proportion correct (CTT difficulty)
+```
+
+## Step 1: Check the classical statistics first
+
+Before IRT, a quick classical look catches most data problems (Week 3):
+
+```{r}
+x <- ctt_data(sapa)
+ctt_reliability(x)
+gg_dd(ctt_items(x))
+```
+
+## Step 2: Choose a model (Week 4)
+
+`select_model()` fits the Rasch, 2PL and 3PL models, compares them, and recommends one:
+
+```{r}
+sel <- select_model(sapa, verbose = FALSE)
+sel
+```
+
+```{r}
+mod <- sel$best
+interpret(mod)
+```
+
+## Step 3: Check the items (Week 5)
+
+The item table collects the parameters, item fit and flags:
+
+```{r}
+item_table(mod)
+gg_itemfit(mod)
+```
+
+Item characteristic curves show how the probability of a correct answer rises with ability:
+
+```{r}
+#| fig-height: 7
+gg_trace(mod)
+```
+
+Is the test unidimensional? Residual correlations (Q3) near zero mean local independence holds. The rotation items share a format and may correlate beyond the common trait:
+
+```{r}
+#| fig-height: 6.5
+gg_q3(mod)
+```
+
+The Wright map places items and people on the same scale:
+
+```{r}
+gg_wright(mod)
+```
+
+An item health card puts one item's information on one page:
+
+```{r}
+#| fig-width: 11
+#| fig-height: 6.5
+item_card(mod, "rotate.8")
+```
+
+## Step 4: Precision and scores (Week 6)
+
+Test information and the conditional standard error show where the test measures well:
+
+```{r}
+gg_info(mod)
+gg_info(mod, type = "se")
+```
+
+Ability estimates (EAP) with their standard errors, and the empirical reliability:
+
+```{r}
+theta <- mirt::fscores(mod, method = "EAP", full.scores.SE = TRUE)
+head(theta)
+mirt::empirical_rxx(theta)
+gg_scores(mod)
+```
+
+## Polytomous items
+
+For rating-scale items, the graded response model (GRM) and the partial credit model (PCM) take the place of the 2PL and Rasch models. The `Science` data in mirt has four 4-category attitude items:
+
+```{r}
+grm <- mirt::mirt(Science, 1, itemtype = "graded", verbose = FALSE)
+interpret(grm)
+gg_trace(grm)
+```
+
+## Next: Adaptive testing (Week 9)
+
+The item parameters from Step 2 are all an adaptive test needs. Chapter 11 of the [mirtverse book](https://www.okanbulut.com/mirtverse/book/banks-cat.html) builds a short adaptive test step by step; try it with `mod` from this lab.
+
+## Reference
+
+Condon, D. M., & Revelle, W. (2014). The International Cognitive Ability Resource: Development and initial validation of a public-domain measure. *Intelligence, 43*, 52-64. <https://doi.org/10.1016/j.intell.2014.01.004>

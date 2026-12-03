@@ -1,0 +1,39 @@
+---
+title: "3. Scaling Using CTT; Item Analysis"
+---
+
+::: {.week-meta}
+<span>Week 3</span><span>January 20</span>
+:::
+
+::: {.idea}
+**The big idea.** Item analysis asks two questions about every item: How hard is it, and does it separate people with high and low scores? Together with the item correlations and the distractors, the answers show which items carry the test and which need a second look.
+:::
+
+## Topics
+
+- Exploring item responses before any statistic
+- Item difficulty and item discrimination (item-total, item-rest and upper-lower indices)
+- Item correlations: Pearson, polychoric and tetrachoric; reverse-keyed items
+- Distractor analysis for multiple-choice items
+- Criterion-related validity, the correction for attenuation and the item validity index
+- Raw scores, norms and derived scores (percentiles, z, T and stanines)
+
+## Readings
+
+- The textbook chapters for this week are listed on Canvas.
+- [CTT lab: The complete analysis](../labs/ctt.qmd)
+- [Article: Classical test theory with mirtverse](https://www.okanbulut.com/mirtverse/articles/ctt.html)
+
+## Lab
+
+Run all nine steps of `launch_ctt()` on the NFC data, then on SAT12 with its answer key. Open the downloaded R script in RStudio and run it line by line.
+
+::: {.callout-tip}
+## Try this
+In the Correlations step, decide which set of NFC items to reverse by reading their wording. Then find the item with the lowest item-rest correlation and explain why people might answer it differently.
+:::
+
+::: {.callout-note appearance="simple"}
+**The validity question this week:** Do the items work together, and do the scores relate to what they should?
+:::

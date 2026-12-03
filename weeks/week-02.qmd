@@ -1,0 +1,38 @@
+---
+title: "2. Classical Test Theory"
+---
+
+::: {.week-meta}
+<span>Week 2</span><span>January 13</span>
+:::
+
+::: {.idea}
+**The big idea.** Classical test theory starts from one equation: An observed score is a true score plus error, X = T + E. Reliability is the share of observed-score variance that is true-score variance, and the standard error of measurement turns it into score points.
+:::
+
+## Topics
+
+- True score, error score and their assumptions
+- Parallel, tau-equivalent and congeneric measures
+- Reliability: Test-retest, alternate forms and internal consistency
+- Coefficient alpha, KR-20 and omega, and when alpha misleads
+- Split-half reliability and the Spearman-Brown formula
+- The standard error of measurement and score bands
+
+## Readings
+
+- The textbook chapters for this week are listed on Canvas.
+- [CTT lab: Reliability, split-half and Spearman-Brown](../labs/ctt.qmd#reliability)
+
+## Lab
+
+In `launch_ctt()`, load the Need for Cognition example and work through the Reliability and Split-half steps. Download the R script at the end.
+
+::: {.callout-tip}
+## Try this
+Use the Spearman-Brown slider to find how many items the NFC scale would need for a reliability of .90. Is that a practical test length?
+:::
+
+::: {.callout-note appearance="simple"}
+**The validity question this week:** How consistent are the scores, and how much error is in one person's score?
+:::

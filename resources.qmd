@@ -1,0 +1,32 @@
+---
+title: "Resources"
+---
+
+None of these books needs to be bought. Many are available online through the [University of Alberta Library](https://www.library.ualberta.ca/) (sign in with your CCID).
+
+## R and RStudio
+
+- [An Introduction to R](https://intro2r.com/) by Alex Douglas and colleagues: A free online book for complete beginners.
+- [R for Data Science](https://r4ds.hadley.nz/) (2nd edition): Data import, wrangling and visualization.
+- [ModernDive](https://moderndive.com/): Statistical inference via data science, with a gentle start in R.
+- [Posit cheat sheets](https://posit.co/resources/cheatsheets/) for RStudio, data import, dplyr and ggplot2. The [2025 PDF versions](archive/2025/resources/rstudio-ide.pdf) are also kept in the archive.
+- [OpenIntro Statistics](https://www.openintro.org/book/os/): A free introductory statistics textbook.
+
+## Measurement and psychometrics in R
+
+- [mirtverse](https://www.okanbulut.com/mirtverse/): The package used in this course, with articles, a [glossary](https://www.okanbulut.com/mirtverse/articles/glossary.html) and the free book [*Item response theory with mirt and mirtverse*](https://www.okanbulut.com/mirtverse/book/).
+- [mirt](https://cran.r-project.org/package=mirt) and [psych](https://personality-project.org/r/psych/): The packages mirtverse builds on.
+- Desjardins, C. D., & Bulut, O. (2018). *Handbook of educational measurement and psychometrics using R*. CRC Press.
+- Debelak, R., Strobl, C., & Zeigenfuse, M. D. (2022). *An introduction to the Rasch model with examples in R*. CRC Press.
+- Mair, P. (2018). *[Modern psychometrics with R](https://doi.org/10.1007/978-3-319-93177-7)*. Springer.
+- Baker, F. B., & Kim, S.-H. (2017). *[The basics of item response theory using R](https://doi.org/10.1007/978-3-319-54205-8)*. Springer.
+- van der Linden, W. J. (Ed.). (2016). *[Handbook of item response theory](https://doi.org/10.1201/b19166)*. CRC Press.
+
+## Standards and guidelines
+
+- AERA, APA, & NCME. *[Standards for Educational and Psychological Testing](https://www.testingstandards.net/)*.
+- International Test Commission [guidelines](https://www.intestcom.org/) on test use, adaptation and technology-based assessment.
+
+## Blog
+
+- [okan.cloud](https://okan.cloud/): Posts on psychometrics and data science in R.

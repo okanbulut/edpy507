@@ -1,0 +1,37 @@
+/*-- scss:defaults --*/
+// mirtverse colours: navy #14284B, blue #2C5F8A, amber #F4A63A, teal #3FC1C9, sky #8FD3F4
+$primary: #2C5F8A;
+$secondary: #5B6B7F;
+$info: #3FC1C9;
+$warning: #F4A63A;
+$danger: #D1495B;
+$success: #2E8B57;
+$body-color: #1E2A3B;
+$link-color: #2C5F8A;
+$headings-color: #14284B;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$border-radius: .6rem;
+
+/*-- scss:rules --*/
+.navbar { border-bottom: 4px solid #F4A63A; }
+.navbar-brand { font-weight: 700; }
+h1.title { font-weight: 750; }
+h2 { border-bottom: 2px solid #E3EDF6; padding-bottom: .3rem; margin-top: 2rem; }
+
+.hero { display: flex; align-items: center; gap: 28px; padding: 28px 32px; border-radius: 1rem; color: #fff;
+  background: radial-gradient(circle at 85% 15%, rgba(63,193,201,.35), transparent 45%),
+              linear-gradient(120deg, #14284B, #2C5F8A); margin-bottom: 1.5rem; }
+.hero img { width: 130px; flex: 0 0 auto; }
+.hero h2 { color: #fff; border: 0; margin: 0 0 .4rem; }
+.hero p { color: #E6F2FB; margin: 0; }
+@media (max-width: 768px) { .hero { flex-direction: column; text-align: center; } }
+
+.week-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: .3rem 0 1rem; }
+.week-meta span { background: #E3EDF6; color: #14284B; border-radius: 1rem; padding: 2px 12px; font-size: .9rem; font-weight: 600; }
+.week-meta span.due { background: #F4A63A; }
+
+.callout.callout-style-default.callout-tip { border-left-color: #F4A63A; }
+.idea { background: #E9F8F9; border-left: 5px solid #3FC1C9; padding: 12px 16px; border-radius: .6rem; margin: 1rem 0; }
+.idea p:last-child { margin-bottom: 0; }
+
+table { font-size: .95rem; }

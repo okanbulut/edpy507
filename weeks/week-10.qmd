@@ -1,0 +1,39 @@
+---
+title: "10. Standard Setting"
+---
+
+::: {.week-meta}
+<span>Week 10</span><span>March 31</span><span class="due">Due: Assignment II (10%)</span>
+:::
+
+::: {.idea}
+**The big idea.** A cut score turns a scale into a decision, such as pass or fail. Standard setting is a structured way to collect expert judgments about where that line should be, and to show how much the line depends on who set it.
+:::
+
+## Topics
+
+- Why cut scores need a method: Defensibility and consequences
+- Performance level descriptors and the borderline examinee
+- Angoff and modified Angoff, with the Beuk compromise
+- The Bookmark method and the response probability
+- Panel agreement, the standard error of judgment and impact data
+- Reporting and evaluating a standard-setting study
+
+## Readings
+
+- The textbook chapters for this week are listed on Canvas.
+- [Book chapter 12: Cut scores, reporting and communicating results](https://www.okanbulut.com/mirtverse/book/reporting.html)
+- [Article: Standard setting with Angoff, Bookmark and the Beuk check](https://www.okanbulut.com/mirtverse/articles/standard-setting.html)
+
+## Lab
+
+In class, act as a standard-setting panel: Rate the items on the blank `rating_sheet()`, then upload the ratings to the Standard setting tab of the workbench and discuss the cut, the agreement and the impact.
+
+::: {.callout-tip}
+## Try this
+Compare the cut from your panel's first round with the second round. How much did discussion and impact data move it?
+:::
+
+::: {.callout-note appearance="simple"}
+**The validity question this week:** Are the consequences of the decisions defensible?
+:::

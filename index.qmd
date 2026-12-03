@@ -1,0 +1,57 @@
+---
+title: "EDPY 507: Measurement Theory I"
+subtitle: "University of Alberta · Winter 2027 · Wednesdays, 9:00 to 11:50 AM"
+toc: false
+---
+
+::: {.hero}
+![](figures/sticker.png){fig-alt="EDPY 507 sticker"}
+
+::: {}
+## Welcome to EDPY 507
+
+This course introduces the measurement concepts and models behind classical test theory (CTT) and item response theory (IRT). You will build, analyse and evaluate tests, and you will run every analysis yourself in R.
+:::
+:::
+
+## About the course
+
+EDPY 507 is for graduate students, researchers and practitioners who develop, evaluate and select measurement instruments. We start with the foundations of measurement and validity, then apply CTT and IRT to current problems in educational and psychological measurement. The course outline (syllabus) will be posted on Canvas.
+
+After this course, you should be able to:
+
+1. Read, interpret and critically evaluate measurement methods and results in the educational and psychological literature.
+2. Understand the procedures used to develop and analyse test items.
+3. Calculate and interpret reliability and validity evidence.
+4. Conduct a complete item and test analysis from both CTT and IRT perspectives in R.
+
+## How this site works
+
+- [Schedule](schedule.qmd) lists every week with its lecture, readings and due dates.
+- Each **lecture page** has the big idea, the topics, the readings, a hands-on lab and a short "Try this" exercise.
+- The [Labs](labs/index.qmd) walk through complete analyses with [mirtverse](https://www.okanbulut.com/mirtverse/), an R package that adds point-and-click apps, plain-language interpretations and ready-made plots to the mirt package.
+- [Getting started](getting-started.qmd) helps you install R, RStudio and mirtverse before the first class.
+
+Lecture slides, readings and grades are on Canvas.
+
+## Instructor
+
+[Dr. Okan Bulut](https://www.okanbulut.com), Centre for Research in Applied Measurement and Evaluation\
+Education Centre North 6-110\
+Email: <bulut@ualberta.ca> (email to book an in-person or virtual meeting)
+
+## Textbooks
+
+- Desjardins, C. D., & Bulut, O. (2018). *[Handbook of educational measurement and psychometrics using R](https://www.routledge.com/Handbook-of-Educational-Measurement-and-Psychometrics-Using-R/Desjardins-Bulut/p/book/9780367734671)*. CRC Press.
+- Finch, W. H., & French, B. F. (2018). *[Educational and psychological measurement](https://doi.org/10.4324/9781315650951)*. Routledge.
+- Free companion: Bulut, O. *[Item response theory with mirt and mirtverse](https://www.okanbulut.com/mirtverse/book/)*, an online book whose chapters match the IRT weeks.
+
+Both textbooks are available online through the University of Alberta Library.
+
+## Generative AI
+
+Generative AI tools may not be used to complete quizzes, assignments or the final exam. The mirtverse apps and functions used in this course run entirely on your own computer and do not use AI.
+
+::: {.callout-note appearance="simple"}
+Looking for last year's materials? The [Winter 2025 site](archive/2025/index.html) is archived and still online.
+:::

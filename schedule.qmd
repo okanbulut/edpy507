@@ -1,0 +1,25 @@
+---
+title: "Schedule"
+toc: false
+---
+
+All classes meet on Wednesdays from 9:00 to 11:50 AM. The schedule may change as the term goes on; Canvas has the final dates.
+
+| Date | Lecture | Due |
+|---|---|---|
+| January 6 | [1. Introduction to Measurement Theory](weeks/week-01.qmd) |  |
+| January 13 | [2. Classical Test Theory](weeks/week-02.qmd) |  |
+| January 20 | [3. Scaling Using CTT; Item Analysis](weeks/week-03.qmd) |  |
+| January 27 | *No lecture* | CTT Quiz (25%) |
+| February 3 | [4. Item Response Theory](weeks/week-04.qmd) |  |
+| February 10 | [5. Scaling Using IRT; Item Analysis, Part I](weeks/week-05.qmd) |  |
+| February 17 | *No class* | Reading Week |
+| February 24 | [6. Scaling Using IRT; Item Analysis, Part II](weeks/week-06.qmd) |  |
+| March 3 | [7. Item and Test Development](weeks/week-07.qmd) (pre-recorded) | Assignment I (10%) |
+| March 10 | *No lecture* | IRT Quiz (25%) |
+| March 17 | [8. Test Fairness, DIF and Bias](weeks/week-08.qmd) |  |
+| March 24 | [9. Modern Test Administration](weeks/week-09.qmd) |  |
+| March 31 | [10. Standard Setting](weeks/week-10.qmd) | Assignment II (10%) |
+| April 7 | *No lecture* | Final Exam (30%) |
+
+Quizzes and the final exam are completed on Canvas. Assignments are completed in groups of up to three.

@@ -1,0 +1,39 @@
+---
+title: "4. Item Response Theory"
+---
+
+::: {.week-meta}
+<span>Week 4</span><span>February 3</span>
+:::
+
+::: {.idea}
+**The big idea.** Item response theory models the probability of each answer as a function of a person's trait level and the item's characteristics. Items and people land on the same scale, so we can ask how well each item measures at each trait level.
+:::
+
+## Topics
+
+- Why go beyond CTT: Sample-dependent statistics and a common scale
+- The item characteristic curve
+- The Rasch, 1PL, 2PL and 3PL models
+- Assumptions: Unidimensionality, local independence and monotonicity
+- Estimating item parameters and comparing models (AIC, BIC, likelihood-ratio tests)
+- Why CTT and IRT usually agree on which items are hard
+
+## Readings
+
+- The textbook chapters for this week are listed on Canvas.
+- [Book chapter 2: The Rasch, 2PL and 3PL models](https://www.okanbulut.com/mirtverse/book/irt-models.html)
+- [Book chapter 3: Estimation and comparing models](https://www.okanbulut.com/mirtverse/book/estimation.html)
+
+## Lab
+
+Open the workbench with `launch_workbench()`, load the SAPA ability items, and let mirtverse compare the Rasch, 2PL and 3PL models in the Model tab.
+
+::: {.callout-tip}
+## Try this
+Compare the 2PL difficulty of each SAPA item with its CTT p-value from Week 3. Do the two rank the items the same way?
+:::
+
+::: {.callout-note appearance="simple"}
+**The validity question this week:** Does the model fit well enough to support the scale?
+:::
