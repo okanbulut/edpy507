@@ -289,49 +289,49 @@
   {
     "objectID": "getting-started.html",
     "href": "getting-started.html",
-    "title": "Getting started",
+    "title": "Start here",
     "section": "",
     "text": "This page gets your computer ready for EDPY 507. It takes about 20 minutes. If anything goes wrong, bring your laptop to the first class or email the instructor; nobody is expected to know R already."
   },
   {
     "objectID": "getting-started.html#install-r-and-rstudio",
     "href": "getting-started.html#install-r-and-rstudio",
-    "title": "Getting started",
+    "title": "Start here",
     "section": "1. Install R and RStudio",
     "text": "1. Install R and RStudio\n\nR is the language that runs every analysis. Download the latest version for your system from CRAN and install it with the default options.\nRStudio Desktop is the program you will work in. Download it from Posit and install it.\nWindows only: Some packages need Rtools. Install the version that matches your R version.\n\nOpen RStudio (not R). You should see four panes: The script editor, the console, the environment and the files/plots/help pane.\n\n\n\n\n\n\nTipNo laptop, or installation fails?\n\n\n\nUse Posit Cloud, which runs RStudio in your browser. Create a free account, start a new project and follow step 2 below."
   },
   {
     "objectID": "getting-started.html#install-mirtverse",
     "href": "getting-started.html#install-mirtverse",
-    "title": "Getting started",
+    "title": "Start here",
     "section": "2. Install mirtverse",
     "text": "2. Install mirtverse\nCopy this line into the RStudio console and press Enter. It installs mirtverse and everything it needs (mirt, psych, ggplot2, shiny and more):\ninstall.packages(\"mirtverse\",\n                 repos = c(\"https://okanbulut.r-universe.dev\", \"https://cloud.r-project.org\"))\nThe first installation can take several minutes."
   },
   {
     "objectID": "getting-started.html#check-your-setup",
     "href": "getting-started.html#check-your-setup",
-    "title": "Getting started",
+    "title": "Start here",
     "section": "3. Check your setup",
     "text": "3. Check your setup\nRun these lines. If you see the welcome page of the classical test theory app, you are ready:\nlibrary(mirtverse)\nlaunch_ctt()\nClose the app with the stop button in RStudio (the red sign above the console) or by closing the browser tab and pressing Esc in the console."
   },
   {
     "objectID": "getting-started.html#the-r-you-will-need",
     "href": "getting-started.html#the-r-you-will-need",
-    "title": "Getting started",
+    "title": "Start here",
     "section": "4. The R you will need",
     "text": "4. The R you will need\nYou will mostly click in the apps, and each app shows the R code it ran. These are the few things worth knowing to run that code yourself.\nScripts. Open a new script with File &gt; New File &gt; R Script. Run the current line with Ctrl+Enter (Cmd+Enter on a Mac). Save scripts so you can rerun an analysis later.\nObjects. &lt;- stores a result under a name:\nscores &lt;- c(12, 15, 9, 18)\nmean(scores)\nPackages. Install a package once with install.packages(\"name\"), then load it in every session with library(name).\nProjects. Use File &gt; New Project to keep a course folder together. RStudio then reads and saves files in that folder, so you don’t need setwd()."
   },
   {
     "objectID": "getting-started.html#reading-your-own-data",
     "href": "getting-started.html#reading-your-own-data",
-    "title": "Getting started",
+    "title": "Start here",
     "section": "5. Reading your own data",
     "text": "5. Reading your own data\nPut the data file in your project folder and read it with one of these:\n\n\n\nFile type\nCode\n\n\n\n\nCSV\ndata &lt;- read.csv(\"mydata.csv\")\n\n\nExcel\ndata &lt;- readxl::read_excel(\"mydata.xlsx\")\n\n\nSPSS\ndata &lt;- haven::read_sav(\"mydata.sav\")\n\n\nStata\ndata &lt;- haven::read_dta(\"mydata.dta\")\n\n\n\nThe apps can also read these files directly: Choose “Use my own data” in launch_ctt() or “Upload a file” in launch_workbench()."
   },
   {
     "objectID": "getting-started.html#getting-help",
     "href": "getting-started.html#getting-help",
-    "title": "Getting started",
+    "title": "Start here",
     "section": "Getting help",
     "text": "Getting help\n\n?mean opens the help page of a function; example(mean) runs its examples.\nEvery mirtverse function has a help page with examples, for example ?ctt_items.\nThe mirtverse website has a guide for people new to R.\nChapter 1 of Desjardins and Bulut (2018) introduces R for measurement."
   },
@@ -361,7 +361,7 @@
     "href": "index.html#how-this-site-works",
     "title": "EDPY 507: Measurement Theory I",
     "section": "How this site works",
-    "text": "How this site works\n\nSchedule lists every week with its lecture, readings and due dates.\nEach lecture page has the big idea, the topics, the readings, a hands-on lab and a short “Try this” exercise.\nThe Labs walk through complete analyses with mirtverse, an R package that adds point-and-click apps, plain-language interpretations and ready-made plots to the mirt package.\nGetting started helps you install R, RStudio and mirtverse before the first class.\n\nLecture slides, readings and grades are on Canvas."
+    "text": "How this site works\n\nSchedule lists every week with its lecture, readings and due dates.\nEach lecture page has the big idea, the topics, the readings, a hands-on lab and a short “Try this” exercise.\nThe Labs walk through complete analyses with mirtverse, an R package that adds point-and-click apps, plain-language interpretations and ready-made plots to the mirt package.\nStart here helps you install R, RStudio and mirtverse before the first class.\n\nLecture slides, readings and grades are on Canvas."
   },
   {
     "objectID": "index.html#instructor",
@@ -382,7 +382,7 @@
     "href": "index.html#generative-ai",
     "title": "EDPY 507: Measurement Theory I",
     "section": "Generative AI",
-    "text": "Generative AI\nGenerative AI tools may not be used to complete quizzes, assignments or the final exam. The mirtverse apps and functions used in this course run entirely on your own computer and do not use AI.\n\n\n\n\n\n\nLooking for last year’s materials? The Winter 2025 site is archived and still online."
+    "text": "Generative AI\nGenerative AI tools may not be used to complete quizzes, assignments or the final exam. The mirtverse apps and functions used in this course run entirely on your own computer and do not use AI."
   },
   {
     "objectID": "labs/index.html",
@@ -459,7 +459,7 @@
     "href": "weeks/week-01.html#lab",
     "title": "1. Introduction to Measurement Theory",
     "section": "Lab",
-    "text": "Lab\nInstall R, RStudio and mirtverse, then run the setup check on the Getting started page. Open the CTT app with launch_ctt() and click through the welcome page and the example data.\n\n\n\n\n\n\nTipTry this\n\n\n\nPick a test you know well (a driving test, a course exam, a depression screener). Write one sentence on what its scores are used for, and list two kinds of evidence you would want before trusting that use.\n\n\n\n\n\n\n\n\nThe validity question this week: What is the intended interpretation and use of the scores?"
+    "text": "Lab\nInstall R, RStudio and mirtverse, then run the setup check on the Start here page. Open the CTT app with launch_ctt() and click through the welcome page and the example data.\n\n\n\n\n\n\nTipTry this\n\n\n\nPick a test you know well (a driving test, a course exam, a depression screener). Write one sentence on what its scores are used for, and list two kinds of evidence you would want before trusting that use.\n\n\n\n\n\n\n\n\nThe validity question this week: What is the intended interpretation and use of the scores?"
   },
   {
     "objectID": "weeks/week-03.html",

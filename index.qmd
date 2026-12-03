@@ -30,7 +30,7 @@ After this course, you should be able to:
 - [Schedule](schedule.qmd) lists every week with its lecture, readings and due dates.
 - Each **lecture page** has the big idea, the topics, the readings, a hands-on lab and a short "Try this" exercise.
 - The [Labs](labs/index.qmd) walk through complete analyses with [mirtverse](https://www.okanbulut.com/mirtverse/), an R package that adds point-and-click apps, plain-language interpretations and ready-made plots to the mirt package.
-- [Getting started](getting-started.qmd) helps you install R, RStudio and mirtverse before the first class.
+- [Start here](getting-started.qmd) helps you install R, RStudio and mirtverse before the first class.
 
 Lecture slides, readings and grades are on Canvas.
 
@@ -51,7 +51,3 @@ Both textbooks are available online through the University of Alberta Library.
 ## Generative AI
 
 Generative AI tools may not be used to complete quizzes, assignments or the final exam. The mirtverse apps and functions used in this course run entirely on your own computer and do not use AI.
-
-::: {.callout-note appearance="simple"}
-Looking for last year's materials? The [Winter 2025 site](archive/2025/index.html) is archived and still online.
-:::
