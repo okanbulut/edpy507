@@ -56,7 +56,7 @@ website:
   page-footer:
     background: "#F4F8FC"
     left: "EDPY 507, Measurement Theory I · University of Alberta"
-    right: "Analyses run with [mirtverse](https://www.okanbulut.com/mirtverse/) · [Winter 2025 archive](archive/2025/index.html)"
+    right: "Analyses run with [mirtverse](https://www.okanbulut.com/mirtverse/)"
 
 format:
   html:
