@@ -14,6 +14,8 @@ This course introduces the measurement concepts and models behind classical test
 :::
 :::
 
+<div id="this-week" class="this-week" aria-live="polite"><div class="tw-label">This week</div><div class="tw-title"><a href="schedule.html">See the schedule</a></div></div>
+
 ## About the course
 
 EDPY 507 is for graduate students, researchers and practitioners who develop, evaluate and select measurement instruments. We start with the foundations of measurement and validity, then apply CTT and IRT to current problems in educational and psychological measurement. The course outline (syllabus) will be posted on Canvas.

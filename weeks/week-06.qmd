@@ -33,6 +33,57 @@ Finish the [IRT lab](../labs/irt.qmd) (scores and reliability). In the workbench
 For the SAPA test, where on the ability scale is the standard error smallest? Who would this test serve best, and who least?
 :::
 
+## In the real world
+
+::: {.realworld}
+**Reporting scale scores.** The GRE General Test reports its Verbal and Quantitative sections on a 130 to 170 scale, not as raw scores. Because the second section adapts to the first, two people can see items of different difficulty, so raw scores would not be comparable.
+
+*Think about it:* What would a test taker misunderstand if a raw score were reported instead?
+:::
+
+## Check yourself
+
+Pick an answer to see whether you are right. Nothing is recorded.
+
+::: {.selfcheck}
+**1. A person answers every item correctly. Which statement is true?**
+
+- [ ] ML and EAP give the same estimate
+- [x] ML has no finite estimate, but EAP does
+- [ ] EAP is undefined
+- [ ] Both are undefined
+
+::: {.why}
+The likelihood keeps rising with θ, so ML has no maximum. The prior keeps EAP finite.
+:::
+:::
+
+::: {.selfcheck}
+**2. In IRT, the standard error of θ:**
+
+- [ ] Is the same for everyone
+- [x] Changes along the scale
+- [ ] Equals the CTT SEM
+- [ ] Is always below 0.3
+
+::: {.why}
+It depends on how much information the items give at each trait level.
+:::
+:::
+
+::: {.selfcheck}
+**3. A student answers a long reading item in two seconds. The response is most likely:**
+
+- [ ] A careful answer
+- [x] A rapid guess
+- [ ] Evidence of high ability
+- [ ] A DIF effect
+
+::: {.why}
+Such a short time can't reflect reading the item, so it likely shows low effort.
+:::
+:::
+
 ::: {.callout-note appearance="simple"}
 **The validity question this week:** How precise are the scores, and for whom?
 :::

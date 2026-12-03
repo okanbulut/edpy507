@@ -34,6 +34,57 @@ In class, act as a standard-setting panel: Rate the items on the blank `rating_s
 Compare the cut from your panel's first round with the second round. How much did discussion and impact data move it?
 :::
 
+## In the real world
+
+::: {.realworld}
+**Moving a cut score.** In 2020, the California Supreme Court lowered the bar exam passing score from 1440 to 1390, after years of debate about whether the old cut, one of the highest in the US, kept out qualified candidates.
+
+*Think about it:* What evidence would you want before moving a cut score like this one?
+:::
+
+## Check yourself
+
+Pick an answer to see whether you are right. Nothing is recorded.
+
+::: {.selfcheck}
+**1. In the Angoff method, panelists estimate:**
+
+- [ ] The average score of all examinees
+- [x] The probability that a borderline examinee answers each item correctly
+- [ ] The difficulty of the whole test
+- [ ] How many people should pass
+
+::: {.why}
+The cut is the sum of these probabilities over the items.
+:::
+:::
+
+::: {.selfcheck}
+**2. In the Bookmark method, moving the response probability from .50 to .67 (with the same bookmark) will usually:**
+
+- [ ] Lower the cut score
+- [x] Raise the cut score
+- [ ] Not change the cut score
+- [ ] Remove the need for panelists
+
+::: {.why}
+A higher RP asks for a higher chance of success on the bookmarked item, so the matching θ is higher.
+:::
+:::
+
+::: {.selfcheck}
+**3. Impact data show panelists:**
+
+- [ ] The reliability of the test
+- [x] The share of examinees who would fall in each level under the proposed cut
+- [ ] Item parameters
+- [ ] DIF results
+
+::: {.why}
+Seeing the consequences helps panels check that a cut is reasonable.
+:::
+:::
+
 ::: {.callout-note appearance="simple"}
 **The validity question this week:** Are the consequences of the decisions defensible?
 :::

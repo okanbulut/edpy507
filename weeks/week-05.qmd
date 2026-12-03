@@ -35,6 +35,57 @@ Work through sections 1 to 4 of the [IRT lab](../labs/irt.qmd). In the workbench
 Find the SAPA item with the worst fit. Look at its item characteristic curve against the observed proportions. What does the misfit look like?
 :::
 
+## In the real world
+
+::: {.realworld}
+**Item banks in health care.** PROMIS, a set of patient-reported outcome measures funded by the US National Institutes of Health, calibrates its item banks for symptoms such as fatigue and depression with the graded response model. Clinics can give a short form or an adaptive test from the same bank and still report scores on one metric.
+
+*Think about it:* What must be true of the items for scores from different short forms to be comparable?
+:::
+
+## Check yourself
+
+Pick an answer to see whether you are right. Nothing is recorded.
+
+::: {.selfcheck}
+**1. Test information is highest at θ = 1. This means that:**
+
+- [ ] Most people have θ = 1
+- [x] The standard error of θ is smallest near θ = 1
+- [ ] The test is too easy
+- [ ] Items are biased at θ = 1
+
+::: {.why}
+SE(θ) = 1 / √information, so more information means a smaller standard error.
+:::
+:::
+
+::: {.selfcheck}
+**2. Two items have a Q3 of .30. This suggests:**
+
+- [ ] Both items fit well
+- [x] Local dependence, for example a shared passage
+- [ ] The items are too easy
+- [ ] Strong DIF
+
+::: {.why}
+Large residual correlations flag pairs that share something beyond the trait.
+:::
+:::
+
+::: {.selfcheck}
+**3. On a Wright map, most items sit well below most people. The test is:**
+
+- [ ] Well targeted
+- [ ] Too hard for this group
+- [x] Too easy for this group
+- [ ] Unreliable for everyone
+
+::: {.why}
+Items below the people are easy for them, so the test measures low trait levels best.
+:::
+:::
+
 ::: {.callout-note appearance="simple"}
 **The validity question this week:** Does each item measure the intended trait, for everyone?
 :::

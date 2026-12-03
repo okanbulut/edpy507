@@ -34,6 +34,57 @@ Follow Example 2 of book chapter 11 to build a short adaptive test, then repeat 
 How many items does the adaptive test need to match the precision of the full 16-item test? What would you lose by stopping earlier?
 :::
 
+## In the real world
+
+::: {.realworld}
+**The digital SAT.** Since 2023 (2024 in the US), the SAT is a multistage adaptive test. Each section has two modules, and the second module is easier or harder depending on how a student did on the first. The test is about an hour shorter than the paper version.
+
+*Think about it:* Why might a testing program choose multistage testing over item-by-item adaptive testing?
+:::
+
+## Check yourself
+
+Pick an answer to see whether you are right. Nothing is recorded.
+
+::: {.selfcheck}
+**1. A CAT usually picks the next item that:**
+
+- [ ] Is the hardest left
+- [ ] Was used least often
+- [x] Gives the most information at the current θ estimate, within the constraints
+- [ ] Comes next in the booklet
+
+::: {.why}
+Information is highest for items near the person's estimated level, subject to content and exposure rules.
+:::
+:::
+
+::: {.selfcheck}
+**2. Exposure control in adaptive testing aims to:**
+
+- [ ] Make tests longer
+- [x] Stop the same items from being overused and leaked
+- [ ] Raise reliability
+- [ ] Remove DIF
+
+::: {.why}
+Without it, the most informative items would appear for almost everyone.
+:::
+:::
+
+::: {.selfcheck}
+**3. Multistage testing differs from item-level CAT because it:**
+
+- [ ] Doesn't use IRT
+- [x] Routes people between preassembled modules
+- [ ] Gives everyone the same items
+- [ ] Has no scoring
+
+::: {.why}
+Modules can be reviewed by experts before use, and test takers can often revise answers within a module.
+:::
+:::
+
 ::: {.callout-note appearance="simple"}
 **The validity question this week:** Do delivery and scoring choices change what the scores mean?
 :::

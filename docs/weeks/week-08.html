@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9cb2d458bd142e6534332c6a99fc3bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-600421a239d25256905940697d78ab89.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -174,6 +174,10 @@ ul.task-list li input[type="checkbox"] {
     </ul>
   </li>
   <li class="nav-item">
+    <a class="nav-link" href="../glossary.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../resources.html"> 
 <span class="menu-text">Resources</span></a>
   </li>  
@@ -204,6 +208,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#topics" id="toc-topics" class="nav-link active" data-scroll-target="#topics">Topics</a></li>
   <li><a href="#readings" id="toc-readings" class="nav-link" data-scroll-target="#readings">Readings</a></li>
   <li><a href="#lab" id="toc-lab" class="nav-link" data-scroll-target="#lab">Lab</a></li>
+  <li><a href="#in-the-real-world" id="toc-in-the-real-world" class="nav-link" data-scroll-target="#in-the-real-world">In the real world</a></li>
+  <li><a href="#check-yourself" id="toc-check-yourself" class="nav-link" data-scroll-target="#check-yourself">Check yourself</a></li>
   </ul>
 </nav>
     </div>
@@ -267,6 +273,53 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-body-container callout-body">
 <p>Run Mantel-Haenszel and logistic regression on the same 0/1 items. Do they flag the same items? Look at the curves of one flagged item: Do the lines cross?</p>
+</div>
+</div>
+</section>
+<section id="in-the-real-world" class="level2">
+<h2 class="anchored" data-anchor-id="in-the-real-world">In the real world</h2>
+<div class="realworld">
+<p><strong>The Golden Rule settlement.</strong> In 1984, a lawsuit over an Illinois insurance licensing exam was settled with a rule that favoured items with small differences in percent correct between Black and White test takers. Measurement specialists objected that raw differences mix real group differences (impact) with item bias, and the field moved to methods such as Mantel-Haenszel that compare people with the same total score.</p>
+<p><em>Think about it:</em> Why is comparing groups at the same total score fairer than comparing raw percent correct?</p>
+</div>
+</section>
+<section id="check-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="check-yourself">Check yourself</h2>
+<p>Pick an answer to see whether you are right. Nothing is recorded.</p>
+<div class="selfcheck">
+<p><strong>1. DIF means that:</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">Two groups have different average scores</label></li>
+<li><label><input type="checkbox" checked="">People with the same trait level but from different groups perform differently on an item</label></li>
+<li><label><input type="checkbox">An item is too hard</label></li>
+<li><label><input type="checkbox">The test is unreliable</label></li>
+</ul>
+<div class="why">
+<p>DIF compares matched people. A difference in averages alone is impact.</p>
+</div>
+</div>
+<div class="selfcheck">
+<p><strong>2. Group A scores higher than group B on the whole test. This shows:</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">DIF in every item</label></li>
+<li><label><input type="checkbox">Bias against group B</label></li>
+<li><label><input type="checkbox" checked="">Impact, which may or may not involve DIF</label></li>
+<li><label><input type="checkbox">Low reliability</label></li>
+</ul>
+<div class="why">
+<p>Groups can differ for real reasons. Only matched comparisons can flag DIF.</p>
+</div>
+</div>
+<div class="selfcheck">
+<p><strong>3. In non-uniform DIF:</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="">The advantage changes along the trait, so the item curves cross</label></li>
+<li><label><input type="checkbox">One group is always favoured by the same amount</label></li>
+<li><label><input type="checkbox">No group is favoured</label></li>
+<li><label><input type="checkbox">Only the guessing parameter differs</label></li>
+</ul>
+<div class="why">
+<p>Uniform DIF shifts the curve; non-uniform DIF changes its slope.</p>
 </div>
 </div>
 <div class="callout callout-style-simple callout-note">
@@ -774,6 +827,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
   </div>
 </footer>
+<script>(function(){var o=(document.querySelector('meta[name="quarto:offset"]')||{}).content||"./";var s=document.createElement("script");s.src=o+"assets/site.js";document.body.appendChild(s);})();</script>
 
 
 

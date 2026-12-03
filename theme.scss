@@ -72,3 +72,37 @@ table { font-size: .95rem; }
   .thread-row { grid-template-columns: 1fr; } .thread-row.head { display: none; }
   .thread-row span:nth-child(1) { font-weight: 700; }
 }
+
+// Home: this week card
+.this-week { border: 2px solid #F4A63A; background: #FFF8EE; border-radius: .8rem; padding: 14px 18px; margin: 0 0 1.5rem; }
+.this-week .tw-label { font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #9A5B00; }
+.this-week .tw-title { font-size: 1.25rem; font-weight: 700; color: #14284B; margin: 2px 0 6px; }
+.this-week .tw-title a { color: #14284B; }
+.this-week ul { margin: 0; padding-left: 1.1rem; }
+
+// Lecture pages: in the real world
+.realworld { background: #F4F8FC; border-left: 5px solid #2C5F8A; border-radius: .6rem; padding: 12px 16px; margin: 1rem 0; }
+.realworld p:last-child { margin-bottom: 0; }
+
+// Lecture pages: self-check questions
+.selfcheck { border: 1px solid #E3EDF6; border-radius: .7rem; padding: 12px 16px 8px; margin: 0 0 1rem; }
+.selfcheck ul { list-style: none; padding-left: 0; margin: .4rem 0; }
+.selfcheck li.sc-option { border: 1px solid #D5E1EE; border-radius: .5rem; padding: 6px 12px; margin: 6px 0; cursor: pointer; transition: background .15s; }
+.selfcheck li.sc-option label { cursor: pointer; margin: 0; }
+.selfcheck li.sc-option:hover, .selfcheck li.sc-option:focus { background: #F4F8FC; outline: none; border-color: #2C5F8A; }
+.selfcheck li.sc-right { background: #E8F5EE !important; border-color: #2E8B57 !important; }
+.selfcheck li.sc-right::after { content: "  ✓ Correct"; color: #2E8B57; font-weight: 700; }
+.selfcheck li.sc-wrong { background: #FBEAEC !important; border-color: #D1495B !important; }
+.selfcheck li.sc-wrong::after { content: "  ✗ Try again"; color: #D1495B; font-weight: 700; }
+.selfcheck li.sc-dim { opacity: .55; cursor: default; }
+.selfcheck .why { display: none; background: #E9F8F9; border-radius: .5rem; padding: 8px 12px; margin: 6px 0 4px; }
+.selfcheck .why.show { display: block; }
+.selfcheck .why p:last-child { margin: 0; }
+
+// Glossary terms and hover cards
+.gl { border-bottom: 2px dotted #3FC1C9; cursor: help; }
+.tippy-box[data-theme~='gl'] { background: #14284B; color: #fff; font-size: .9rem; line-height: 1.4; }
+.tippy-box[data-theme~='gl'] a { color: #8FD3F4; }
+.tippy-box[data-theme~='gl'] .tippy-arrow { color: #14284B; }
+.glossary-list dt { color: #14284B; margin-top: .9rem; }
+.glossary-list dd { margin-left: 0; }

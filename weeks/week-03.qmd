@@ -34,6 +34,57 @@ Run all nine steps of `launch_ctt()` on the NFC data, then on SAT12 with its ans
 In the Correlations step, decide which set of NFC items to reverse by reading their wording. Then find the item with the lowest item-rest correlation and explain why people might answer it differently.
 :::
 
+## In the real world
+
+::: {.realworld}
+**Trying items before they count.** Every PISA cycle runs a field trial about a year before the main survey. Items with poor statistics, including items that behave differently across countries or languages, are revised or dropped before the main study.
+
+*Think about it:* Which item statistics from this week would you check first in a field trial?
+:::
+
+## Check yourself
+
+Pick an answer to see whether you are right. Nothing is recorded.
+
+::: {.selfcheck}
+**1. An item answered correctly by 90% of examinees is:**
+
+- [x] Easy (p = .90)
+- [ ] Hard (p = .90)
+- [ ] Highly discriminating
+- [ ] Miskeyed
+
+::: {.why}
+In CTT, p is the proportion correct, so a high p means an easy item.
+:::
+:::
+
+::: {.selfcheck}
+**2. An item has an item-rest correlation of −.20. The most likely cause is:**
+
+- [ ] The item is very easy
+- [x] A wrong key or a flawed item
+- [ ] High reliability
+- [ ] A normal result for hard items
+
+::: {.why}
+High scorers do worse on it than low scorers. Check the key and the distractors first.
+:::
+:::
+
+::: {.selfcheck}
+**3. A distractor works well when it is chosen:**
+
+- [ ] By nobody
+- [ ] More by high scorers than low scorers
+- [x] More by low scorers than high scorers
+- [ ] Equally by everyone
+
+::: {.why}
+A wrong option should attract the people who don't know the answer.
+:::
+:::
+
 ::: {.callout-note appearance="simple"}
 **The validity question this week:** Do the items work together, and do the scores relate to what they should?
 :::

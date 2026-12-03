@@ -1,0 +1,538 @@
+[
+ {
+  "term": "2PL model",
+  "aliases": [
+   "2pl"
+  ],
+  "week": 4,
+  "def": "An IRT model with a difficulty (b) and a discrimination (a) parameter for each item.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#two-pl",
+  "avoid": [],
+  "id": "2pl-model"
+ },
+ {
+  "term": "3PL model",
+  "aliases": [
+   "3pl"
+  ],
+  "week": 4,
+  "def": "The 2PL model plus a lower asymptote (c) for each item, so low-ability examinees can still answer correctly, for example by guessing.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#three-pl",
+  "avoid": [],
+  "id": "3pl-model"
+ },
+ {
+  "term": "Angoff method",
+  "aliases": [
+   "angoff"
+  ],
+  "week": 10,
+  "def": "A standard-setting method in which panelists estimate the chance that a borderline examinee answers each item correctly.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#standard-setting",
+  "avoid": [],
+  "id": "angoff-method"
+ },
+ {
+  "term": "Bookmark method",
+  "aliases": [
+   "bookmark"
+  ],
+  "week": 10,
+  "def": "A standard-setting method in which panelists place a bookmark in a booklet of items ordered by IRT difficulty.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#standard-setting",
+  "avoid": [],
+  "id": "bookmark-method"
+ },
+ {
+  "term": "Coefficient alpha",
+  "aliases": [
+   "coefficient alpha",
+   "alpha"
+  ],
+  "week": 2,
+  "def": "An internal-consistency estimate of reliability based on how strongly items covary. A lower bound when items are not tau-equivalent.",
+  "more": null,
+  "avoid": [],
+  "id": "coefficient-alpha"
+ },
+ {
+  "term": "Computerized adaptive testing (CAT)",
+  "aliases": [
+   "computerized adaptive testing",
+   "cat"
+  ],
+  "week": 9,
+  "def": "A test that picks each next item for the person from an item bank, based on the answers so far.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#computerized-adaptive-test",
+  "avoid": [],
+  "id": "computerized-adaptive-testing-cat"
+ },
+ {
+  "term": "Conditional standard error",
+  "aliases": [
+   "conditional standard errors"
+  ],
+  "week": 6,
+  "def": "The standard error of a trait estimate at a given trait level. In IRT it changes along the scale.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#standard-error",
+  "avoid": [],
+  "id": "conditional-standard-error"
+ },
+ {
+  "term": "Congeneric",
+  "aliases": [
+   "congeneric"
+  ],
+  "week": 2,
+  "def": "Measures of the same construct whose true scores are linear functions of each other. Items may differ in strength and in error.",
+  "more": null,
+  "avoid": [],
+  "id": "congeneric"
+ },
+ {
+  "term": "Construct",
+  "aliases": [
+   "constructs"
+  ],
+  "week": 1,
+  "def": "The trait or attribute a test is meant to measure, such as numeracy or anxiety. It cannot be observed directly, so we infer it from responses.",
+  "more": null,
+  "avoid": [],
+  "id": "construct"
+ },
+ {
+  "term": "Correction for attenuation",
+  "aliases": [
+   "correction for attenuation"
+  ],
+  "week": 3,
+  "def": "Estimates the correlation between true scores by dividing the observed correlation by the square root of the product of the reliabilities.",
+  "more": null,
+  "avoid": [],
+  "id": "correction-for-attenuation"
+ },
+ {
+  "term": "Criterion-referenced",
+  "aliases": [
+   "criterion-referenced"
+  ],
+  "week": 1,
+  "def": "A score interpretation that compares a person with a defined standard of performance, such as a cut score.",
+  "more": null,
+  "avoid": [],
+  "id": "criterion-referenced"
+ },
+ {
+  "term": "Cut score",
+  "aliases": [
+   "cut scores",
+   "cut score"
+  ],
+  "week": 10,
+  "def": "The score that separates two performance levels, such as pass and fail.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#cut-score",
+  "avoid": [],
+  "id": "cut-score"
+ },
+ {
+  "term": "Differential item functioning (DIF)",
+  "aliases": [
+   "dif"
+  ],
+  "week": 8,
+  "def": "An item works differently for groups of people with the same trait level. A statistical flag, not proof of bias.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#dif",
+  "avoid": [],
+  "id": "differential-item-functioning-dif"
+ },
+ {
+  "term": "Distractor analysis",
+  "aliases": [
+   "distractor analysis"
+  ],
+  "week": 3,
+  "def": "Checks who chose each wrong option. A good distractor attracts more low scorers than high scorers.",
+  "more": null,
+  "avoid": [],
+  "id": "distractor-analysis"
+ },
+ {
+  "term": "EAP",
+  "aliases": [
+   "eap"
+  ],
+  "week": 6,
+  "def": "Expected a posteriori: A trait estimate that is the mean of the person's posterior distribution. Works for every response pattern.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#eap",
+  "avoid": [],
+  "id": "eap"
+ },
+ {
+  "term": "Exposure control",
+  "aliases": [
+   "exposure control"
+  ],
+  "week": 9,
+  "def": "Limits on how often an item is used in adaptive testing, to protect test security.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#exposure",
+  "avoid": [],
+  "id": "exposure-control"
+ },
+ {
+  "term": "Field test",
+  "aliases": [
+   "field testing"
+  ],
+  "week": 7,
+  "def": "Trying new items on a sample from the target population to collect item statistics before the items count.",
+  "more": null,
+  "avoid": [],
+  "id": "field-test"
+ },
+ {
+  "term": "Graded response model (GRM)",
+  "aliases": [
+   "grm"
+  ],
+  "week": 5,
+  "def": "An IRT model for ordered categories, such as rating scales, that models the chance of reaching each category or higher.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#graded-response-model",
+  "avoid": [],
+  "id": "graded-response-model-grm"
+ },
+ {
+  "term": "Impact",
+  "aliases": [
+   "impact"
+  ],
+  "week": 8,
+  "def": "A real difference in the trait between groups. Unlike DIF, impact does not mean an item is unfair.",
+  "more": null,
+  "avoid": [
+   "impact data"
+  ],
+  "id": "impact"
+ },
+ {
+  "term": "Item bank",
+  "aliases": [
+   "item bank",
+   "item banks"
+  ],
+  "week": 7,
+  "def": "A collection of calibrated items, with their content codes and statistics, from which forms are built.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#item-bank",
+  "avoid": [],
+  "id": "item-bank"
+ },
+ {
+  "term": "Item characteristic curve (ICC)",
+  "aliases": [
+   "item characteristic curve"
+  ],
+  "week": 4,
+  "def": "The S-shaped curve that gives the probability of a correct (or higher) response at each trait level.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#item-characteristic-curve",
+  "avoid": [],
+  "id": "item-characteristic-curve-icc"
+ },
+ {
+  "term": "Item difficulty (p-value)",
+  "aliases": [
+   "item difficulty"
+  ],
+  "week": 3,
+  "def": "In CTT, the proportion of people who answer an item correctly. Higher p means an easier item.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#p-value",
+  "avoid": [],
+  "id": "item-difficulty-p-value"
+ },
+ {
+  "term": "Item discrimination",
+  "aliases": [
+   "item discrimination",
+   "discrimination"
+  ],
+  "week": 3,
+  "def": "How well an item separates people with high and low scores. In CTT, often the item-rest correlation; in IRT, the a parameter.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#discrimination",
+  "avoid": [],
+  "id": "item-discrimination"
+ },
+ {
+  "term": "Item fit",
+  "aliases": [
+   "item fit"
+  ],
+  "week": 5,
+  "def": "Whether an item's observed responses match what the model predicts. S-X2 and RMSEA are common checks.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#item-fit",
+  "avoid": [],
+  "id": "item-fit"
+ },
+ {
+  "term": "Item parameters",
+  "aliases": [
+   "item parameters"
+  ],
+  "week": 5,
+  "def": "The numbers that describe an item in an IRT model, such as difficulty (b), discrimination (a) and lower asymptote (c).",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#item-parameters",
+  "avoid": [],
+  "id": "item-parameters"
+ },
+ {
+  "term": "Item-rest correlation",
+  "aliases": [
+   "item-rest"
+  ],
+  "week": 3,
+  "def": "The correlation between an item and the total of the other items. Items below about .20 deserve a second look.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#item-total-correlation",
+  "avoid": [],
+  "id": "item-rest-correlation"
+ },
+ {
+  "term": "Local independence",
+  "aliases": [
+   "local independence"
+  ],
+  "week": 4,
+  "def": "The assumption that item responses are unrelated once the trait is taken into account.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#local-independence",
+  "avoid": [],
+  "id": "local-independence"
+ },
+ {
+  "term": "Mantel-Haenszel",
+  "aliases": [
+   "mantel-haenszel"
+  ],
+  "week": 8,
+  "def": "A DIF method for 0/1 items that compares groups at each total score. ETS classes A, B and C describe its size.",
+  "more": null,
+  "avoid": [],
+  "id": "mantel-haenszel"
+ },
+ {
+  "term": "Measurement error",
+  "aliases": [
+   "error score"
+  ],
+  "week": 2,
+  "def": "The difference between an observed score and the true score. In CTT it is random, averages zero and is unrelated to the true score.",
+  "more": null,
+  "avoid": [],
+  "id": "measurement-error"
+ },
+ {
+  "term": "Multistage testing",
+  "aliases": [
+   "multistage testing"
+  ],
+  "week": 9,
+  "def": "An adaptive test that routes people between preassembled modules instead of single items.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#multistage-test",
+  "avoid": [],
+  "id": "multistage-testing"
+ },
+ {
+  "term": "Norm-referenced",
+  "aliases": [
+   "norm-referenced"
+  ],
+  "week": 1,
+  "def": "A score interpretation that compares a person with a reference group, such as a percentile rank.",
+  "more": null,
+  "avoid": [],
+  "id": "norm-referenced"
+ },
+ {
+  "term": "Omega",
+  "aliases": [
+   "omega"
+  ],
+  "week": 2,
+  "def": "A reliability estimate from a factor model that lets items differ in how strongly they reflect the trait.",
+  "more": null,
+  "avoid": [],
+  "id": "omega"
+ },
+ {
+  "term": "Parallel tests",
+  "aliases": [
+   "parallel"
+  ],
+  "week": 2,
+  "def": "Tests that give every person the same true score and have equal error variances. Their scores correlate at the level of the reliability.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#parallel-forms",
+  "avoid": [],
+  "id": "parallel-tests"
+ },
+ {
+  "term": "Q3",
+  "aliases": [
+   "q3"
+  ],
+  "week": 5,
+  "def": "The correlation between two items' residuals after the trait is taken out. Large values flag local dependence.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#q3",
+  "avoid": [],
+  "id": "q3"
+ },
+ {
+  "term": "Rapid guessing",
+  "aliases": [
+   "rapid guessing"
+  ],
+  "week": 6,
+  "def": "Answers given too quickly to reflect real effort. Response times help flag them.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#rapid-guessing",
+  "avoid": [],
+  "id": "rapid-guessing"
+ },
+ {
+  "term": "Rasch model",
+  "aliases": [
+   "rasch"
+  ],
+  "week": 4,
+  "def": "An IRT model with one difficulty parameter per item and the same discrimination for all items. The sum score holds all the information about the trait.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#rasch-model",
+  "avoid": [],
+  "id": "rasch-model"
+ },
+ {
+  "term": "Reliability",
+  "aliases": [
+   "reliability"
+  ],
+  "week": 2,
+  "def": "The share of observed-score variance that is true-score variance. It runs from 0 (all error) to 1 (no error).",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#marginal-reliability",
+  "avoid": [],
+  "id": "reliability"
+ },
+ {
+  "term": "Response probability (RP)",
+  "aliases": [
+   "response probability"
+  ],
+  "week": 10,
+  "def": "The chance of success that defines mastery of an item in the Bookmark method, often .67.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#response-probability",
+  "avoid": [],
+  "id": "response-probability-rp"
+ },
+ {
+  "term": "Scale of measurement",
+  "aliases": [
+   "scales of measurement"
+  ],
+  "week": 1,
+  "def": "How numbers relate to the property measured: Nominal, ordinal, interval or ratio. It decides which summaries make sense.",
+  "more": null,
+  "avoid": [],
+  "id": "scale-of-measurement"
+ },
+ {
+  "term": "Spearman-Brown formula",
+  "aliases": [
+   "spearman-brown"
+  ],
+  "week": 2,
+  "def": "Predicts the reliability of a longer or shorter test built from parallel items.",
+  "more": null,
+  "avoid": [],
+  "id": "spearman-brown-formula"
+ },
+ {
+  "term": "Standard error of measurement (SEM)",
+  "aliases": [
+   "standard error of measurement"
+  ],
+  "week": 2,
+  "def": "The typical size of measurement error in score points: SD times the square root of (1 - reliability). Used to put a band around a score.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#standard-error-of-measurement",
+  "avoid": [],
+  "id": "standard-error-of-measurement-sem"
+ },
+ {
+  "term": "Tau-equivalent",
+  "aliases": [
+   "tau-equivalent"
+  ],
+  "week": 2,
+  "def": "Measures with the same true score for each person but possibly different error variances. Coefficient alpha equals reliability only under this condition.",
+  "more": null,
+  "avoid": [],
+  "id": "tau-equivalent"
+ },
+ {
+  "term": "Test blueprint",
+  "aliases": [
+   "blueprint"
+  ],
+  "week": 7,
+  "def": "A plan that lists the content and skills a test covers and how many items each gets.",
+  "more": null,
+  "avoid": [],
+  "id": "test-blueprint"
+ },
+ {
+  "term": "Test information",
+  "aliases": [
+   "test information",
+   "information"
+  ],
+  "week": 5,
+  "def": "How precisely a test measures at each trait level. The standard error is 1 over the square root of information.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#test-information",
+  "avoid": [],
+  "id": "test-information"
+ },
+ {
+  "term": "True score",
+  "aliases": [
+   "true score"
+  ],
+  "week": 2,
+  "def": "In CTT, the average score a person would get over endless independent repetitions of the same test. Observed score = true score + error.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#classical-test-theory",
+  "avoid": [],
+  "id": "true-score"
+ },
+ {
+  "term": "Unidimensionality",
+  "aliases": [
+   "unidimensionality"
+  ],
+  "week": 4,
+  "def": "The assumption that one latent trait explains the item responses.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#dimensionality",
+  "avoid": [],
+  "id": "unidimensionality"
+ },
+ {
+  "term": "Validity",
+  "aliases": [
+   "validity"
+  ],
+  "week": 1,
+  "def": "The degree to which evidence and theory support a specific interpretation and use of test scores. It is a property of a use, not of a test.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#validity-argument",
+  "avoid": [],
+  "id": "validity"
+ },
+ {
+  "term": "Wright map",
+  "aliases": [
+   "wright map"
+  ],
+  "week": 5,
+  "def": "A picture that puts people and items on the same scale, so you can see whether the items target the people.",
+  "more": "https://www.okanbulut.com/mirtverse/articles/glossary.html#wright-map",
+  "avoid": [],
+  "id": "wright-map"
+ }
+]

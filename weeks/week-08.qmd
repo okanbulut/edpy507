@@ -33,6 +33,57 @@ In `launch_ctt()`, run the Fairness step on the NFC data (women and men). Then r
 Run Mantel-Haenszel and logistic regression on the same 0/1 items. Do they flag the same items? Look at the curves of one flagged item: Do the lines cross?
 :::
 
+## In the real world
+
+::: {.realworld}
+**The Golden Rule settlement.** In 1984, a lawsuit over an Illinois insurance licensing exam was settled with a rule that favoured items with small differences in percent correct between Black and White test takers. Measurement specialists objected that raw differences mix real group differences (impact) with item bias, and the field moved to methods such as Mantel-Haenszel that compare people with the same total score.
+
+*Think about it:* Why is comparing groups at the same total score fairer than comparing raw percent correct?
+:::
+
+## Check yourself
+
+Pick an answer to see whether you are right. Nothing is recorded.
+
+::: {.selfcheck}
+**1. DIF means that:**
+
+- [ ] Two groups have different average scores
+- [x] People with the same trait level but from different groups perform differently on an item
+- [ ] An item is too hard
+- [ ] The test is unreliable
+
+::: {.why}
+DIF compares matched people. A difference in averages alone is impact.
+:::
+:::
+
+::: {.selfcheck}
+**2. Group A scores higher than group B on the whole test. This shows:**
+
+- [ ] DIF in every item
+- [ ] Bias against group B
+- [x] Impact, which may or may not involve DIF
+- [ ] Low reliability
+
+::: {.why}
+Groups can differ for real reasons. Only matched comparisons can flag DIF.
+:::
+:::
+
+::: {.selfcheck}
+**3. In non-uniform DIF:**
+
+- [x] The advantage changes along the trait, so the item curves cross
+- [ ] One group is always favoured by the same amount
+- [ ] No group is favoured
+- [ ] Only the guessing parameter differs
+
+::: {.why}
+Uniform DIF shifts the curve; non-uniform DIF changes its slope.
+:::
+:::
+
 ::: {.callout-note appearance="simple"}
 **The validity question this week:** Do the scores mean the same thing for every group?
 :::

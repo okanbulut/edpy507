@@ -25,7 +25,21 @@
     "href": "weeks/week-10.html#lab",
     "title": "10. Standard Setting",
     "section": "Lab",
-    "text": "Lab\nIn class, act as a standard-setting panel: Rate the items on the blank rating_sheet(), then upload the ratings to the Standard setting tab of the workbench and discuss the cut, the agreement and the impact.\n\n\n\n\n\n\nTipTry this\n\n\n\nCompare the cut from your panel’s first round with the second round. How much did discussion and impact data move it?\n\n\n\n\n\n\n\n\nThe validity question this week: Are the consequences of the decisions defensible?"
+    "text": "Lab\nIn class, act as a standard-setting panel: Rate the items on the blank rating_sheet(), then upload the ratings to the Standard setting tab of the workbench and discuss the cut, the agreement and the impact.\n\n\n\n\n\n\nTipTry this\n\n\n\nCompare the cut from your panel’s first round with the second round. How much did discussion and impact data move it?"
+  },
+  {
+    "objectID": "weeks/week-10.html#in-the-real-world",
+    "href": "weeks/week-10.html#in-the-real-world",
+    "title": "10. Standard Setting",
+    "section": "In the real world",
+    "text": "In the real world\n\nMoving a cut score. In 2020, the California Supreme Court lowered the bar exam passing score from 1440 to 1390, after years of debate about whether the old cut, one of the highest in the US, kept out qualified candidates.\nThink about it: What evidence would you want before moving a cut score like this one?"
+  },
+  {
+    "objectID": "weeks/week-10.html#check-yourself",
+    "href": "weeks/week-10.html#check-yourself",
+    "title": "10. Standard Setting",
+    "section": "Check yourself",
+    "text": "Check yourself\nPick an answer to see whether you are right. Nothing is recorded.\n\n1. In the Angoff method, panelists estimate:\n\nThe average score of all examinees\nThe probability that a borderline examinee answers each item correctly\nThe difficulty of the whole test\nHow many people should pass\n\n\nThe cut is the sum of these probabilities over the items.\n\n\n\n2. In the Bookmark method, moving the response probability from .50 to .67 (with the same bookmark) will usually:\n\nLower the cut score\nRaise the cut score\nNot change the cut score\nRemove the need for panelists\n\n\nA higher RP asks for a higher chance of success on the bookmarked item, so the matching θ is higher.\n\n\n\n3. Impact data show panelists:\n\nThe reliability of the test\nThe share of examinees who would fall in each level under the proposed cut\nItem parameters\nDIF results\n\n\nSeeing the consequences helps panels check that a cut is reasonable.\n\n\n\n\n\n\n\n\nThe validity question this week: Are the consequences of the decisions defensible?"
   },
   {
     "objectID": "weeks/week-08.html",
@@ -53,7 +67,21 @@
     "href": "weeks/week-08.html#lab",
     "title": "8. Test Fairness, DIF and Bias",
     "section": "Lab",
-    "text": "Lab\nIn launch_ctt(), run the Fairness step on the NFC data (women and men). Then run IRT-based DIF on the same items in the workbench.\n\n\n\n\n\n\nTipTry this\n\n\n\nRun Mantel-Haenszel and logistic regression on the same 0/1 items. Do they flag the same items? Look at the curves of one flagged item: Do the lines cross?\n\n\n\n\n\n\n\n\nThe validity question this week: Do the scores mean the same thing for every group?"
+    "text": "Lab\nIn launch_ctt(), run the Fairness step on the NFC data (women and men). Then run IRT-based DIF on the same items in the workbench.\n\n\n\n\n\n\nTipTry this\n\n\n\nRun Mantel-Haenszel and logistic regression on the same 0/1 items. Do they flag the same items? Look at the curves of one flagged item: Do the lines cross?"
+  },
+  {
+    "objectID": "weeks/week-08.html#in-the-real-world",
+    "href": "weeks/week-08.html#in-the-real-world",
+    "title": "8. Test Fairness, DIF and Bias",
+    "section": "In the real world",
+    "text": "In the real world\n\nThe Golden Rule settlement. In 1984, a lawsuit over an Illinois insurance licensing exam was settled with a rule that favoured items with small differences in percent correct between Black and White test takers. Measurement specialists objected that raw differences mix real group differences (impact) with item bias, and the field moved to methods such as Mantel-Haenszel that compare people with the same total score.\nThink about it: Why is comparing groups at the same total score fairer than comparing raw percent correct?"
+  },
+  {
+    "objectID": "weeks/week-08.html#check-yourself",
+    "href": "weeks/week-08.html#check-yourself",
+    "title": "8. Test Fairness, DIF and Bias",
+    "section": "Check yourself",
+    "text": "Check yourself\nPick an answer to see whether you are right. Nothing is recorded.\n\n1. DIF means that:\n\nTwo groups have different average scores\nPeople with the same trait level but from different groups perform differently on an item\nAn item is too hard\nThe test is unreliable\n\n\nDIF compares matched people. A difference in averages alone is impact.\n\n\n\n2. Group A scores higher than group B on the whole test. This shows:\n\nDIF in every item\nBias against group B\nImpact, which may or may not involve DIF\nLow reliability\n\n\nGroups can differ for real reasons. Only matched comparisons can flag DIF.\n\n\n\n3. In non-uniform DIF:\n\nThe advantage changes along the trait, so the item curves cross\nOne group is always favoured by the same amount\nNo group is favoured\nOnly the guessing parameter differs\n\n\nUniform DIF shifts the curve; non-uniform DIF changes its slope.\n\n\n\n\n\n\n\n\nThe validity question this week: Do the scores mean the same thing for every group?"
   },
   {
     "objectID": "weeks/week-06.html",
@@ -81,7 +109,21 @@
     "href": "weeks/week-06.html#lab",
     "title": "6. Scaling Using IRT; Item Analysis, Part II",
     "section": "Lab",
-    "text": "Lab\nFinish the IRT lab (scores and reliability). In the workbench, open the Scores tab, and try the Response times tab with the simulated example.\n\n\n\n\n\n\nTipTry this\n\n\n\nFor the SAPA test, where on the ability scale is the standard error smallest? Who would this test serve best, and who least?\n\n\n\n\n\n\n\n\nThe validity question this week: How precise are the scores, and for whom?"
+    "text": "Lab\nFinish the IRT lab (scores and reliability). In the workbench, open the Scores tab, and try the Response times tab with the simulated example.\n\n\n\n\n\n\nTipTry this\n\n\n\nFor the SAPA test, where on the ability scale is the standard error smallest? Who would this test serve best, and who least?"
+  },
+  {
+    "objectID": "weeks/week-06.html#in-the-real-world",
+    "href": "weeks/week-06.html#in-the-real-world",
+    "title": "6. Scaling Using IRT; Item Analysis, Part II",
+    "section": "In the real world",
+    "text": "In the real world\n\nReporting scale scores. The GRE General Test reports its Verbal and Quantitative sections on a 130 to 170 scale, not as raw scores. Because the second section adapts to the first, two people can see items of different difficulty, so raw scores would not be comparable.\nThink about it: What would a test taker misunderstand if a raw score were reported instead?"
+  },
+  {
+    "objectID": "weeks/week-06.html#check-yourself",
+    "href": "weeks/week-06.html#check-yourself",
+    "title": "6. Scaling Using IRT; Item Analysis, Part II",
+    "section": "Check yourself",
+    "text": "Check yourself\nPick an answer to see whether you are right. Nothing is recorded.\n\n1. A person answers every item correctly. Which statement is true?\n\nML and EAP give the same estimate\nML has no finite estimate, but EAP does\nEAP is undefined\nBoth are undefined\n\n\nThe likelihood keeps rising with θ, so ML has no maximum. The prior keeps EAP finite.\n\n\n\n2. In IRT, the standard error of θ:\n\nIs the same for everyone\nChanges along the scale\nEquals the CTT SEM\nIs always below 0.3\n\n\nIt depends on how much information the items give at each trait level.\n\n\n\n3. A student answers a long reading item in two seconds. The response is most likely:\n\nA careful answer\nA rapid guess\nEvidence of high ability\nA DIF effect\n\n\nSuch a short time can’t reflect reading the item, so it likely shows low effort.\n\n\n\n\n\n\n\n\nThe validity question this week: How precise are the scores, and for whom?"
   },
   {
     "objectID": "weeks/week-04.html",
@@ -109,7 +151,21 @@
     "href": "weeks/week-04.html#lab",
     "title": "4. Item Response Theory",
     "section": "Lab",
-    "text": "Lab\nOpen the workbench with launch_workbench(), load the SAPA ability items, and let mirtverse compare the Rasch, 2PL and 3PL models in the Model tab.\n\n\n\n\n\n\nTipTry this\n\n\n\nCompare the 2PL difficulty of each SAPA item with its CTT p-value from Week 3. Do the two rank the items the same way?\n\n\n\n\n\n\n\n\nThe validity question this week: Does the model fit well enough to support the scale?"
+    "text": "Lab\nOpen the workbench with launch_workbench(), load the SAPA ability items, and let mirtverse compare the Rasch, 2PL and 3PL models in the Model tab.\n\n\n\n\n\n\nTipTry this\n\n\n\nCompare the 2PL difficulty of each SAPA item with its CTT p-value from Week 3. Do the two rank the items the same way?"
+  },
+  {
+    "objectID": "weeks/week-04.html#in-the-real-world",
+    "href": "weeks/week-04.html#in-the-real-world",
+    "title": "4. Item Response Theory",
+    "section": "In the real world",
+    "text": "In the real world\n\nDifferent booklets, one scale. In PISA, students answer different booklets, and each booklet covers only part of the item pool. IRT puts all students on one scale, so results can be compared across booklets, countries and survey years.\nThink about it: Why could CTT sum scores not do this?"
+  },
+  {
+    "objectID": "weeks/week-04.html#check-yourself",
+    "href": "weeks/week-04.html#check-yourself",
+    "title": "4. Item Response Theory",
+    "section": "Check yourself",
+    "text": "Check yourself\nPick an answer to see whether you are right. Nothing is recorded.\n\n1. In the 2PL model, the difficulty b is the trait level where:\n\nThe item has the most guessing\nThe probability of a correct answer is .50\nThe curve is flattest\nHalf of the people took the item\n\n\nWith no lower asymptote, the curve crosses .50 at θ = b. In the 3PL model it crosses halfway between c and 1.\n\n\n\n2. Which model allows low-ability examinees to answer correctly by guessing?\n\nRasch\n1PL\n2PL\n3PL\n\n\nThe 3PL adds a lower asymptote c for each item.\n\n\n\n3. Local independence means that:\n\nItems are written by different people\nItem responses are unrelated once the trait is taken into account\nItems have different difficulties\nPeople answer without help\n\n\nIf two items share something beyond the trait, such as a passage, their responses stay related after conditioning on θ.\n\n\n\n\n\n\n\n\nThe validity question this week: Does the model fit well enough to support the scale?"
   },
   {
     "objectID": "weeks/week-02.html",
@@ -137,7 +193,21 @@
     "href": "weeks/week-02.html#lab",
     "title": "2. Classical Test Theory",
     "section": "Lab",
-    "text": "Lab\nIn launch_ctt(), load the Need for Cognition example and work through the Reliability and Split-half steps. Download the R script at the end.\n\n\n\n\n\n\nTipTry this\n\n\n\nUse the Spearman-Brown slider to find how many items the NFC scale would need for a reliability of .90. Is that a practical test length?\n\n\n\n\n\n\n\n\nThe validity question this week: How consistent are the scores, and how much error is in one person’s score?"
+    "text": "Lab\nIn launch_ctt(), load the Need for Cognition example and work through the Reliability and Split-half steps. Download the R script at the end.\n\n\n\n\n\n\nTipTry this\n\n\n\nUse the Spearman-Brown slider to find how many items the NFC scale would need for a reliability of .90. Is that a practical test length?"
+  },
+  {
+    "objectID": "weeks/week-02.html#in-the-real-world",
+    "href": "weeks/week-02.html#in-the-real-world",
+    "title": "2. Classical Test Theory",
+    "section": "In the real world",
+    "text": "In the real world\n\nPersonality types that change. The Myers-Briggs Type Indicator sorts people into types. Reviews report that as many as half of the people who retake it get a different type, sometimes after only five weeks (Pittenger, 2005).\nThink about it: Why do cut-offs that sort people into types make the effect of measurement error worse?"
+  },
+  {
+    "objectID": "weeks/week-02.html#check-yourself",
+    "href": "weeks/week-02.html#check-yourself",
+    "title": "2. Classical Test Theory",
+    "section": "Check yourself",
+    "text": "Check yourself\nPick an answer to see whether you are right. Nothing is recorded.\n\n1. A reliability of .80 means that:\n\n80% of the observed-score variance is true-score variance\n80% of the people were measured correctly\nThe scores are 80% valid\nEach score has 20 points of error\n\n\nReliability is a ratio of variances for a group, not a statement about each person or about validity.\n\n\n\n2. A test has an SD of 10 and a reliability of .91. What is the SEM?\n\n0.9\n3\n9\n1\n\n\nSEM = 10 × √(1 − .91) = 10 × 0.3 = 3 points.\n\n\n\n3. A test with reliability .60 is doubled in length with parallel items. The predicted reliability is:\n\n1.20\n.80\n.75\n.60\n\n\nSpearman-Brown: 2 × .60 / (1 + .60) = .75.\n\n\n\n\n\n\n\n\nThe validity question this week: How consistent are the scores, and how much error is in one person’s score?"
   },
   {
     "objectID": "schedule.html",
@@ -299,6 +369,13 @@
     "title": "Lab: Classical test theory",
     "section": "Reference",
     "text": "Reference\nGrass, J., Krieger, F., Paulus, P., Greiff, S., Strobel, A., & Strobel, A. (2019). Thinking in action: Need for Cognition predicts self-control together with action orientation. PLOS ONE, 14(8), e0220282. https://doi.org/10.1371/journal.pone.0220282. Data: https://osf.io/wn8xm/."
+  },
+  {
+    "objectID": "glossary.html",
+    "href": "glossary.html",
+    "title": "Glossary",
+    "section": "",
+    "text": "Each term links to the lecture where it first comes up. On the lecture pages, terms with a dotted underline show this definition when you hover over or tap them. Where the mirtverse glossary has a longer entry with pictures and R code, “More” links to it.\n\n\n2PL model\n\nAn IRT model with a difficulty (b) and a discrimination (a) parameter for each item. Lecture 4 More\n\n3PL model\n\nThe 2PL model plus a lower asymptote (c) for each item, so low-ability examinees can still answer correctly, for example by guessing. Lecture 4 More\n\nAngoff method\n\nA standard-setting method in which panelists estimate the chance that a borderline examinee answers each item correctly. Lecture 10 More\n\nBookmark method\n\nA standard-setting method in which panelists place a bookmark in a booklet of items ordered by IRT difficulty. Lecture 10 More\n\nCoefficient alpha\n\nAn internal-consistency estimate of reliability based on how strongly items covary. A lower bound when items are not tau-equivalent. Lecture 2\n\nComputerized adaptive testing (CAT)\n\nA test that picks each next item for the person from an item bank, based on the answers so far. Lecture 9 More\n\nConditional standard error\n\nThe standard error of a trait estimate at a given trait level. In IRT it changes along the scale. Lecture 6 More\n\nCongeneric\n\nMeasures of the same construct whose true scores are linear functions of each other. Items may differ in strength and in error. Lecture 2\n\nConstruct\n\nThe trait or attribute a test is meant to measure, such as numeracy or anxiety. It cannot be observed directly, so we infer it from responses. Lecture 1\n\nCorrection for attenuation\n\nEstimates the correlation between true scores by dividing the observed correlation by the square root of the product of the reliabilities. Lecture 3\n\nCriterion-referenced\n\nA score interpretation that compares a person with a defined standard of performance, such as a cut score. Lecture 1\n\nCut score\n\nThe score that separates two performance levels, such as pass and fail. Lecture 10 More\n\nDifferential item functioning (DIF)\n\nAn item works differently for groups of people with the same trait level. A statistical flag, not proof of bias. Lecture 8 More\n\nDistractor analysis\n\nChecks who chose each wrong option. A good distractor attracts more low scorers than high scorers. Lecture 3\n\nEAP\n\nExpected a posteriori: A trait estimate that is the mean of the person’s posterior distribution. Works for every response pattern. Lecture 6 More\n\nExposure control\n\nLimits on how often an item is used in adaptive testing, to protect test security. Lecture 9 More\n\nField test\n\nTrying new items on a sample from the target population to collect item statistics before the items count. Lecture 7\n\nGraded response model (GRM)\n\nAn IRT model for ordered categories, such as rating scales, that models the chance of reaching each category or higher. Lecture 5 More\n\nImpact\n\nA real difference in the trait between groups. Unlike DIF, impact does not mean an item is unfair. Lecture 8\n\nItem bank\n\nA collection of calibrated items, with their content codes and statistics, from which forms are built. Lecture 7 More\n\nItem characteristic curve (ICC)\n\nThe S-shaped curve that gives the probability of a correct (or higher) response at each trait level. Lecture 4 More\n\nItem difficulty (p-value)\n\nIn CTT, the proportion of people who answer an item correctly. Higher p means an easier item. Lecture 3 More\n\nItem discrimination\n\nHow well an item separates people with high and low scores. In CTT, often the item-rest correlation; in IRT, the a parameter. Lecture 3 More\n\nItem fit\n\nWhether an item’s observed responses match what the model predicts. S-X2 and RMSEA are common checks. Lecture 5 More\n\nItem parameters\n\nThe numbers that describe an item in an IRT model, such as difficulty (b), discrimination (a) and lower asymptote (c). Lecture 5 More\n\nItem-rest correlation\n\nThe correlation between an item and the total of the other items. Items below about .20 deserve a second look. Lecture 3 More\n\nLocal independence\n\nThe assumption that item responses are unrelated once the trait is taken into account. Lecture 4 More\n\nMantel-Haenszel\n\nA DIF method for 0/1 items that compares groups at each total score. ETS classes A, B and C describe its size. Lecture 8\n\nMeasurement error\n\nThe difference between an observed score and the true score. In CTT it is random, averages zero and is unrelated to the true score. Lecture 2\n\nMultistage testing\n\nAn adaptive test that routes people between preassembled modules instead of single items. Lecture 9 More\n\nNorm-referenced\n\nA score interpretation that compares a person with a reference group, such as a percentile rank. Lecture 1\n\nOmega\n\nA reliability estimate from a factor model that lets items differ in how strongly they reflect the trait. Lecture 2\n\nParallel tests\n\nTests that give every person the same true score and have equal error variances. Their scores correlate at the level of the reliability. Lecture 2 More\n\nQ3\n\nThe correlation between two items’ residuals after the trait is taken out. Large values flag local dependence. Lecture 5 More\n\nRapid guessing\n\nAnswers given too quickly to reflect real effort. Response times help flag them. Lecture 6 More\n\nRasch model\n\nAn IRT model with one difficulty parameter per item and the same discrimination for all items. The sum score holds all the information about the trait. Lecture 4 More\n\nReliability\n\nThe share of observed-score variance that is true-score variance. It runs from 0 (all error) to 1 (no error). Lecture 2 More\n\nResponse probability (RP)\n\nThe chance of success that defines mastery of an item in the Bookmark method, often .67. Lecture 10 More\n\nScale of measurement\n\nHow numbers relate to the property measured: Nominal, ordinal, interval or ratio. It decides which summaries make sense. Lecture 1\n\nSpearman-Brown formula\n\nPredicts the reliability of a longer or shorter test built from parallel items. Lecture 2\n\nStandard error of measurement (SEM)\n\nThe typical size of measurement error in score points: SD times the square root of (1 - reliability). Used to put a band around a score. Lecture 2 More\n\nTau-equivalent\n\nMeasures with the same true score for each person but possibly different error variances. Coefficient alpha equals reliability only under this condition. Lecture 2\n\nTest blueprint\n\nA plan that lists the content and skills a test covers and how many items each gets. Lecture 7\n\nTest information\n\nHow precisely a test measures at each trait level. The standard error is 1 over the square root of information. Lecture 5 More\n\nTrue score\n\nIn CTT, the average score a person would get over endless independent repetitions of the same test. Observed score = true score + error. Lecture 2 More\n\nUnidimensionality\n\nThe assumption that one latent trait explains the item responses. Lecture 4 More\n\nValidity\n\nThe degree to which evidence and theory support a specific interpretation and use of test scores. It is a property of a use, not of a test. Lecture 1 More\n\nWright map\n\nA picture that puts people and items on the same scale, so you can see whether the items target the people. Lecture 5 More"
   },
   {
     "objectID": "getting-started.html",
@@ -473,7 +550,21 @@
     "href": "weeks/week-01.html#lab",
     "title": "1. Introduction to Measurement Theory",
     "section": "Lab",
-    "text": "Lab\nInstall R, RStudio and mirtverse, then run the setup check on the Start here page. Open the CTT app with launch_ctt() and click through the welcome page and the example data.\n\n\n\n\n\n\nTipTry this\n\n\n\nPick a test you know well (a driving test, a course exam, a depression screener). Write one sentence on what its scores are used for, and list two kinds of evidence you would want before trusting that use.\n\n\n\n\n\n\n\n\nThe validity question this week: What is the intended interpretation and use of the scores?"
+    "text": "Lab\nInstall R, RStudio and mirtverse, then run the setup check on the Start here page. Open the CTT app with launch_ctt() and click through the welcome page and the example data.\n\n\n\n\n\n\nTipTry this\n\n\n\nPick a test you know well (a driving test, a course exam, a depression screener). Write one sentence on what its scores are used for, and list two kinds of evidence you would want before trusting that use."
+  },
+  {
+    "objectID": "weeks/week-01.html#in-the-real-world",
+    "href": "weeks/week-01.html#in-the-real-world",
+    "title": "1. Introduction to Measurement Theory",
+    "section": "In the real world",
+    "text": "In the real world\n\nTest-optional admissions. Many US universities dropped SAT and ACT requirements in 2020. In 2022, MIT brought its requirement back, saying its own research showed the scores helped predict success in its demanding first-year math and science courses.\nThink about it: Which use of the scores was MIT defending, and what kind of validity evidence did it cite?"
+  },
+  {
+    "objectID": "weeks/week-01.html#check-yourself",
+    "href": "weeks/week-01.html#check-yourself",
+    "title": "1. Introduction to Measurement Theory",
+    "section": "Check yourself",
+    "text": "Check yourself\nPick an answer to see whether you are right. Nothing is recorded.\n\n1. Validity is a property of:\n\nThe test itself\nThe interpretation and use of the scores\nThe items on the test\nThe reliability coefficient\n\n\nThe Standards define validity for a proposed interpretation and use. The same test can be valid for one use and not another.\n\n\n\n2. A percentile rank of 80 is an example of a:\n\nNorm-referenced interpretation\nCriterion-referenced interpretation\nReliability estimate\nCut score\n\n\nA percentile compares a person with a reference group.\n\n\n\n3. Answers on a five-point agreement scale are, strictly speaking:\n\nNominal\nOrdinal\nInterval\nRatio\n\n\nThe categories are ordered, but we don’t know that the distances between them are equal. Treating sums as interval is a modelling choice.\n\n\n\n\n\n\n\n\nThe validity question this week: What is the intended interpretation and use of the scores?"
   },
   {
     "objectID": "weeks/week-03.html",
@@ -501,7 +592,21 @@
     "href": "weeks/week-03.html#lab",
     "title": "3. Scaling Using CTT; Item Analysis",
     "section": "Lab",
-    "text": "Lab\nRun all nine steps of launch_ctt() on the NFC data, then on SAT12 with its answer key. Open the downloaded R script in RStudio and run it line by line.\n\n\n\n\n\n\nTipTry this\n\n\n\nIn the Correlations step, decide which set of NFC items to reverse by reading their wording. Then find the item with the lowest item-rest correlation and explain why people might answer it differently.\n\n\n\n\n\n\n\n\nThe validity question this week: Do the items work together, and do the scores relate to what they should?"
+    "text": "Lab\nRun all nine steps of launch_ctt() on the NFC data, then on SAT12 with its answer key. Open the downloaded R script in RStudio and run it line by line.\n\n\n\n\n\n\nTipTry this\n\n\n\nIn the Correlations step, decide which set of NFC items to reverse by reading their wording. Then find the item with the lowest item-rest correlation and explain why people might answer it differently."
+  },
+  {
+    "objectID": "weeks/week-03.html#in-the-real-world",
+    "href": "weeks/week-03.html#in-the-real-world",
+    "title": "3. Scaling Using CTT; Item Analysis",
+    "section": "In the real world",
+    "text": "In the real world\n\nTrying items before they count. Every PISA cycle runs a field trial about a year before the main survey. Items with poor statistics, including items that behave differently across countries or languages, are revised or dropped before the main study.\nThink about it: Which item statistics from this week would you check first in a field trial?"
+  },
+  {
+    "objectID": "weeks/week-03.html#check-yourself",
+    "href": "weeks/week-03.html#check-yourself",
+    "title": "3. Scaling Using CTT; Item Analysis",
+    "section": "Check yourself",
+    "text": "Check yourself\nPick an answer to see whether you are right. Nothing is recorded.\n\n1. An item answered correctly by 90% of examinees is:\n\nEasy (p = .90)\nHard (p = .90)\nHighly discriminating\nMiskeyed\n\n\nIn CTT, p is the proportion correct, so a high p means an easy item.\n\n\n\n2. An item has an item-rest correlation of −.20. The most likely cause is:\n\nThe item is very easy\nA wrong key or a flawed item\nHigh reliability\nA normal result for hard items\n\n\nHigh scorers do worse on it than low scorers. Check the key and the distractors first.\n\n\n\n3. A distractor works well when it is chosen:\n\nBy nobody\nMore by high scorers than low scorers\nMore by low scorers than high scorers\nEqually by everyone\n\n\nA wrong option should attract the people who don’t know the answer.\n\n\n\n\n\n\n\n\nThe validity question this week: Do the items work together, and do the scores relate to what they should?"
   },
   {
     "objectID": "weeks/week-05.html",
@@ -529,7 +634,21 @@
     "href": "weeks/week-05.html#lab",
     "title": "5. Scaling Using IRT; Item Analysis, Part I",
     "section": "Lab",
-    "text": "Lab\nWork through sections 1 to 4 of the IRT lab. In the workbench, open the item health cards and read interpret() for your model.\n\n\n\n\n\n\nTipTry this\n\n\n\nFind the SAPA item with the worst fit. Look at its item characteristic curve against the observed proportions. What does the misfit look like?\n\n\n\n\n\n\n\n\nThe validity question this week: Does each item measure the intended trait, for everyone?"
+    "text": "Lab\nWork through sections 1 to 4 of the IRT lab. In the workbench, open the item health cards and read interpret() for your model.\n\n\n\n\n\n\nTipTry this\n\n\n\nFind the SAPA item with the worst fit. Look at its item characteristic curve against the observed proportions. What does the misfit look like?"
+  },
+  {
+    "objectID": "weeks/week-05.html#in-the-real-world",
+    "href": "weeks/week-05.html#in-the-real-world",
+    "title": "5. Scaling Using IRT; Item Analysis, Part I",
+    "section": "In the real world",
+    "text": "In the real world\n\nItem banks in health care. PROMIS, a set of patient-reported outcome measures funded by the US National Institutes of Health, calibrates its item banks for symptoms such as fatigue and depression with the graded response model. Clinics can give a short form or an adaptive test from the same bank and still report scores on one metric.\nThink about it: What must be true of the items for scores from different short forms to be comparable?"
+  },
+  {
+    "objectID": "weeks/week-05.html#check-yourself",
+    "href": "weeks/week-05.html#check-yourself",
+    "title": "5. Scaling Using IRT; Item Analysis, Part I",
+    "section": "Check yourself",
+    "text": "Check yourself\nPick an answer to see whether you are right. Nothing is recorded.\n\n1. Test information is highest at θ = 1. This means that:\n\nMost people have θ = 1\nThe standard error of θ is smallest near θ = 1\nThe test is too easy\nItems are biased at θ = 1\n\n\nSE(θ) = 1 / √information, so more information means a smaller standard error.\n\n\n\n2. Two items have a Q3 of .30. This suggests:\n\nBoth items fit well\nLocal dependence, for example a shared passage\nThe items are too easy\nStrong DIF\n\n\nLarge residual correlations flag pairs that share something beyond the trait.\n\n\n\n3. On a Wright map, most items sit well below most people. The test is:\n\nWell targeted\nToo hard for this group\nToo easy for this group\nUnreliable for everyone\n\n\nItems below the people are easy for them, so the test measures low trait levels best.\n\n\n\n\n\n\n\n\nThe validity question this week: Does each item measure the intended trait, for everyone?"
   },
   {
     "objectID": "weeks/week-07.html",
@@ -557,7 +676,21 @@
     "href": "weeks/week-07.html#lab",
     "title": "7. Item and Test Development",
     "section": "Lab",
-    "text": "Lab\nThis week’s lecture is pre-recorded. Review the example AI-generated items posted on Canvas and flag each problem you find, using the item-writing guidelines.\n\n\n\n\n\n\nTipTry this\n\n\n\nTake one item you flagged and rewrite it so it meets the guidelines. Note which flaws a field test would catch and which only a human review would catch.\n\n\n\n\n\n\n\n\nThe validity question this week: Does the content of the test represent the construct?"
+    "text": "Lab\nThis week’s lecture is pre-recorded. Review the example AI-generated items posted on Canvas and flag each problem you find, using the item-writing guidelines.\n\n\n\n\n\n\nTipTry this\n\n\n\nTake one item you flagged and rewrite it so it meets the guidelines. Note which flaws a field test would catch and which only a human review would catch."
+  },
+  {
+    "objectID": "weeks/week-07.html#in-the-real-world",
+    "href": "weeks/week-07.html#in-the-real-world",
+    "title": "7. Item and Test Development",
+    "section": "In the real world",
+    "text": "In the real world\n\nAI-written items, human-checked. The Duolingo English Test has published research on generating reading items with large language models. Human reviewers check the items for content and fairness before they are used (Attali et al., 2022).\nThink about it: Which item flaws could a reviewer catch that item statistics never would?"
+  },
+  {
+    "objectID": "weeks/week-07.html#check-yourself",
+    "href": "weeks/week-07.html#check-yourself",
+    "title": "7. Item and Test Development",
+    "section": "Check yourself",
+    "text": "Check yourself\nPick an answer to see whether you are right. Nothing is recorded.\n\n1. A test blueprint specifies:\n\nThe cut score\nThe content and skills covered and how many items each gets\nThe item parameters\nThe answer key\n\n\nThe blueprint links the test to its construct and is part of content validity evidence.\n\n\n\n2. Which problem could a field test’s item statistics miss?\n\nA wrong key\nAn item that is far too hard\nWording that offends a group but doesn’t change the statistics\nAn item with low discrimination\n\n\nStatistics show how an item behaves, not whether its content is appropriate. That needs human review.\n\n\n\n3. New items are field tested without counting toward scores so that:\n\nTheir statistics can be checked before they affect anyone’s score\nThe test is shorter\nStudents can practise\nThe cut score stays the same\n\n\nFlawed items can be fixed or dropped before they count.\n\n\n\n\n\n\n\n\nThe validity question this week: Does the content of the test represent the construct?"
   },
   {
     "objectID": "weeks/week-09.html",
@@ -585,6 +718,20 @@
     "href": "weeks/week-09.html#lab",
     "title": "9. Modern Test Administration",
     "section": "Lab",
-    "text": "Lab\nFollow Example 2 of book chapter 11 to build a short adaptive test, then repeat it with the SAPA item parameters from the IRT lab and compare the adaptive scores with the full-test scores.\n\n\n\n\n\n\nTipTry this\n\n\n\nHow many items does the adaptive test need to match the precision of the full 16-item test? What would you lose by stopping earlier?\n\n\n\n\n\n\n\n\nThe validity question this week: Do delivery and scoring choices change what the scores mean?"
+    "text": "Lab\nFollow Example 2 of book chapter 11 to build a short adaptive test, then repeat it with the SAPA item parameters from the IRT lab and compare the adaptive scores with the full-test scores.\n\n\n\n\n\n\nTipTry this\n\n\n\nHow many items does the adaptive test need to match the precision of the full 16-item test? What would you lose by stopping earlier?"
+  },
+  {
+    "objectID": "weeks/week-09.html#in-the-real-world",
+    "href": "weeks/week-09.html#in-the-real-world",
+    "title": "9. Modern Test Administration",
+    "section": "In the real world",
+    "text": "In the real world\n\nThe digital SAT. Since 2023 (2024 in the US), the SAT is a multistage adaptive test. Each section has two modules, and the second module is easier or harder depending on how a student did on the first. The test is about an hour shorter than the paper version.\nThink about it: Why might a testing program choose multistage testing over item-by-item adaptive testing?"
+  },
+  {
+    "objectID": "weeks/week-09.html#check-yourself",
+    "href": "weeks/week-09.html#check-yourself",
+    "title": "9. Modern Test Administration",
+    "section": "Check yourself",
+    "text": "Check yourself\nPick an answer to see whether you are right. Nothing is recorded.\n\n1. A CAT usually picks the next item that:\n\nIs the hardest left\nWas used least often\nGives the most information at the current θ estimate, within the constraints\nComes next in the booklet\n\n\nInformation is highest for items near the person’s estimated level, subject to content and exposure rules.\n\n\n\n2. Exposure control in adaptive testing aims to:\n\nMake tests longer\nStop the same items from being overused and leaked\nRaise reliability\nRemove DIF\n\n\nWithout it, the most informative items would appear for almost everyone.\n\n\n\n3. Multistage testing differs from item-level CAT because it:\n\nDoesn’t use IRT\nRoutes people between preassembled modules\nGives everyone the same items\nHas no scoring\n\n\nModules can be reviewed by experts before use, and test takers can often revise answers within a module.\n\n\n\n\n\n\n\n\nThe validity question this week: Do delivery and scoring choices change what the scores mean?"
   }
 ]
