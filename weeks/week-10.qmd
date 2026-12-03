@@ -27,11 +27,15 @@ title: "10. Standard Setting"
 
 ## Lab
 
-In class, act as a standard-setting panel: Rate the items on the blank `rating_sheet()`, then upload the ratings to the Standard setting tab of the workbench and discuss the cut, the agreement and the impact.
+In class, act as a standard-setting panel: Rate the items on the blank `rating_sheet()`, then upload the ratings to the Standard setting tab of the workbench and discuss the cut, the agreement and the impact. Then try the [cut scores and classification errors explorable](../labs/explore.qmd#cut) in your browser.
 
 ::: {.callout-tip}
 ## Try this
 Compare the cut from your panel's first round with the second round. How much did discussion and impact data move it?
+:::
+
+::: {.project-step}
+**Build a test together, step 10: Set a cut score.** See [the class project](../labs/project.qmd#step-10) for what to do this week.
 :::
 
 ## In the real world

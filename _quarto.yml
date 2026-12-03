@@ -48,6 +48,8 @@ website:
           - labs/index.qmd
           - labs/ctt.qmd
           - labs/irt.qmd
+          - labs/explore.qmd
+          - labs/project.qmd
       - href: glossary.qmd
         text: Glossary
       - href: resources.qmd

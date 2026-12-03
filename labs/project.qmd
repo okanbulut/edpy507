@@ -1,0 +1,68 @@
+---
+title: "Build a test together"
+subtitle: "A class project that runs through the term"
+toc: true
+---
+
+Each week, your group takes one more step toward a short test of your own, from the first idea to a cut score. The project is **not graded**. It is where the ideas from the lectures meet: You will see why a blueprint matters when you write items, why reliability matters when you set a cut, and why fairness review matters before anyone takes the test.
+
+Work in the same groups as your assignments. Most steps happen in class; each takes 20 to 30 minutes.
+
+::: {.callout-note appearance="simple"}
+**About the data.** Classmates answer each group's items in class, without names. The responses stay within the class and are never published. With 15 to 30 answers, item statistics are rough, and that is part of the lesson: For IRT models you will use the course datasets, which have thousands of people.
+:::
+
+## The steps
+
+| Week | Step | What you produce |
+|---|---|---|
+| 1 | [Choose a construct and a use](#step-1) | One paragraph: What you measure, for whom, and what the scores will be used for |
+| 2 | [Plan the length](#step-2) | A target reliability and the number of items you need |
+| 3 | [Write and try eight items](#step-3) | Eight items, answered by classmates, with a first item analysis |
+| 4 | [Pick a model](#step-4) | A choice between the Rasch and 2PL models for a test like yours |
+| 5 | [Check the assumptions](#step-5) | A list of item pairs that might depend on each other |
+| 6 | [Decide where the test should measure best](#step-6) | The trait range your test must cover and the items it would need |
+| 7 | [Review and revise](#step-7) | A blueprint and revised items, checked against the item-writing guidelines |
+| 8 | [Fairness review](#step-8) | Notes from a sensitivity review of another group's items |
+| 9 | [Make it adaptive](#step-9) | A sketch of an item bank and a stopping rule |
+| 10 | [Set a cut score](#step-10) | A cut from an Angoff panel of classmates, with its agreement |
+
+## Step 1: Choose a construct and a use {#step-1}
+
+Pick something your group knows well and can write items for, such as statistics anxiety, reading graphs, or knowing the rules of a sport. Write one paragraph that names the construct, the people who will take the test and the decision the scores will support. **Validity link:** Every later step is judged against this use.
+
+## Step 2: Plan the length {#step-2}
+
+Decide how reliable the scores must be for your use (Lecture 2 has rules of thumb). Assume your first items will reach an alpha of about .60 with 8 items, and use the Spearman-Brown formula (`spearman_brown(0.60, target = ..., items = 8)`) to find how many items you need. Is that number realistic for your test takers?
+
+## Step 3: Write and try eight items {#step-3}
+
+Write eight right/wrong or rating items. In class, classmates answer every group's items on paper or a Canvas survey, without names. Load your responses into `launch_ctt()` and look at difficulty, item-rest correlations and alpha. Which item would you fix first, and why are these statistics shaky with so few people?
+
+## Step 4: Pick a model {#step-4}
+
+Your class data are too small for IRT, so use a course dataset with the same kind of items (numeracy for right/wrong items, NFC for rating items). Run `select_model()` and decide whether a Rasch or a 2PL model would suit a test like yours. What would you gain or lose with each?
+
+## Step 5: Check the assumptions {#step-5}
+
+Read your eight items again and list pairs that might depend on each other beyond the trait, such as two items on the same graph or one item that gives away another. How would you find out with data (Q3), and how would you fix the pair?
+
+## Step 6: Decide where the test should measure best {#step-6}
+
+From your use in Step 1, decide which trait levels matter most. A screening test needs precision near the cut; a placement test needs it everywhere. Use the [item curve explorable](explore.qmd#icc) to sketch which item difficulties you would add.
+
+## Step 7: Review and revise {#step-7}
+
+Write a blueprint (content areas and how many items each) and check every item against the item-writing guidelines from Lecture 7. Revise at least three items, and keep the old and new versions side by side.
+
+## Step 8: Fairness review {#step-8}
+
+Swap items with another group. Review their items for content that might work differently for some test takers, such as unfamiliar contexts, idioms or reading load. Then discuss: Which of your concerns could a DIF analysis confirm, and which only a human review would catch?
+
+## Step 9: Make it adaptive {#step-9}
+
+Sketch how your test would work as an adaptive test: How many items would the bank need, what content rules would each test follow, and when would it stop (a fixed length or a target standard error)?
+
+## Step 10: Set a cut score {#step-10}
+
+Classmates act as your panel. Describe the borderline test taker, then each panelist rates every item on a `rating_sheet()`. Compute the Angoff cut and look at how much the panelists agree. Then use the [cut score explorable](explore.qmd#cut) to see how many people your cut would misclassify at the reliability you found in Step 3.

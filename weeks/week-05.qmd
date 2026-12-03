@@ -28,11 +28,28 @@ title: "5. Scaling Using IRT; Item Analysis, Part I"
 
 ## Lab
 
-Work through sections 1 to 4 of the [IRT lab](../labs/irt.qmd). In the workbench, open the item health cards and read `interpret()` for your model.
+Work through sections 1 to 4 of the [IRT lab](../labs/irt.qmd). In the workbench, open the item health cards and read `interpret()` for your model. Then try the [item curves and information explorable](../labs/explore.qmd#icc) in your browser.
 
 ::: {.callout-tip}
 ## Try this
 Find the SAPA item with the worst fit. Look at its item characteristic curve against the observed proportions. What does the misfit look like?
+:::
+
+## Item detective
+
+::: {.detective}
+**Two items that agree too much.** In `certexam`, fit a 2PL model and draw `gg_q3()`. One pair of items stands out from all the others.
+
+*Your case:* Which pair, and what could make two items agree beyond the trait?
+:::
+
+::: {.callout-note collapse="true"}
+## Reveal the answer (try it first)
+Q21 and Q22 have a Q3 of .27. They share a reading passage, so a candidate who misreads the passage tends to miss both. The dependence also bends their estimates; in a 3PL model, Q21's lower asymptote jumps to about .6. Fixes: Score the pair as one testlet, or use a testlet or bifactor model.
+:::
+
+::: {.project-step}
+**Build a test together, step 5: Check the assumptions.** See [the class project](../labs/project.qmd#step-5) for what to do this week.
 :::
 
 ## In the real world

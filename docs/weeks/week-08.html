@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-600421a239d25256905940697d78ab89.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a60f3ac7d389571e77654c2379d67ea7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -171,6 +171,14 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="../labs/irt.html">
  <span class="dropdown-text">Lab: Item response theory</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../labs/explore.html">
+ <span class="dropdown-text">Explorables</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../labs/project.html">
+ <span class="dropdown-text">Build a test together</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -208,6 +216,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#topics" id="toc-topics" class="nav-link active" data-scroll-target="#topics">Topics</a></li>
   <li><a href="#readings" id="toc-readings" class="nav-link" data-scroll-target="#readings">Readings</a></li>
   <li><a href="#lab" id="toc-lab" class="nav-link" data-scroll-target="#lab">Lab</a></li>
+  <li><a href="#item-detective" id="toc-item-detective" class="nav-link" data-scroll-target="#item-detective">Item detective</a></li>
   <li><a href="#in-the-real-world" id="toc-in-the-real-world" class="nav-link" data-scroll-target="#in-the-real-world">In the real world</a></li>
   <li><a href="#check-yourself" id="toc-check-yourself" class="nav-link" data-scroll-target="#check-yourself">Check yourself</a></li>
   </ul>
@@ -274,6 +283,32 @@ ul.task-list li input[type="checkbox"] {
 <div class="callout-body-container callout-body">
 <p>Run Mantel-Haenszel and logistic regression on the same 0/1 items. Do they flag the same items? Look at the curves of one flagged item: Do the lines cross?</p>
 </div>
+</div>
+</section>
+<section id="item-detective" class="level2">
+<h2 class="anchored" data-anchor-id="item-detective">Item detective</h2>
+<div class="detective">
+<p><strong>Unfair, or just different?</strong> In <code>numeracy</code>, English language learners (ELL) score lower on average than fluent speakers. Run Mantel-Haenszel and logistic regression DIF with <code>ell</code> as the group.</p>
+<p><em>Your case:</em> Is the test unfair to ELL students? Which items, if any, should go to a review panel?</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Reveal the answer (try it first)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The group difference is mostly <strong>impact</strong>: The data were generated with ELL students 0.5 SD lower on the trait. On top of that, eight items were planted with DIF: N07, N18, N20, N25 and N30 (uniform, against ELL), N02 (non-uniform), N21 (uniform, favouring ELL) and N03 (too small to matter). The long word problems N10, N12 and N28 have no DIF, so item length alone does not explain it. <code>lab_truth("numeracy")</code> has the full list.</p>
+</div>
+</div>
+</div>
+<div class="project-step">
+<p><strong>Build a test together, step 8: Fairness review.</strong> See <a href="../labs/project.html#step-8">the class project</a> for what to do this week.</p>
 </div>
 </section>
 <section id="in-the-real-world" class="level2">

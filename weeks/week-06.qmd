@@ -26,11 +26,28 @@ title: "6. Scaling Using IRT; Item Analysis, Part II"
 
 ## Lab
 
-Finish the [IRT lab](../labs/irt.qmd) (scores and reliability). In the workbench, open the Scores tab, and try the Response times tab with the simulated example.
+Finish the [IRT lab](../labs/irt.qmd) (scores and reliability). In the workbench, open the Scores tab, and try the Response times tab with the simulated example. Then try the [item curves and information explorable](../labs/explore.qmd#icc) in your browser.
 
 ::: {.callout-tip}
 ## Try this
 For the SAPA test, where on the ability scale is the standard error smallest? Who would this test serve best, and who least?
+:::
+
+## Item detective
+
+::: {.detective}
+**Answers that came too fast.** Open `launch_workbench()`, choose the example *Simulated with response times* and go to the Response times tab. Some responses took only a second or two, and they are wrong much more often than the rest.
+
+*Your case:* What are these responses, and what do they do to the scores?
+:::
+
+::: {.callout-note collapse="true"}
+## Reveal the answer (try it first)
+They are rapid guesses: The data were simulated so that about 8% of responses are guesses made without reading the item. They pull ability estimates down for the people who made them and make items look harder. Flag them with a time threshold and score those people with the flagged responses treated as missing, then compare.
+:::
+
+::: {.project-step}
+**Build a test together, step 6: Decide where the test should measure best.** See [the class project](../labs/project.qmd#step-6) for what to do this week.
 :::
 
 ## In the real world

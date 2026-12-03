@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-600421a239d25256905940697d78ab89.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a60f3ac7d389571e77654c2379d67ea7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -171,6 +171,14 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="../labs/irt.html">
  <span class="dropdown-text">Lab: Item response theory</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../labs/explore.html">
+ <span class="dropdown-text">Explorables</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../labs/project.html">
+ <span class="dropdown-text">Build a test together</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -208,6 +216,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#topics" id="toc-topics" class="nav-link active" data-scroll-target="#topics">Topics</a></li>
   <li><a href="#readings" id="toc-readings" class="nav-link" data-scroll-target="#readings">Readings</a></li>
   <li><a href="#lab" id="toc-lab" class="nav-link" data-scroll-target="#lab">Lab</a></li>
+  <li><a href="#item-detective" id="toc-item-detective" class="nav-link" data-scroll-target="#item-detective">Item detective</a></li>
   <li><a href="#in-the-real-world" id="toc-in-the-real-world" class="nav-link" data-scroll-target="#in-the-real-world">In the real world</a></li>
   <li><a href="#check-yourself" id="toc-check-yourself" class="nav-link" data-scroll-target="#check-yourself">Check yourself</a></li>
   </ul>
@@ -263,7 +272,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="lab" class="level2">
 <h2 class="anchored" data-anchor-id="lab">Lab</h2>
-<p>Work through sections 1 to 4 of the <a href="../labs/irt.html">IRT lab</a>. In the workbench, open the item health cards and read <code>interpret()</code> for your model.</p>
+<p>Work through sections 1 to 4 of the <a href="../labs/irt.html">IRT lab</a>. In the workbench, open the item health cards and read <code>interpret()</code> for your model. Then try the <a href="../labs/explore.html#icc">item curves and information explorable</a> in your browser.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -276,6 +285,32 @@ ul.task-list li input[type="checkbox"] {
 <div class="callout-body-container callout-body">
 <p>Find the SAPA item with the worst fit. Look at its item characteristic curve against the observed proportions. What does the misfit look like?</p>
 </div>
+</div>
+</section>
+<section id="item-detective" class="level2">
+<h2 class="anchored" data-anchor-id="item-detective">Item detective</h2>
+<div class="detective">
+<p><strong>Two items that agree too much.</strong> In <code>certexam</code>, fit a 2PL model and draw <code>gg_q3()</code>. One pair of items stands out from all the others.</p>
+<p><em>Your case:</em> Which pair, and what could make two items agree beyond the trait?</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Reveal the answer (try it first)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Q21 and Q22 have a Q3 of .27. They share a reading passage, so a candidate who misreads the passage tends to miss both. The dependence also bends their estimates; in a 3PL model, Q21’s lower asymptote jumps to about .6. Fixes: Score the pair as one testlet, or use a testlet or bifactor model.</p>
+</div>
+</div>
+</div>
+<div class="project-step">
+<p><strong>Build a test together, step 5: Check the assumptions.</strong> See <a href="../labs/project.html#step-5">the class project</a> for what to do this week.</p>
 </div>
 </section>
 <section id="in-the-real-world" class="level2">

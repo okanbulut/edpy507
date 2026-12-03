@@ -33,6 +33,23 @@ In `launch_ctt()`, run the Fairness step on the NFC data (women and men). Then r
 Run Mantel-Haenszel and logistic regression on the same 0/1 items. Do they flag the same items? Look at the curves of one flagged item: Do the lines cross?
 :::
 
+## Item detective
+
+::: {.detective}
+**Unfair, or just different?** In `numeracy`, English language learners (ELL) score lower on average than fluent speakers. Run Mantel-Haenszel and logistic regression DIF with `ell` as the group.
+
+*Your case:* Is the test unfair to ELL students? Which items, if any, should go to a review panel?
+:::
+
+::: {.callout-note collapse="true"}
+## Reveal the answer (try it first)
+The group difference is mostly **impact**: The data were generated with ELL students 0.5 SD lower on the trait. On top of that, eight items were planted with DIF: N07, N18, N20, N25 and N30 (uniform, against ELL), N02 (non-uniform), N21 (uniform, favouring ELL) and N03 (too small to matter). The long word problems N10, N12 and N28 have no DIF, so item length alone does not explain it. `lab_truth("numeracy")` has the full list.
+:::
+
+::: {.project-step}
+**Build a test together, step 8: Fairness review.** See [the class project](../labs/project.qmd#step-8) for what to do this week.
+:::
+
 ## In the real world
 
 ::: {.realworld}

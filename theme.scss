@@ -106,3 +106,33 @@ table { font-size: .95rem; }
 .tippy-box[data-theme~='gl'] .tippy-arrow { color: #14284B; }
 .glossary-list dt { color: #14284B; margin-top: .9rem; }
 .glossary-list dd { margin-left: 0; }
+
+// Explorables
+.explore { border: 1px solid #E3EDF6; border-radius: .8rem; padding: 14px 16px; margin: 1rem 0; background: #fff; }
+.ex-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 18px; margin-bottom: 10px; }
+.ex-slider { display: flex; flex-direction: column; font-size: .9rem; color: #1E2A3B; }
+.ex-slider b { color: #14284B; }
+.ex-slider input[type=range] { width: 100%; accent-color: #1F6FB5; }
+.ex-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ex-ctitle { font-weight: 700; color: #14284B; font-size: .95rem; }
+.ex-svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.ex-tick { font-size: 11px; fill: #5B6B7F; }
+.ex-axis { font-size: 12px; fill: #1E2A3B; }
+.ex-lab-svg { font-size: 12px; fill: #1E2A3B; font-weight: 600; }
+.ex-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; margin-top: 6px; color: #1E2A3B; }
+.ex-legend i { display: inline-block; width: 18px; height: 3px; margin-right: 6px; vertical-align: middle; border-radius: 2px; }
+.ex-legend i.dash { background: repeating-linear-gradient(90deg, #8A96A8 0 5px, transparent 5px 9px); }
+.ex-readout { background: #F4F8FC; border-radius: .5rem; padding: 8px 12px; margin: 10px 0 0; font-size: .95rem; }
+.ex-tip { display: none; position: absolute; background: #14284B; color: #fff; font-size: .8rem; padding: 6px 9px; border-radius: .4rem; pointer-events: none; z-index: 5; line-height: 1.35; min-width: 120px; }
+.ex-table table { font-size: .9rem; margin: 10px 0 0; width: 100%; }
+.ex-table th, .ex-table td { padding: 4px 8px; text-align: center; }
+.ex-table tbody th { text-align: left; }
+.ex-table td.bad { background: #FDF3E4; }
+.ex-table small { color: #5B6B7F; }
+@media (max-width: 768px) { .ex-two { grid-template-columns: 1fr; } }
+
+// Item detective and class project boxes
+.detective { background: #FFF8EE; border-left: 5px solid #D9822B; border-radius: .6rem; padding: 12px 16px; margin: 1rem 0; }
+.detective p:last-child { margin-bottom: 0; }
+.project-step { background: #E9F8F9; border-left: 5px solid #3FC1C9; border-radius: .6rem; padding: 10px 16px; margin: 1rem 0; }
+.project-step p:last-child { margin-bottom: 0; }
