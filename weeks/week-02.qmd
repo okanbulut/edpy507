@@ -33,6 +33,57 @@ In `launch_ctt()`, load the Need for Cognition example and work through the Reli
 Use the Spearman-Brown slider to find how many items the NFC scale would need for a reliability of .90. Is that a practical test length?
 :::
 
+## In the real world
+
+::: {.realworld}
+**Personality types that change.** The Myers-Briggs Type Indicator sorts people into types. Reviews report that as many as half of the people who retake it get a different type, sometimes after only five weeks (Pittenger, 2005).
+
+*Think about it:* Why do cut-offs that sort people into types make the effect of measurement error worse?
+:::
+
+## Check yourself
+
+Pick an answer to see whether you are right. Nothing is recorded.
+
+::: {.selfcheck}
+**1. A reliability of .80 means that:**
+
+- [x] 80% of the observed-score variance is true-score variance
+- [ ] 80% of the people were measured correctly
+- [ ] The scores are 80% valid
+- [ ] Each score has 20 points of error
+
+::: {.why}
+Reliability is a ratio of variances for a group, not a statement about each person or about validity.
+:::
+:::
+
+::: {.selfcheck}
+**2. A test has an SD of 10 and a reliability of .91. What is the SEM?**
+
+- [ ] 0.9
+- [x] 3
+- [ ] 9
+- [ ] 1
+
+::: {.why}
+SEM = 10 × √(1 − .91) = 10 × 0.3 = 3 points.
+:::
+:::
+
+::: {.selfcheck}
+**3. A test with reliability .60 is doubled in length with parallel items. The predicted reliability is:**
+
+- [ ] 1.20
+- [ ] .80
+- [x] .75
+- [ ] .60
+
+::: {.why}
+Spearman-Brown: 2 × .60 / (1 + .60) = .75.
+:::
+:::
+
 ::: {.callout-note appearance="simple"}
 **The validity question this week:** How consistent are the scores, and how much error is in one person's score?
 :::

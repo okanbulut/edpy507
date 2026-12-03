@@ -10,6 +10,7 @@ project:
     - "data_and_codes/**"
     - "resources/**"
     - "figures/apps/**"
+    - "assets/**"
 
 execute:
   freeze: auto
@@ -47,6 +48,8 @@ website:
           - labs/index.qmd
           - labs/ctt.qmd
           - labs/irt.qmd
+      - href: glossary.qmd
+        text: Glossary
       - href: resources.qmd
         text: Resources
     right:
@@ -56,7 +59,7 @@ website:
   page-footer:
     background: "#F4F8FC"
     left: "EDPY 507, Measurement Theory I · University of Alberta"
-    right: "Analyses run with [mirtverse](https://www.okanbulut.com/mirtverse/) · [Winter 2025 archive](archive/2025/index.html)"
+    right: "Analyses run with [mirtverse](https://www.okanbulut.com/mirtverse/)"
 
 format:
   html:
@@ -65,6 +68,9 @@ format:
     toc: true
     code-copy: true
     lightbox: true
+    include-after-body:
+      text: |
+        <script>(function(){var o=(document.querySelector('meta[name="quarto:offset"]')||{}).content||"./";var s=document.createElement("script");s.src=o+"assets/site.js";document.body.appendChild(s);})();</script>
     code-overflow: wrap
     highlight-style: github
     fig-align: center

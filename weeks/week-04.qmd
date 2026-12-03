@@ -34,6 +34,57 @@ Open the workbench with `launch_workbench()`, load the SAPA ability items, and l
 Compare the 2PL difficulty of each SAPA item with its CTT p-value from Week 3. Do the two rank the items the same way?
 :::
 
+## In the real world
+
+::: {.realworld}
+**Different booklets, one scale.** In PISA, students answer different booklets, and each booklet covers only part of the item pool. IRT puts all students on one scale, so results can be compared across booklets, countries and survey years.
+
+*Think about it:* Why could CTT sum scores not do this?
+:::
+
+## Check yourself
+
+Pick an answer to see whether you are right. Nothing is recorded.
+
+::: {.selfcheck}
+**1. In the 2PL model, the difficulty b is the trait level where:**
+
+- [ ] The item has the most guessing
+- [x] The probability of a correct answer is .50
+- [ ] The curve is flattest
+- [ ] Half of the people took the item
+
+::: {.why}
+With no lower asymptote, the curve crosses .50 at θ = b. In the 3PL model it crosses halfway between c and 1.
+:::
+:::
+
+::: {.selfcheck}
+**2. Which model allows low-ability examinees to answer correctly by guessing?**
+
+- [ ] Rasch
+- [ ] 1PL
+- [ ] 2PL
+- [x] 3PL
+
+::: {.why}
+The 3PL adds a lower asymptote c for each item.
+:::
+:::
+
+::: {.selfcheck}
+**3. Local independence means that:**
+
+- [ ] Items are written by different people
+- [x] Item responses are unrelated once the trait is taken into account
+- [ ] Items have different difficulties
+- [ ] People answer without help
+
+::: {.why}
+If two items share something beyond the trait, such as a passage, their responses stay related after conditioning on θ.
+:::
+:::
+
 ::: {.callout-note appearance="simple"}
 **The validity question this week:** Does the model fit well enough to support the scale?
 :::

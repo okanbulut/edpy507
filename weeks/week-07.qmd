@@ -34,6 +34,57 @@ This week's lecture is pre-recorded. Review the example AI-generated items poste
 Take one item you flagged and rewrite it so it meets the guidelines. Note which flaws a field test would catch and which only a human review would catch.
 :::
 
+## In the real world
+
+::: {.realworld}
+**AI-written items, human-checked.** The Duolingo English Test has published research on generating reading items with large language models. Human reviewers check the items for content and fairness before they are used (Attali et al., 2022).
+
+*Think about it:* Which item flaws could a reviewer catch that item statistics never would?
+:::
+
+## Check yourself
+
+Pick an answer to see whether you are right. Nothing is recorded.
+
+::: {.selfcheck}
+**1. A test blueprint specifies:**
+
+- [ ] The cut score
+- [x] The content and skills covered and how many items each gets
+- [ ] The item parameters
+- [ ] The answer key
+
+::: {.why}
+The blueprint links the test to its construct and is part of content validity evidence.
+:::
+:::
+
+::: {.selfcheck}
+**2. Which problem could a field test's item statistics miss?**
+
+- [ ] A wrong key
+- [ ] An item that is far too hard
+- [x] Wording that offends a group but doesn't change the statistics
+- [ ] An item with low discrimination
+
+::: {.why}
+Statistics show how an item behaves, not whether its content is appropriate. That needs human review.
+:::
+:::
+
+::: {.selfcheck}
+**3. New items are field tested without counting toward scores so that:**
+
+- [x] Their statistics can be checked before they affect anyone's score
+- [ ] The test is shorter
+- [ ] Students can practise
+- [ ] The cut score stays the same
+
+::: {.why}
+Flawed items can be fixed or dropped before they count.
+:::
+:::
+
 ::: {.callout-note appearance="simple"}
 **The validity question this week:** Does the content of the test represent the construct?
 :::

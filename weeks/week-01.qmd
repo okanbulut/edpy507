@@ -33,6 +33,57 @@ Install R, RStudio and mirtverse, then run the setup check on the [Start here](.
 Pick a test you know well (a driving test, a course exam, a depression screener). Write one sentence on what its scores are used for, and list two kinds of evidence you would want before trusting that use.
 :::
 
+## In the real world
+
+::: {.realworld}
+**Test-optional admissions.** Many US universities dropped SAT and ACT requirements in 2020. In 2022, MIT brought its requirement back, saying its own research showed the scores helped predict success in its demanding first-year math and science courses.
+
+*Think about it:* Which use of the scores was MIT defending, and what kind of validity evidence did it cite?
+:::
+
+## Check yourself
+
+Pick an answer to see whether you are right. Nothing is recorded.
+
+::: {.selfcheck}
+**1. Validity is a property of:**
+
+- [ ] The test itself
+- [x] The interpretation and use of the scores
+- [ ] The items on the test
+- [ ] The reliability coefficient
+
+::: {.why}
+The Standards define validity for a proposed interpretation and use. The same test can be valid for one use and not another.
+:::
+:::
+
+::: {.selfcheck}
+**2. A percentile rank of 80 is an example of a:**
+
+- [x] Norm-referenced interpretation
+- [ ] Criterion-referenced interpretation
+- [ ] Reliability estimate
+- [ ] Cut score
+
+::: {.why}
+A percentile compares a person with a reference group.
+:::
+:::
+
+::: {.selfcheck}
+**3. Answers on a five-point agreement scale are, strictly speaking:**
+
+- [ ] Nominal
+- [x] Ordinal
+- [ ] Interval
+- [ ] Ratio
+
+::: {.why}
+The categories are ordered, but we don't know that the distances between them are equal. Treating sums as interval is a modelling choice.
+:::
+:::
+
 ::: {.callout-note appearance="simple"}
 **The validity question this week:** What is the intended interpretation and use of the scores?
 :::
