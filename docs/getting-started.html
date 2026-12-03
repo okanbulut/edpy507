@@ -82,7 +82,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-de618ab059ad708c21a94eb2fe13af15.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9cb2d458bd142e6534332c6a99fc3bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -239,8 +242,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#install-r-and-rstudio" id="toc-install-r-and-rstudio" class="nav-link active" data-scroll-target="#install-r-and-rstudio">1. Install R and RStudio</a></li>
   <li><a href="#install-mirtverse" id="toc-install-mirtverse" class="nav-link" data-scroll-target="#install-mirtverse">2. Install mirtverse</a></li>
   <li><a href="#check-your-setup" id="toc-check-your-setup" class="nav-link" data-scroll-target="#check-your-setup">3. Check your setup</a></li>
-  <li><a href="#the-r-you-will-need" id="toc-the-r-you-will-need" class="nav-link" data-scroll-target="#the-r-you-will-need">4. The R you will need</a></li>
-  <li><a href="#reading-your-own-data" id="toc-reading-your-own-data" class="nav-link" data-scroll-target="#reading-your-own-data">5. Reading your own data</a></li>
+  <li><a href="#meet-the-two-apps" id="toc-meet-the-two-apps" class="nav-link" data-scroll-target="#meet-the-two-apps">4. Meet the two apps</a>
+  <ul class="collapse">
+  <li><a href="#a-quick-tour-of-the-ctt-app" id="toc-a-quick-tour-of-the-ctt-app" class="nav-link" data-scroll-target="#a-quick-tour-of-the-ctt-app">A quick tour of the CTT app</a></li>
+  <li><a href="#a-quick-tour-of-the-irt-workbench" id="toc-a-quick-tour-of-the-irt-workbench" class="nav-link" data-scroll-target="#a-quick-tour-of-the-irt-workbench">A quick tour of the IRT workbench</a></li>
+  </ul></li>
+  <li><a href="#the-r-you-will-need" id="toc-the-r-you-will-need" class="nav-link" data-scroll-target="#the-r-you-will-need">5. The R you will need</a></li>
+  <li><a href="#reading-your-own-data" id="toc-reading-your-own-data" class="nav-link" data-scroll-target="#reading-your-own-data">6. Reading your own data</a></li>
   <li><a href="#getting-help" id="toc-getting-help" class="nav-link" data-scroll-target="#getting-help">Getting help</a></li>
   </ul>
 </nav>
@@ -305,18 +313,116 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">launch_ctt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Close the app with the stop button in RStudio (the red sign above the console) or by closing the browser tab and pressing Esc in the console.</p>
 </section>
+<section id="meet-the-two-apps" class="level2">
+<h2 class="anchored" data-anchor-id="meet-the-two-apps">4. Meet the two apps</h2>
+<p>You will do most of the analyses in two mirtverse apps. They run on your own computer, don’t send your data anywhere and don’t use AI.</p>
+<p><strong><code>launch_ctt()</code></strong> walks you through a classical analysis in nine steps: Your data, Explore, Correlations, Item analysis, Reliability, Split-half, Validity, Fairness and Wrap up. Every step explains the idea, says what your result means, and shows the R code. At the end, download a report and an R script, or continue in the IRT workbench with the same items.</p>
+<p><strong><code>launch_workbench()</code></strong> fits IRT models with clicks: It compares models, explains the results in plain language, draws item and test plots, scores people, checks DIF and runs standard setting.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mirtverse)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">launch_ctt</span>()          <span class="co"># classical test theory</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">launch_workbench</span>()    <span class="co"># item response theory</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="a-quick-tour-of-the-ctt-app" class="level3">
+<h3 class="anchored" data-anchor-id="a-quick-tour-of-the-ctt-app">A quick tour of the CTT app</h3>
+<video class="app-video" controls="" muted="" playsinline="" preload="metadata" poster="figures/apps/ctt-poster.jpg">
+<source src="figures/apps/ctt.mp4" type="video/mp4">
+</video>
+<div class="app-shots quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/apps/ctt-1-welcome.jpg" class="lightbox" data-gallery="ctt" title="The welcome page"><img src="figures/apps/ctt-1-welcome.jpg" class="img-fluid figure-img" alt="Welcome page of the CTT app with the nine steps listed on the left"></a></p>
+<figcaption>The welcome page</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/apps/ctt-2-items.jpg" class="lightbox" data-gallery="ctt" title="Item analysis: Difficulty and discrimination"><img src="figures/apps/ctt-2-items.jpg" class="img-fluid figure-img" alt="Item analysis step with a bar chart of item difficulty and discrimination"></a></p>
+<figcaption>Item analysis: Difficulty and discrimination</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/apps/ctt-3-reliability.jpg" class="lightbox" data-gallery="ctt" title="Reliability: Alpha, omega and the SEM"><img src="figures/apps/ctt-3-reliability.jpg" class="img-fluid figure-img" alt="Reliability step showing coefficient alpha, omega and the standard error of measurement"></a></p>
+<figcaption>Reliability: Alpha, omega and the SEM</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/apps/ctt-4-dif.jpg" class="lightbox" data-gallery="ctt" title="Fairness: Checking items for DIF"><img src="figures/apps/ctt-4-dif.jpg" class="img-fluid figure-img" alt="Fairness step comparing two groups item by item"></a></p>
+<figcaption>Fairness: Checking items for DIF</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="a-quick-tour-of-the-irt-workbench" class="level3">
+<h3 class="anchored" data-anchor-id="a-quick-tour-of-the-irt-workbench">A quick tour of the IRT workbench</h3>
+<video class="app-video" controls="" muted="" playsinline="" preload="metadata" poster="figures/apps/wb-poster.jpg">
+<source src="figures/apps/wb.mp4" type="video/mp4">
+</video>
+<div class="app-shots quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/apps/wb-1-data.jpg" class="lightbox" data-gallery="wb" title="Data: Pick the item columns"><img src="figures/apps/wb-1-data.jpg" class="img-fluid figure-img" alt="Data tab of the workbench with a preview of 0/1 item responses"></a></p>
+<figcaption>Data: Pick the item columns</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/apps/wb-2-model.jpg" class="lightbox" data-gallery="wb" title="Model: Compare models and fit one"><img src="figures/apps/wb-2-model.jpg" class="img-fluid figure-img" alt="Model tab showing the fitted model summary"></a></p>
+<figcaption>Model: Compare models and fit one</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/apps/wb-3-interpretation.jpg" class="lightbox" data-gallery="wb" title="Results in plain language"><img src="figures/apps/wb-3-interpretation.jpg" class="img-fluid figure-img" alt="Interpretation tab with model fit, reliability and targeting explained in words"></a></p>
+<figcaption>Results in plain language</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="figures/apps/wb-4-curves.jpg" class="lightbox" data-gallery="wb" title="Item characteristic curves"><img src="figures/apps/wb-4-curves.jpg" class="img-fluid figure-img" alt="Item characteristic curves for 32 items; one curve goes down, a sign of a wrong key"></a></p>
+<figcaption>Item characteristic curves</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>Click a screenshot to enlarge it. The videos have no sound.</p>
+</section>
+</section>
 <section id="the-r-you-will-need" class="level2">
-<h2 class="anchored" data-anchor-id="the-r-you-will-need">4. The R you will need</h2>
+<h2 class="anchored" data-anchor-id="the-r-you-will-need">5. The R you will need</h2>
 <p>You will mostly click in the apps, and each app shows the R code it ran. These are the few things worth knowing to run that code yourself.</p>
 <p><strong>Scripts.</strong> Open a new script with <em>File &gt; New File &gt; R Script</em>. Run the current line with Ctrl+Enter (Cmd+Enter on a Mac). Save scripts so you can rerun an analysis later.</p>
 <p><strong>Objects.</strong> <code>&lt;-</code> stores a result under a name:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">9</span>, <span class="dv">18</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(scores)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">9</span>, <span class="dv">18</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(scores)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Packages.</strong> Install a package once with <code>install.packages("name")</code>, then load it in every session with <code>library(name)</code>.</p>
 <p><strong>Projects.</strong> Use <em>File &gt; New Project</em> to keep a course folder together. RStudio then reads and saves files in that folder, so you don’t need <code>setwd()</code>.</p>
 </section>
 <section id="reading-your-own-data" class="level2">
-<h2 class="anchored" data-anchor-id="reading-your-own-data">5. Reading your own data</h2>
+<h2 class="anchored" data-anchor-id="reading-your-own-data">6. Reading your own data</h2>
 <p>Put the data file in your project folder and read it with one of these:</p>
 <table class="caption-top table">
 <thead>
@@ -849,6 +955,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

@@ -9,6 +9,7 @@ project:
     - "archive/2025/**"
     - "data_and_codes/**"
     - "resources/**"
+    - "figures/apps/**"
 
 execute:
   freeze: auto
@@ -63,6 +64,7 @@ format:
       light: [cosmo, theme.scss]
     toc: true
     code-copy: true
+    lightbox: true
     code-overflow: wrap
     highlight-style: github
     fig-align: center

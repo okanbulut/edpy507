@@ -42,7 +42,55 @@ launch_ctt()
 
 Close the app with the stop button in RStudio (the red sign above the console) or by closing the browser tab and pressing Esc in the console.
 
-## 4. The R you will need
+## 4. Meet the two apps
+
+You will do most of the analyses in two mirtverse apps. They run on your own computer, don't send your data anywhere and don't use AI.
+
+**`launch_ctt()`** walks you through a classical analysis in nine steps: Your data, Explore, Correlations, Item analysis, Reliability, Split-half, Validity, Fairness and Wrap up. Every step explains the idea, says what your result means, and shows the R code. At the end, download a report and an R script, or continue in the IRT workbench with the same items.
+
+**`launch_workbench()`** fits IRT models with clicks: It compares models, explains the results in plain language, draws item and test plots, scores people, checks DIF and runs standard setting.
+
+```r
+library(mirtverse)
+launch_ctt()          # classical test theory
+launch_workbench()    # item response theory
+```
+
+### A quick tour of the CTT app
+
+<video class="app-video" controls muted playsinline preload="metadata" poster="figures/apps/ctt-poster.jpg">
+  <source src="figures/apps/ctt.mp4" type="video/mp4">
+</video>
+
+::: {.app-shots layout-ncol=2}
+![The welcome page](figures/apps/ctt-1-welcome.jpg){group="ctt" fig-alt="Welcome page of the CTT app with the nine steps listed on the left"}
+
+![Item analysis: Difficulty and discrimination](figures/apps/ctt-2-items.jpg){group="ctt" fig-alt="Item analysis step with a bar chart of item difficulty and discrimination"}
+
+![Reliability: Alpha, omega and the SEM](figures/apps/ctt-3-reliability.jpg){group="ctt" fig-alt="Reliability step showing coefficient alpha, omega and the standard error of measurement"}
+
+![Fairness: Checking items for DIF](figures/apps/ctt-4-dif.jpg){group="ctt" fig-alt="Fairness step comparing two groups item by item"}
+:::
+
+### A quick tour of the IRT workbench
+
+<video class="app-video" controls muted playsinline preload="metadata" poster="figures/apps/wb-poster.jpg">
+  <source src="figures/apps/wb.mp4" type="video/mp4">
+</video>
+
+::: {.app-shots layout-ncol=2}
+![Data: Pick the item columns](figures/apps/wb-1-data.jpg){group="wb" fig-alt="Data tab of the workbench with a preview of 0/1 item responses"}
+
+![Model: Compare models and fit one](figures/apps/wb-2-model.jpg){group="wb" fig-alt="Model tab showing the fitted model summary"}
+
+![Results in plain language](figures/apps/wb-3-interpretation.jpg){group="wb" fig-alt="Interpretation tab with model fit, reliability and targeting explained in words"}
+
+![Item characteristic curves](figures/apps/wb-4-curves.jpg){group="wb" fig-alt="Item characteristic curves for 32 items; one curve goes down, a sign of a wrong key"}
+:::
+
+Click a screenshot to enlarge it. The videos have no sound.
+
+## 5. The R you will need
 
 You will mostly click in the apps, and each app shows the R code it ran. These are the few things worth knowing to run that code yourself.
 
@@ -59,7 +107,7 @@ mean(scores)
 
 **Projects.** Use *File > New Project* to keep a course folder together. RStudio then reads and saves files in that folder, so you don't need `setwd()`.
 
-## 5. Reading your own data
+## 6. Reading your own data
 
 Put the data file in your project folder and read it with one of these:
 

@@ -5,6 +5,47 @@ toc: false
 
 All classes meet on Wednesdays from 9:00 to 11:50 AM. The schedule may change as the term goes on; Canvas has the final dates.
 
+## The big picture
+
+The course follows one question from start to finish: **Can we trust these scores for this decision?** Each part adds a new way to answer it. Click a lecture number to open its page.
+
+```{=html}
+<div class="journey">
+  <div class="stage s1">
+    <div class="stage-head"><span class="stage-no">1</span><div><b>Foundations</b><small>What are we measuring, and why?</small></div></div>
+    <div class="lects"><a href="weeks/week-01.html">L1</a></div>
+    <ul><li>Constructs and scales</li><li>Validity as an argument</li><li>The <i>Standards</i></li></ul>
+  </div>
+  <div class="stage s2">
+    <div class="stage-head"><span class="stage-no">2</span><div><b>Classical test theory</b><small>How much of a score is signal?</small></div></div>
+    <div class="lects"><a href="weeks/week-02.html">L2</a><a href="weeks/week-03.html">L3</a></div>
+    <ul><li>X = T + E</li><li>Reliability and the SEM</li><li>Item difficulty and discrimination</li><li>Distractors and norms</li></ul>
+  </div>
+  <div class="stage s3">
+    <div class="stage-head"><span class="stage-no">3</span><div><b>Item response theory</b><small>How do items and people share one scale?</small></div></div>
+    <div class="lects"><a href="weeks/week-04.html">L4</a><a href="weeks/week-05.html">L5</a><a href="weeks/week-06.html">L6</a></div>
+    <ul><li>Item characteristic curves</li><li>Rasch, 2PL and 3PL models</li><li>Assumptions and fit</li><li>Information and scoring</li></ul>
+  </div>
+  <div class="stage s4">
+    <div class="stage-head"><span class="stage-no">4</span><div><b>Using tests well</b><small>How do we build, deliver and decide fairly?</small></div></div>
+    <div class="lects"><a href="weeks/week-07.html">L7</a><a href="weeks/week-08.html">L8</a><a href="weeks/week-09.html">L9</a><a href="weeks/week-10.html">L10</a></div>
+    <ul><li>Item writing and test design</li><li>Fairness and DIF</li><li>Adaptive testing</li><li>Cut scores</li></ul>
+  </div>
+</div>
+
+<p class="threads-title"><b>Connect the dots.</b> The same ideas come back in new forms. Follow each row across.</p>
+<div class="threads">
+  <div class="thread-row head"><span>In CTT</span><span>In IRT</span><span>Where you use it</span></div>
+  <div class="thread-row"><span>Item difficulty (<i>p</i>)</span><span>Item location (<i>b</i>)</span><span>Building forms (L7) and ordering items for the Bookmark method (L10)</span></div>
+  <div class="thread-row"><span>Item-rest correlation</span><span>Discrimination (<i>a</i>)</span><span>Item review (L7) and choosing the next item in adaptive tests (L9)</span></div>
+  <div class="thread-row"><span>Reliability and one SEM for everyone</span><span>Test information and a standard error that changes with &theta;</span><span>Score bands, when to stop an adaptive test (L9) and how sure a pass or fail is (L10)</span></div>
+  <div class="thread-row"><span>Comparing groups at the same total score (Mantel-Haenszel)</span><span>Comparing item curves across groups</span><span>Fairness review of flagged items (L8)</span></div>
+  <div class="thread-row all"><span>Validity (L1) runs through every row: Each analysis adds a piece of evidence for, or against, using the scores.</span></div>
+</div>
+```
+
+## Week by week
+
 | Date | Lecture | Due |
 |---|---|---|
 | January 6 | [1. Introduction to Measurement Theory](weeks/week-01.qmd) |  |

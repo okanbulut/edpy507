@@ -10,16 +10,4 @@ Each lab is a complete analysis you can run in two ways: By clicking in a mirtve
 | [Classical test theory](ctt.qmd) | 2, 3, 8 | `launch_ctt()` | Need for Cognition (16 rating items, 1,209 adults); SAT12 (32 multiple-choice items) |
 | [Item response theory](irt.qmd) | 4, 5, 6, 9 | `launch_workbench()` | SAPA ability items (16 right/wrong items, 1,525 people) |
 
-## The two apps
-
-**`launch_ctt()`** walks you through a classical analysis in nine steps: Your data, Explore, Correlations, Item analysis, Reliability, Split-half, Validity, Fairness and Wrap up. Every step explains the idea, says what your result means, and shows the R code. At the end, download a report and an R script, or continue in the IRT workbench with the same items.
-
-**`launch_workbench()`** fits IRT models with clicks: It compares models, explains the results in plain language, draws item and test plots, scores people, checks DIF and runs standard setting.
-
-```r
-library(mirtverse)
-launch_ctt()          # classical test theory
-launch_workbench()    # item response theory
-```
-
-Both apps run on your own computer. They don't send your data anywhere and they don't use AI.
+Both apps run on your own computer. To see what they look like, watch the short tours on the [Start here](../getting-started.qmd#meet-the-two-apps) page.

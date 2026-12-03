@@ -47,7 +47,10 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-de618ab059ad708c21a94eb2fe13af15.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-9cb2d458bd142e6534332c6a99fc3bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -221,7 +224,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="hero">
-<p><img src="figures/sticker.png" class="img-fluid" alt="EDPY 507 sticker"></p>
+<p><a href="figures/sticker.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="figures/sticker.png" class="img-fluid" alt="EDPY 507 sticker"></a></p>
 <section id="welcome-to-edpy-507" class="level2">
 <h2 class="anchored" data-anchor-id="welcome-to-edpy-507">Welcome to EDPY 507</h2>
 <p>This course introduces the measurement concepts and models behind classical test theory (CTT) and item response theory (IRT). You will build, analyse and evaluate tests, and you will run every analysis yourself in R.</p>
@@ -252,7 +255,8 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="instructor">Instructor</h2>
 <p><a href="https://www.okanbulut.com">Dr.&nbsp;Okan Bulut</a>, Centre for Research in Applied Measurement and Evaluation<br>
 Education Centre North 6-110<br>
-Email: <a href="mailto:bulut@ualberta.ca" class="email">bulut@ualberta.ca</a> (email to book an in-person or virtual meeting)</p>
+Email: <a href="mailto:bulut@ualberta.ca" class="email">bulut@ualberta.ca</a> (email to book an in-person or virtual meeting)<br>
+Website: <a href="https://www.okanbulut.com">www.okanbulut.com</a> · Blog: <a href="https://okan.cloud">okan.cloud</a></p>
 </section>
 <section id="textbooks" class="level2">
 <h2 class="anchored" data-anchor-id="textbooks">Textbooks</h2>
@@ -761,6 +765,38 @@ Email: <a href="mailto:bulut@ualberta.ca" class="email">bulut@ualberta.ca</a> (e
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
