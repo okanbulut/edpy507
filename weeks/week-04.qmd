@@ -27,11 +27,28 @@ title: "4. Item Response Theory"
 
 ## Lab
 
-Open the workbench with `launch_workbench()`, load the SAPA ability items, and let mirtverse compare the Rasch, 2PL and 3PL models in the Model tab.
+Open the workbench with `launch_workbench()`, load the SAPA ability items, and let mirtverse compare the Rasch, 2PL and 3PL models in the Model tab. Then try the [item curves and information explorable](../labs/explore.qmd#icc) in your browser.
 
 ::: {.callout-tip}
 ## Try this
 Compare the 2PL difficulty of each SAPA item with its CTT p-value from Week 3. Do the two rank the items the same way?
+:::
+
+## Item detective
+
+::: {.detective}
+**Rasch or 2PL?** The `numeracy` test has 30 right/wrong items and 2,000 students. A colleague wants the Rasch model because it is simpler to explain. Fit both with `select_model()` and look at the 2PL discrimination parameters.
+
+*Your case:* Does the Rasch model's equal-discrimination assumption hold here?
+:::
+
+::: {.callout-note collapse="true"}
+## Reveal the answer (try it first)
+No. The 2PL discriminations run from about 0.7 to 2.0, and the 2PL has the lowest AIC and BIC (the 3PL adds nothing). The data were generated from a 2PL model (`lab_truth("numeracy")$model`). A Rasch model would still give a usable ranking, but it would treat weak and strong items as equally informative.
+:::
+
+::: {.project-step}
+**Build a test together, step 4: Pick a model.** See [the class project](../labs/project.qmd#step-4) for what to do this week.
 :::
 
 ## In the real world

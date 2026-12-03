@@ -33,6 +33,10 @@ Install R, RStudio and mirtverse, then run the setup check on the [Start here](.
 Pick a test you know well (a driving test, a course exam, a depression screener). Write one sentence on what its scores are used for, and list two kinds of evidence you would want before trusting that use.
 :::
 
+::: {.project-step}
+**Build a test together, step 1: Choose a construct and a use.** See [the class project](../labs/project.qmd#step-1) for what to do this week.
+:::
+
 ## In the real world
 
 ::: {.realworld}

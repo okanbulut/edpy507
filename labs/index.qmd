@@ -11,3 +11,9 @@ Each lab is a complete analysis you can run in two ways: By clicking in a mirtve
 | [Item response theory](irt.qmd) | 4, 5, 6, 9 | `launch_workbench()` | SAPA ability items (16 right/wrong items, 1,525 people) |
 
 Both apps run on your own computer. To see what they look like, watch the short tours on the [Start here](../getting-started.qmd#meet-the-two-apps) page.
+
+## More ways to learn
+
+- [Explorables](explore.qmd): Interactive figures for item curves, score bands and cut scores that run in your browser.
+- [Build a test together](project.qmd): An ungraded class project, one step per week, from a construct to a cut score.
+- **Item detective:** Lectures 2 to 6 and 8 each have a case with a planted problem in a course dataset. Find it, then open the reveal.

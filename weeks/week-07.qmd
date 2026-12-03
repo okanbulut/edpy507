@@ -34,6 +34,10 @@ This week's lecture is pre-recorded. Review the example AI-generated items poste
 Take one item you flagged and rewrite it so it meets the guidelines. Note which flaws a field test would catch and which only a human review would catch.
 :::
 
+::: {.project-step}
+**Build a test together, step 7: Review and revise.** See [the class project](../labs/project.qmd#step-7) for what to do this week.
+:::
+
 ## In the real world
 
 ::: {.realworld}

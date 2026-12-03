@@ -34,6 +34,23 @@ Run all nine steps of `launch_ctt()` on the NFC data, then on SAT12 with its ans
 In the Correlations step, decide which set of NFC items to reverse by reading their wording. Then find the item with the lowest item-rest correlation and explain why people might answer it differently.
 :::
 
+## Item detective
+
+::: {.detective}
+**The item that punishes knowledge.** In `certexam`, item Q14 has an item-rest correlation of −.23: Strong candidates get it wrong more often than weak ones. Its distractor plot (`gg_distractors(it, item = "Q14")`) holds the clue.
+
+*Your case:* Is Q14 a bad item, or is something else wrong?
+:::
+
+::: {.callout-note collapse="true"}
+## Reveal the answer (try it first)
+Q14 is miskeyed. The published key says C, but option A is chosen more and more as the total score rises, which is the pattern of a correct answer. Rekeyed to A, Q14 has p = .58 and an item-rest correlation of .39. Check the key before you drop an item. `lab_truth("certexam")` confirms it.
+:::
+
+::: {.project-step}
+**Build a test together, step 3: Write and try eight items.** See [the class project](../labs/project.qmd#step-3) for what to do this week.
+:::
+
 ## In the real world
 
 ::: {.realworld}

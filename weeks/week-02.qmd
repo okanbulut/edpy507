@@ -26,11 +26,28 @@ title: "2. Classical Test Theory"
 
 ## Lab
 
-In `launch_ctt()`, load the Need for Cognition example and work through the Reliability and Split-half steps. Download the R script at the end.
+In `launch_ctt()`, load the Need for Cognition example and work through the Reliability and Split-half steps. Download the R script at the end. Then try the [reliability and score bands explorable](../labs/explore.qmd#sem) in your browser.
 
 ::: {.callout-tip}
 ## Try this
 Use the Spearman-Brown slider to find how many items the NFC scale would need for a reliability of .90. Is that a practical test length?
+:::
+
+## Item detective
+
+::: {.detective}
+**An alpha of .36.** You load the 16 NFC items into R without any changes and run `ctt_reliability()`. Alpha is only .36, far below the .87 the authors report. Six items have negative item-rest correlations.
+
+*Your case:* What went wrong before any statistics were run?
+:::
+
+::: {.callout-note collapse="true"}
+## Reveal the answer (try it first)
+Some NFC items are worded in the opposite direction (agreeing means *less* need for cognition). Without reverse-keying them with 8 − x, they pull against the rest. After reverse-keying (`ctt_data(nfc, items = ..., reverse = nfc_key)`), alpha is .87. A negative item-rest correlation is often a scoring problem, not a bad item.
+:::
+
+::: {.project-step}
+**Build a test together, step 2: Plan the length.** See [the class project](../labs/project.qmd#step-2) for what to do this week.
 :::
 
 ## In the real world

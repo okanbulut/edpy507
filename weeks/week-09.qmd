@@ -34,6 +34,10 @@ Follow Example 2 of book chapter 11 to build a short adaptive test, then repeat 
 How many items does the adaptive test need to match the precision of the full 16-item test? What would you lose by stopping earlier?
 :::
 
+::: {.project-step}
+**Build a test together, step 9: Make it adaptive.** See [the class project](../labs/project.qmd#step-9) for what to do this week.
+:::
+
 ## In the real world
 
 ::: {.realworld}
