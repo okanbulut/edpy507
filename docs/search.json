@@ -144,7 +144,21 @@
     "href": "schedule.html",
     "title": "Schedule",
     "section": "",
-    "text": "All classes meet on Wednesdays from 9:00 to 11:50 AM. The schedule may change as the term goes on; Canvas has the final dates.\n\n\n\nDate\nLecture\nDue\n\n\n\n\nJanuary 6\n1. Introduction to Measurement Theory\n\n\n\nJanuary 13\n2. Classical Test Theory\n\n\n\nJanuary 20\n3. Scaling Using CTT; Item Analysis\n\n\n\nJanuary 27\nNo lecture\nCTT Quiz (25%)\n\n\nFebruary 3\n4. Item Response Theory\n\n\n\nFebruary 10\n5. Scaling Using IRT; Item Analysis, Part I\n\n\n\nFebruary 17\nNo class\nReading Week\n\n\nFebruary 24\n6. Scaling Using IRT; Item Analysis, Part II\n\n\n\nMarch 3\n7. Item and Test Development (pre-recorded)\nAssignment I (10%)\n\n\nMarch 10\nNo lecture\nIRT Quiz (25%)\n\n\nMarch 17\n8. Test Fairness, DIF and Bias\n\n\n\nMarch 24\n9. Modern Test Administration\n\n\n\nMarch 31\n10. Standard Setting\nAssignment II (10%)\n\n\nApril 7\nNo lecture\nFinal Exam (30%)\n\n\n\nQuizzes and the final exam are completed on Canvas. Assignments are completed in groups of up to three."
+    "text": "All classes meet on Wednesdays from 9:00 to 11:50 AM. The schedule may change as the term goes on; Canvas has the final dates."
+  },
+  {
+    "objectID": "schedule.html#the-big-picture",
+    "href": "schedule.html#the-big-picture",
+    "title": "Schedule",
+    "section": "The big picture",
+    "text": "The big picture\nThe course follows one question from start to finish: Can we trust these scores for this decision? Each part adds a new way to answer it. Click a lecture number to open its page.\n\n  \n    1FoundationsWhat are we measuring, and why?\n    L1\n    Constructs and scalesValidity as an argumentThe Standards\n  \n  \n    2Classical test theoryHow much of a score is signal?\n    L2L3\n    X = T + EReliability and the SEMItem difficulty and discriminationDistractors and norms\n  \n  \n    3Item response theoryHow do items and people share one scale?\n    L4L5L6\n    Item characteristic curvesRasch, 2PL and 3PL modelsAssumptions and fitInformation and scoring\n  \n  \n    4Using tests wellHow do we build, deliver and decide fairly?\n    L7L8L9L10\n    Item writing and test designFairness and DIFAdaptive testingCut scores\n  \n\n\nConnect the dots. The same ideas come back in new forms. Follow each row across.\n\n  In CTTIn IRTWhere you use it\n  Item difficulty (p)Item location (b)Building forms (L7) and ordering items for the Bookmark method (L10)\n  Item-rest correlationDiscrimination (a)Item review (L7) and choosing the next item in adaptive tests (L9)\n  Reliability and one SEM for everyoneTest information and a standard error that changes with θScore bands, when to stop an adaptive test (L9) and how sure a pass or fail is (L10)\n  Comparing groups at the same total score (Mantel-Haenszel)Comparing item curves across groupsFairness review of flagged items (L8)\n  Validity (L1) runs through every row: Each analysis adds a piece of evidence for, or against, using the scores."
+  },
+  {
+    "objectID": "schedule.html#week-by-week",
+    "href": "schedule.html#week-by-week",
+    "title": "Schedule",
+    "section": "Week by week",
+    "text": "Week by week\n\n\n\nDate\nLecture\nDue\n\n\n\n\nJanuary 6\n1. Introduction to Measurement Theory\n\n\n\nJanuary 13\n2. Classical Test Theory\n\n\n\nJanuary 20\n3. Scaling Using CTT; Item Analysis\n\n\n\nJanuary 27\nNo lecture\nCTT Quiz (25%)\n\n\nFebruary 3\n4. Item Response Theory\n\n\n\nFebruary 10\n5. Scaling Using IRT; Item Analysis, Part I\n\n\n\nFebruary 17\nNo class\nReading Week\n\n\nFebruary 24\n6. Scaling Using IRT; Item Analysis, Part II\n\n\n\nMarch 3\n7. Item and Test Development (pre-recorded)\nAssignment I (10%)\n\n\nMarch 10\nNo lecture\nIRT Quiz (25%)\n\n\nMarch 17\n8. Test Fairness, DIF and Bias\n\n\n\nMarch 24\n9. Modern Test Administration\n\n\n\nMarch 31\n10. Standard Setting\nAssignment II (10%)\n\n\nApril 7\nNo lecture\nFinal Exam (30%)\n\n\n\nQuizzes and the final exam are completed on Canvas. Assignments are completed in groups of up to three."
   },
   {
     "objectID": "labs/irt.html",
@@ -315,18 +329,25 @@
     "text": "3. Check your setup\nRun these lines. If you see the welcome page of the classical test theory app, you are ready:\nlibrary(mirtverse)\nlaunch_ctt()\nClose the app with the stop button in RStudio (the red sign above the console) or by closing the browser tab and pressing Esc in the console."
   },
   {
+    "objectID": "getting-started.html#meet-the-two-apps",
+    "href": "getting-started.html#meet-the-two-apps",
+    "title": "Start here",
+    "section": "4. Meet the two apps",
+    "text": "4. Meet the two apps\nYou will do most of the analyses in two mirtverse apps. They run on your own computer, don’t send your data anywhere and don’t use AI.\nlaunch_ctt() walks you through a classical analysis in nine steps: Your data, Explore, Correlations, Item analysis, Reliability, Split-half, Validity, Fairness and Wrap up. Every step explains the idea, says what your result means, and shows the R code. At the end, download a report and an R script, or continue in the IRT workbench with the same items.\nlaunch_workbench() fits IRT models with clicks: It compares models, explains the results in plain language, draws item and test plots, scores people, checks DIF and runs standard setting.\nlibrary(mirtverse)\nlaunch_ctt()          # classical test theory\nlaunch_workbench()    # item response theory\n\nA quick tour of the CTT app\n\n\n\n\n\n\n\n\n\nThe welcome page\n\n\n\n\n\n\n\nItem analysis: Difficulty and discrimination\n\n\n\n\n\n\n\n\n\nReliability: Alpha, omega and the SEM\n\n\n\n\n\n\n\nFairness: Checking items for DIF\n\n\n\n\n\n\n\nA quick tour of the IRT workbench\n\n\n\n\n\n\n\n\n\nData: Pick the item columns\n\n\n\n\n\n\n\nModel: Compare models and fit one\n\n\n\n\n\n\n\n\n\nResults in plain language\n\n\n\n\n\n\n\nItem characteristic curves\n\n\n\n\n\nClick a screenshot to enlarge it. The videos have no sound."
+  },
+  {
     "objectID": "getting-started.html#the-r-you-will-need",
     "href": "getting-started.html#the-r-you-will-need",
     "title": "Start here",
-    "section": "4. The R you will need",
-    "text": "4. The R you will need\nYou will mostly click in the apps, and each app shows the R code it ran. These are the few things worth knowing to run that code yourself.\nScripts. Open a new script with File &gt; New File &gt; R Script. Run the current line with Ctrl+Enter (Cmd+Enter on a Mac). Save scripts so you can rerun an analysis later.\nObjects. &lt;- stores a result under a name:\nscores &lt;- c(12, 15, 9, 18)\nmean(scores)\nPackages. Install a package once with install.packages(\"name\"), then load it in every session with library(name).\nProjects. Use File &gt; New Project to keep a course folder together. RStudio then reads and saves files in that folder, so you don’t need setwd()."
+    "section": "5. The R you will need",
+    "text": "5. The R you will need\nYou will mostly click in the apps, and each app shows the R code it ran. These are the few things worth knowing to run that code yourself.\nScripts. Open a new script with File &gt; New File &gt; R Script. Run the current line with Ctrl+Enter (Cmd+Enter on a Mac). Save scripts so you can rerun an analysis later.\nObjects. &lt;- stores a result under a name:\nscores &lt;- c(12, 15, 9, 18)\nmean(scores)\nPackages. Install a package once with install.packages(\"name\"), then load it in every session with library(name).\nProjects. Use File &gt; New Project to keep a course folder together. RStudio then reads and saves files in that folder, so you don’t need setwd()."
   },
   {
     "objectID": "getting-started.html#reading-your-own-data",
     "href": "getting-started.html#reading-your-own-data",
     "title": "Start here",
-    "section": "5. Reading your own data",
-    "text": "5. Reading your own data\nPut the data file in your project folder and read it with one of these:\n\n\n\nFile type\nCode\n\n\n\n\nCSV\ndata &lt;- read.csv(\"mydata.csv\")\n\n\nExcel\ndata &lt;- readxl::read_excel(\"mydata.xlsx\")\n\n\nSPSS\ndata &lt;- haven::read_sav(\"mydata.sav\")\n\n\nStata\ndata &lt;- haven::read_dta(\"mydata.dta\")\n\n\n\nThe apps can also read these files directly: Choose “Use my own data” in launch_ctt() or “Upload a file” in launch_workbench()."
+    "section": "6. Reading your own data",
+    "text": "6. Reading your own data\nPut the data file in your project folder and read it with one of these:\n\n\n\nFile type\nCode\n\n\n\n\nCSV\ndata &lt;- read.csv(\"mydata.csv\")\n\n\nExcel\ndata &lt;- readxl::read_excel(\"mydata.xlsx\")\n\n\nSPSS\ndata &lt;- haven::read_sav(\"mydata.sav\")\n\n\nStata\ndata &lt;- haven::read_dta(\"mydata.dta\")\n\n\n\nThe apps can also read these files directly: Choose “Use my own data” in launch_ctt() or “Upload a file” in launch_workbench()."
   },
   {
     "objectID": "getting-started.html#getting-help",
@@ -368,7 +389,7 @@
     "href": "index.html#instructor",
     "title": "EDPY 507: Measurement Theory I",
     "section": "Instructor",
-    "text": "Instructor\nDr. Okan Bulut, Centre for Research in Applied Measurement and Evaluation\nEducation Centre North 6-110\nEmail: bulut@ualberta.ca (email to book an in-person or virtual meeting)"
+    "text": "Instructor\nDr. Okan Bulut, Centre for Research in Applied Measurement and Evaluation\nEducation Centre North 6-110\nEmail: bulut@ualberta.ca (email to book an in-person or virtual meeting)\nWebsite: www.okanbulut.com · Blog: okan.cloud"
   },
   {
     "objectID": "index.html#textbooks",
@@ -389,14 +410,7 @@
     "href": "labs/index.html",
     "title": "Labs",
     "section": "",
-    "text": "Each lab is a complete analysis you can run in two ways: By clicking in a mirtverse app, or by running the R code on the lab page. The app and the page use the same functions and give the same numbers, so you can start with clicks and move to code at your own pace."
-  },
-  {
-    "objectID": "labs/index.html#the-two-apps",
-    "href": "labs/index.html#the-two-apps",
-    "title": "Labs",
-    "section": "The two apps",
-    "text": "The two apps\nlaunch_ctt() walks you through a classical analysis in nine steps: Your data, Explore, Correlations, Item analysis, Reliability, Split-half, Validity, Fairness and Wrap up. Every step explains the idea, says what your result means, and shows the R code. At the end, download a report and an R script, or continue in the IRT workbench with the same items.\nlaunch_workbench() fits IRT models with clicks: It compares models, explains the results in plain language, draws item and test plots, scores people, checks DIF and runs standard setting.\nlibrary(mirtverse)\nlaunch_ctt()          # classical test theory\nlaunch_workbench()    # item response theory\nBoth apps run on your own computer. They don’t send your data anywhere and they don’t use AI."
+    "text": "Each lab is a complete analysis you can run in two ways: By clicking in a mirtverse app, or by running the R code on the lab page. The app and the page use the same functions and give the same numbers, so you can start with clicks and move to code at your own pace.\n\n\n\nLab\nWeeks\nApp\nData\n\n\n\n\nClassical test theory\n2, 3, 8\nlaunch_ctt()\nNeed for Cognition (16 rating items, 1,209 adults); SAT12 (32 multiple-choice items)\n\n\nItem response theory\n4, 5, 6, 9\nlaunch_workbench()\nSAPA ability items (16 right/wrong items, 1,525 people)\n\n\n\nBoth apps run on your own computer. To see what they look like, watch the short tours on the Start here page."
   },
   {
     "objectID": "resources.html",
