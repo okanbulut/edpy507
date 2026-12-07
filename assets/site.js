@@ -17,7 +17,7 @@
     ['2027-03-17', 8, 'Test Fairness, DIF and Bias', null],
     ['2027-03-24', 9, 'Modern Test Administration', null],
     ['2027-03-31', 10, 'Standard Setting', 'Assignment II (10%)'],
-    ['2027-04-07', null, 'No lecture', 'Final Exam (30%)']
+    ['2027-04-07', null, 'No lecture', 'Cumulative Quiz (30%)']
   ];
   const card = document.getElementById('this-week');
   if (card) {

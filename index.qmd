@@ -53,4 +53,4 @@ Both textbooks are available online through the University of Alberta Library.
 
 ## Generative AI
 
-Generative AI tools may not be used to complete quizzes, assignments or the final exam. The mirtverse apps and functions used in this course run entirely on your own computer and do not use AI.
+Generative AI tools may not be used to complete quizzes or assignments. The mirtverse apps and functions used in this course run entirely on your own computer and do not use AI.
