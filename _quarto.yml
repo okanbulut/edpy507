@@ -48,9 +48,14 @@ website:
           - labs/index.qmd
           - labs/ctt.qmd
           - labs/irt.qmd
-          - labs/explore.qmd
           - labs/project.qmd
           - labs/simulate.qmd
+      - text: Explorables
+        menu:
+          - href: labs/explore.qmd
+            text: Interactive figures
+          - href: labs/capitals.qmd
+            text: "Capitals Quest: An adaptive test game"
       - href: glossary.qmd
         text: Glossary
       - href: resources.qmd

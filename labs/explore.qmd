@@ -167,4 +167,6 @@ The first group is about classical test theory (Lectures 2, 3 and 10). The secon
 3. Click "New test taker" a few times. Do two people with the same θ get the same items and the same estimate? Why not?
 :::
 
+Want to take an adaptive test yourself? Play [Capitals Quest](capitals.qmd).
+
 <script src="../assets/explore.js"></script>
