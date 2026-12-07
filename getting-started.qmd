@@ -25,11 +25,11 @@ Use [Posit Cloud](https://posit.cloud/), which runs RStudio in your browser. Cre
 Copy this line into the RStudio console and press Enter. It installs mirtverse and everything it needs (mirt, psych, ggplot2, shiny and more):
 
 ```r
-install.packages("mirtverse",
+install.packages(c("mirtverse", "mirtCAT"),
                  repos = c("https://okanbulut.r-universe.dev", "https://cloud.r-project.org"))
 ```
 
-The first installation can take several minutes.
+The first installation can take several minutes. The mirtCAT package runs the adaptive test card in the workbench (Lecture 9).
 
 ## 3. Check your setup
 

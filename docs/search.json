@@ -438,7 +438,7 @@
     "href": "getting-started.html#install-mirtverse",
     "title": "Start here",
     "section": "2. Install mirtverse",
-    "text": "2. Install mirtverse\nCopy this line into the RStudio console and press Enter. It installs mirtverse and everything it needs (mirt, psych, ggplot2, shiny and more):\ninstall.packages(\"mirtverse\",\n                 repos = c(\"https://okanbulut.r-universe.dev\", \"https://cloud.r-project.org\"))\nThe first installation can take several minutes."
+    "text": "2. Install mirtverse\nCopy this line into the RStudio console and press Enter. It installs mirtverse and everything it needs (mirt, psych, ggplot2, shiny and more):\ninstall.packages(c(\"mirtverse\", \"mirtCAT\"),\n                 repos = c(\"https://okanbulut.r-universe.dev\", \"https://cloud.r-project.org\"))\nThe first installation can take several minutes. The mirtCAT package runs the adaptive test card in the workbench (Lecture 9)."
   },
   {
     "objectID": "getting-started.html#check-your-setup",
