@@ -3,7 +3,7 @@ title: "Schedule"
 toc: false
 ---
 
-All classes meet on Wednesdays from 9:00 to 11:50 AM. The schedule may change as the term goes on; Canvas has the final dates.
+All classes meet in ED 176 on Wednesdays from 9:00 to 11:50 AM. The schedule may change as the term goes on; Canvas has the final dates.
 
 ## The big picture
 
@@ -61,6 +61,6 @@ The course follows one question from start to finish: **Can we trust these score
 | March 17 | [8. Test Fairness, DIF and Bias](weeks/week-08.qmd) |  |
 | March 24 | [9. Modern Test Administration](weeks/week-09.qmd) |  |
 | March 31 | [10. Standard Setting](weeks/week-10.qmd) | Assignment II (10%) |
-| April 7 | *No lecture* | Final Exam (30%) |
+| April 7 | *No lecture* | Cumulative Quiz (30%) |
 
-Quizzes and the final exam are completed on Canvas. Assignments are completed in groups of up to three.
+All three quizzes are open-book and open-notes. They are held in person in ED 176 during class time and completed on Canvas, so bring your own fully charged laptop. Assignments are completed in groups of up to three.

@@ -242,7 +242,7 @@
     "href": "schedule.html",
     "title": "Schedule",
     "section": "",
-    "text": "All classes meet on Wednesdays from 9:00 to 11:50 AM. The schedule may change as the term goes on; Canvas has the final dates."
+    "text": "All classes meet in ED 176 on Wednesdays from 9:00 to 11:50 AM. The schedule may change as the term goes on; Canvas has the final dates."
   },
   {
     "objectID": "schedule.html#the-big-picture",
@@ -256,7 +256,7 @@
     "href": "schedule.html#week-by-week",
     "title": "Schedule",
     "section": "Week by week",
-    "text": "Week by week\n\n\n\nDate\nLecture\nDue\n\n\n\n\nJanuary 6\n1. Introduction to Measurement Theory\n\n\n\nJanuary 13\n2. Classical Test Theory\n\n\n\nJanuary 20\n3. Scaling Using CTT; Item Analysis\n\n\n\nJanuary 27\nNo lecture\nCTT Quiz (25%)\n\n\nFebruary 3\n4. Item Response Theory\n\n\n\nFebruary 10\n5. Scaling Using IRT; Item Analysis, Part I\n\n\n\nFebruary 17\nNo class\nReading Week\n\n\nFebruary 24\n6. Scaling Using IRT; Item Analysis, Part II\n\n\n\nMarch 3\n7. Item and Test Development (pre-recorded)\nAssignment I (10%)\n\n\nMarch 10\nNo lecture\nIRT Quiz (25%)\n\n\nMarch 17\n8. Test Fairness, DIF and Bias\n\n\n\nMarch 24\n9. Modern Test Administration\n\n\n\nMarch 31\n10. Standard Setting\nAssignment II (10%)\n\n\nApril 7\nNo lecture\nFinal Exam (30%)\n\n\n\nQuizzes and the final exam are completed on Canvas. Assignments are completed in groups of up to three."
+    "text": "Week by week\n\n\n\nDate\nLecture\nDue\n\n\n\n\nJanuary 6\n1. Introduction to Measurement Theory\n\n\n\nJanuary 13\n2. Classical Test Theory\n\n\n\nJanuary 20\n3. Scaling Using CTT; Item Analysis\n\n\n\nJanuary 27\nNo lecture\nCTT Quiz (25%)\n\n\nFebruary 3\n4. Item Response Theory\n\n\n\nFebruary 10\n5. Scaling Using IRT; Item Analysis, Part I\n\n\n\nFebruary 17\nNo class\nReading Week\n\n\nFebruary 24\n6. Scaling Using IRT; Item Analysis, Part II\n\n\n\nMarch 3\n7. Item and Test Development (pre-recorded)\nAssignment I (10%)\n\n\nMarch 10\nNo lecture\nIRT Quiz (25%)\n\n\nMarch 17\n8. Test Fairness, DIF and Bias\n\n\n\nMarch 24\n9. Modern Test Administration\n\n\n\nMarch 31\n10. Standard Setting\nAssignment II (10%)\n\n\nApril 7\nNo lecture\nCumulative Quiz (30%)\n\n\n\nAll three quizzes are open-book and open-notes. They are held in person in ED 176 during class time and completed on Canvas, so bring your own fully charged laptop. Assignments are completed in groups of up to three."
   },
   {
     "objectID": "labs/simulate.html",
@@ -406,6 +406,13 @@
     "text": "Instructor\nDr. Okan Bulut, Centre for Research in Applied Measurement and Evaluation\nEducation Centre North 6-110\nEmail: bulut@ualberta.ca (email to book an in-person or virtual meeting)\nWebsite: www.okanbulut.com · Blog: okan.cloud"
   },
   {
+    "objectID": "index.html#teaching-assistant",
+    "href": "index.html#teaching-assistant",
+    "title": "EDPY 507: Measurement Theory I",
+    "section": "Teaching assistant",
+    "text": "Teaching assistant\nYaxin Dong\nEmail: yd19@ualberta.ca"
+  },
+  {
     "objectID": "index.html#textbooks",
     "href": "index.html#textbooks",
     "title": "EDPY 507: Measurement Theory I",
@@ -417,7 +424,7 @@
     "href": "index.html#generative-ai",
     "title": "EDPY 507: Measurement Theory I",
     "section": "Generative AI",
-    "text": "Generative AI\nGenerative AI tools may not be used to complete quizzes, assignments or the final exam. The mirtverse apps and functions used in this course run entirely on your own computer and do not use AI."
+    "text": "Generative AI\nGenerative AI tools may not be used to complete quizzes or assignments. The mirtverse apps and functions used in this course run entirely on your own computer and do not use AI."
   },
   {
     "objectID": "getting-started.html",
@@ -438,7 +445,7 @@
     "href": "getting-started.html#install-mirtverse",
     "title": "Start here",
     "section": "2. Install mirtverse",
-    "text": "2. Install mirtverse\nCopy this line into the RStudio console and press Enter. It installs mirtverse and everything it needs (mirt, psych, ggplot2, shiny and more):\ninstall.packages(\"mirtverse\",\n                 repos = c(\"https://okanbulut.r-universe.dev\", \"https://cloud.r-project.org\"))\nThe first installation can take several minutes."
+    "text": "2. Install mirtverse\nCopy this line into the RStudio console and press Enter. It installs mirtverse and everything it needs (mirt, psych, ggplot2, shiny and more):\ninstall.packages(c(\"mirtverse\", \"mirtCAT\"),\n                 repos = c(\"https://okanbulut.r-universe.dev\", \"https://cloud.r-project.org\"))\nThe first installation can take several minutes. The mirtCAT package runs the adaptive test card in the workbench (Lecture 9)."
   },
   {
     "objectID": "getting-started.html#check-your-setup",

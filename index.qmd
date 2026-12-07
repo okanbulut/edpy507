@@ -1,6 +1,6 @@
 ---
 title: "EDPY 507: Measurement Theory I"
-subtitle: "University of Alberta · Winter 2027 · Wednesdays, 9:00 to 11:50 AM"
+subtitle: "University of Alberta · Winter 2027 · Wednesdays, 9:00 to 11:50 AM · ED 176"
 toc: false
 ---
 
@@ -43,6 +43,11 @@ Education Centre North 6-110\
 Email: <bulut@ualberta.ca> (email to book an in-person or virtual meeting)\
 Website: [www.okanbulut.com](https://www.okanbulut.com) · Blog: [okan.cloud](https://okan.cloud)
 
+## Teaching assistant
+
+Yaxin Dong\
+Email: <yd19@ualberta.ca>
+
 ## Textbooks
 
 - Desjardins, C. D., & Bulut, O. (2018). *[Handbook of educational measurement and psychometrics using R](https://www.routledge.com/Handbook-of-Educational-Measurement-and-Psychometrics-Using-R/Desjardins-Bulut/p/book/9780367734671)*. CRC Press.
@@ -53,4 +58,4 @@ Both textbooks are available online through the University of Alberta Library.
 
 ## Generative AI
 
-Generative AI tools may not be used to complete quizzes, assignments or the final exam. The mirtverse apps and functions used in this course run entirely on your own computer and do not use AI.
+Generative AI tools may not be used to complete quizzes or assignments. The mirtverse apps and functions used in this course run entirely on your own computer and do not use AI.
