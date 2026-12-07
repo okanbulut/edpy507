@@ -217,9 +217,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#icc" id="toc-icc" class="nav-link active" data-scroll-target="#icc">Item curves and information</a></li>
-  <li><a href="#sem" id="toc-sem" class="nav-link" data-scroll-target="#sem">Reliability and score bands</a></li>
+  <li><a href="#sem" id="toc-sem" class="nav-link active" data-scroll-target="#sem">Reliability and score bands</a></li>
   <li><a href="#cut" id="toc-cut" class="nav-link" data-scroll-target="#cut">Cut scores and classification errors</a></li>
+  <li><a href="#icc" id="toc-icc" class="nav-link" data-scroll-target="#icc">Item curves and information</a></li>
   </ul>
 </nav>
     </div>
@@ -247,30 +247,6 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>These small interactive figures run in your browser, so you don’t need R for them. Each one goes with a lecture, and each has a few questions to try. Hover over a chart to read exact values.</p>
-<section id="icc" class="level2">
-<h2 class="anchored" data-anchor-id="icc">Item curves and information</h2>
-<p><em>Goes with <a href="../weeks/week-04.html">Lectures 4 to 6</a>.</em> Change the three parameters of the 3PL model and compare your item with a reference item (dashed).</p>
-<div class="explore" data-explore="icc">
-
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Try this
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ol type="1">
-<li>Set c to 0 and move b. What happens to the curve, and where is the information highest?</li>
-<li>Raise a from 0.5 to 2.5. What does a steeper curve buy you, and what does it cost?</li>
-<li>Raise c from 0 to 0.3. Why does guessing lower the information, most of all for low θ?</li>
-</ol>
-</div>
-</div>
-</section>
 <section id="sem" class="level2">
 <h2 class="anchored" data-anchor-id="sem">Reliability and score bands</h2>
 <p><em>Goes with <a href="../weeks/week-02.html">Lecture 2</a>.</em> Ana and Ben took the same test. Is the difference between their scores real, or could it be measurement error?</p>
@@ -315,6 +291,30 @@ ul.task-list li input[type="checkbox"] {
 <li>With reliability at .85, where do you put the cut to make the most errors? Why there?</li>
 <li>Raise reliability to .95. How many misclassifications disappear?</li>
 <li>A licensing board cares more about false passes than false fails. Which way would you move the cut, and what is the price?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="icc" class="level2">
+<h2 class="anchored" data-anchor-id="icc">Item curves and information</h2>
+<p><em>Goes with <a href="../weeks/week-04.html">Lectures 4 to 6</a>.</em> Change the three parameters of the 3PL model and compare your item with a reference item (dashed).</p>
+<div class="explore" data-explore="icc">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try this
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Set c to 0 and move b. What happens to the curve, and where is the information highest?</li>
+<li>Raise a from 0.5 to 2.5. What does a steeper curve buy you, and what does it cost?</li>
+<li>Raise c from 0 to 0.3. Why does guessing lower the information, most of all for low θ?</li>
 </ol>
 </div>
 </div>

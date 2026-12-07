@@ -6,20 +6,6 @@ toc: true
 
 These small interactive figures run in your browser, so you don't need R for them. Each one goes with a lecture, and each has a few questions to try. Hover over a chart to read exact values.
 
-## Item curves and information {#icc}
-
-*Goes with [Lectures 4 to 6](../weeks/week-04.qmd).* Change the three parameters of the 3PL model and compare your item with a reference item (dashed).
-
-::: {.explore data-explore="icc"}
-:::
-
-::: {.callout-tip}
-## Try this
-1. Set c to 0 and move b. What happens to the curve, and where is the information highest?
-2. Raise a from 0.5 to 2.5. What does a steeper curve buy you, and what does it cost?
-3. Raise c from 0 to 0.3. Why does guessing lower the information, most of all for low θ?
-:::
-
 ## Reliability and score bands {#sem}
 
 *Goes with [Lecture 2](../weeks/week-02.qmd).* Ana and Ben took the same test. Is the difference between their scores real, or could it be measurement error?
@@ -46,6 +32,20 @@ These small interactive figures run in your browser, so you don't need R for the
 1. With reliability at .85, where do you put the cut to make the most errors? Why there?
 2. Raise reliability to .95. How many misclassifications disappear?
 3. A licensing board cares more about false passes than false fails. Which way would you move the cut, and what is the price?
+:::
+
+## Item curves and information {#icc}
+
+*Goes with [Lectures 4 to 6](../weeks/week-04.qmd).* Change the three parameters of the 3PL model and compare your item with a reference item (dashed).
+
+::: {.explore data-explore="icc"}
+:::
+
+::: {.callout-tip}
+## Try this
+1. Set c to 0 and move b. What happens to the curve, and where is the information highest?
+2. Raise a from 0.5 to 2.5. What does a steeper curve buy you, and what does it cost?
+3. Raise c from 0 to 0.3. Why does guessing lower the information, most of all for low θ?
 :::
 
 <script src="../assets/explore.js"></script>
