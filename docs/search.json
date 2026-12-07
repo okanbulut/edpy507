@@ -357,13 +357,6 @@
     "text": "These small interactive figures run in your browser, so you don’t need R for them. Each one goes with a lecture, and each has a few questions to try. Hover over a chart to read exact values."
   },
   {
-    "objectID": "labs/explore.html#icc",
-    "href": "labs/explore.html#icc",
-    "title": "Explorables",
-    "section": "Item curves and information",
-    "text": "Item curves and information\nGoes with Lectures 4 to 6. Change the three parameters of the 3PL model and compare your item with a reference item (dashed).\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nSet c to 0 and move b. What happens to the curve, and where is the information highest?\nRaise a from 0.5 to 2.5. What does a steeper curve buy you, and what does it cost?\nRaise c from 0 to 0.3. Why does guessing lower the information, most of all for low θ?"
-  },
-  {
     "objectID": "labs/explore.html#sem",
     "href": "labs/explore.html#sem",
     "title": "Explorables",
@@ -376,6 +369,13 @@
     "title": "Explorables",
     "section": "Cut scores and classification errors",
     "text": "Cut scores and classification errors\nGoes with Lecture 10. The curve shows the observed scores of all candidates. Every cut passes some people whose true score is below it and fails some whose true score is above it.\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nWith reliability at .85, where do you put the cut to make the most errors? Why there?\nRaise reliability to .95. How many misclassifications disappear?\nA licensing board cares more about false passes than false fails. Which way would you move the cut, and what is the price?"
+  },
+  {
+    "objectID": "labs/explore.html#icc",
+    "href": "labs/explore.html#icc",
+    "title": "Explorables",
+    "section": "Item curves and information",
+    "text": "Item curves and information\nGoes with Lectures 4 to 6. Change the three parameters of the 3PL model and compare your item with a reference item (dashed).\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nSet c to 0 and move b. What happens to the curve, and where is the information highest?\nRaise a from 0.5 to 2.5. What does a steeper curve buy you, and what does it cost?\nRaise c from 0 to 0.3. Why does guessing lower the information, most of all for low θ?"
   },
   {
     "objectID": "index.html",
@@ -578,7 +578,7 @@
     "href": "labs/index.html#more-ways-to-learn",
     "title": "Labs",
     "section": "More ways to learn",
-    "text": "More ways to learn\n\nExplorables: Interactive figures for item curves, score bands and cut scores that run in your browser.\nBuild a test together: An ungraded class project, one step per week, from a construct to a cut score.\nSimulate responses: Make up responses to your own items, with realistic problems to find.\nItem detective: Lectures 2 to 6 and 8 each have a case with a planted problem in a course dataset. Find it, then open the reveal."
+    "text": "More ways to learn\n\nExplorables: Interactive figures for score bands, cut scores and item curves that run in your browser.\nBuild a test together: An ungraded class project, one step per week, from a construct to a cut score.\nSimulate responses: Make up responses to your own items, with realistic problems to find.\nItem detective: Lectures 2 to 6 and 8 each have a case with a planted problem in a course dataset. Find it, then open the reveal."
   },
   {
     "objectID": "labs/project.html",
