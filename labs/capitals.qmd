@@ -1,0 +1,42 @@
+---
+title: "Capitals Quest"
+subtitle: "An adaptive test game: How well do you know the world's capitals?"
+toc: false
+---
+
+*Goes with [Lecture 9](../weeks/week-09.qmd).* Play first, then read how it works. Set the length, take the test, and retake it as often as you like. Everything runs in your browser and nothing is saved.
+
+::: {#capitals .explore .capitals}
+:::
+
+::: {.callout-tip}
+## Try this
+1. Play once with 12 questions. Open "Every question, step by step". How did the difficulty of the countries follow your answers?
+2. Play again with the same settings. Did you get the same countries? Turn off "Pick among the 5 best items at random" and play twice more. What changes, and why would a real testing program want the random pick?
+3. Play a short test (5 questions) and a long one (25). How do the band on the chart and your SE change?
+4. Switch the stopping rule to **Precision** with a target SEM of 0.35. Who finishes sooner: Someone who knows every capital, or someone in the middle? Look at the band to explain why.
+5. Try the **Stability** and **Information** rules. Which one stops earliest for you? Which would you trust for a high-stakes decision?
+6. Answer every question right on purpose (or wrong). How far does the estimate go, and why does it never reach the very end of the scale?
+:::
+
+## How the game works
+
+- **The item bank** has 134 countries. Each question has four options: The capital and three large cities of the same country, so you can't guess by geography alone.
+- **The model** is the 3PL. Each item has a difficulty *b* (how little known the capital is), a discrimination *a*, and a guessing floor of *c* = 0.20 because a lucky guess among four options is always possible.
+- **The start:** The test starts easy (θ = −2.5, which is usually Canada or the United States). Until you have both a right and a wrong answer, your ability can't be estimated well, so the test steps up 0.7 after each right answer and down 0.7 after each wrong one.
+- **Choosing the next item:** After that, the test gives the item with the most information at your current estimate. With the random pick on, it chooses at random among the five most informative items. This is called *randomesque* exposure control. It keeps the same few countries from being asked of everyone.
+- **Scoring:** After each answer, θ is re-estimated with EAP (the mean of the posterior, with a standard normal prior), and the SE is the posterior standard deviation.
+- **Stopping:** You choose the termination rule:
+  - *Fixed length:* Everyone answers the same number of questions.
+  - *Precision:* The test stops once the conditional standard error of measurement (SEM) at your θ reaches the target.
+  - *Stability:* The test stops once θ changes by less than 0.10 from one question to the next.
+  - *Information:* The test stops once even the best item left would lower your SEM by less than 0.02, so more questions would add little.
+
+  The three variable-length rules ask at least 5 questions, and the length slider sets the most questions allowed. Real programs often combine rules like these.
+
+::: {.callout-note}
+## Our difficulties are guesses
+We set each country's difficulty by hand from how well known we think its capital is. A real adaptive test would first **calibrate** the bank: Give the items to a large sample and estimate *a*, *b* and *c* with an IRT model, as in the [IRT lab](irt.qmd). How would you collect those data for this game, and which countries do you think we got wrong?
+:::
+
+<script src="../assets/capitals.js"></script>
