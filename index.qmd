@@ -43,6 +43,11 @@ Education Centre North 6-110\
 Email: <bulut@ualberta.ca> (email to book an in-person or virtual meeting)\
 Website: [www.okanbulut.com](https://www.okanbulut.com) · Blog: [okan.cloud](https://okan.cloud)
 
+## Teaching assistant
+
+Yaxin Dong\
+Email: <yd19@ualberta.ca>
+
 ## Textbooks
 
 - Desjardins, C. D., & Bulut, O. (2018). *[Handbook of educational measurement and psychometrics using R](https://www.routledge.com/Handbook-of-Educational-Measurement-and-Psychometrics-Using-R/Desjardins-Bulut/p/book/9780367734671)*. CRC Press.
