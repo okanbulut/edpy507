@@ -16,6 +16,7 @@ Both apps run on your own computer. To see what they look like, watch the short 
 
 - [Explorables](explore.qmd): Eleven interactive figures that run in your browser, grouped into classical test theory and item response theory.
 - [Capitals Quest](capitals.qmd): A game that is also an adaptive test. Name world capitals, then see how the test chose each question.
+- [IRT Review Board](review-board.qmd): A team quiz game we play in class to review the IRT basics.
 - [Build a test together](project.qmd): An ungraded class project, one step per week, from a construct to a cut score.
 - [Simulate responses](simulate.qmd): Make up responses to your own items, with realistic problems to find.
 - **Item detective:** Lectures 2 to 6 and 8 each have a case with a planted problem in a course dataset. Find it, then open the reveal.

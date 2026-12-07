@@ -1,0 +1,23 @@
+---
+title: "IRT Review Board"
+subtitle: "A team quiz game to review Lectures 4 to 6"
+toc: false
+---
+
+*Goes with [Lectures 4 to 6](../weeks/week-04.qmd).* We play this together in class. The instructor runs the board on the projector and the class plays in groups.
+
+::: {#review-board .explore .review-board}
+:::
+
+::: {.callout-note collapse="true"}
+## How to run the game (for the instructor)
+1. Split the class into groups and decide the order of play.
+2. The group whose turn it is picks a category and a point value. Click that tile to open the question, and read it out.
+3. Give the groups time to answer, then click **Show the answer**. The right option turns green and the explanation appears.
+4. Click **Back to the board**. The tile is now marked **✓ Played**, so everyone can see which questions are gone.
+5. To keep score on the screen, turn on the **Scoreboard** and choose the number of groups. After each answer, click the group that gets the points. The −100 and +100 buttons fix a score by hand.
+
+**Good to know:** The board remembers the played tiles in this browser, so reloading the page doesn't lose the game. **Mark as not played** puts a tile back, and **New game** (click twice) clears the board and the scores. **Full screen** makes the text big enough for the back row. Press Esc to leave full screen.
+:::
+
+<script src="../assets/review-board.js"></script>

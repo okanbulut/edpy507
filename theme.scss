@@ -228,3 +228,60 @@ table { font-size: .95rem; }
 .cq-opts select { max-width: 520px; margin-top: 4px; }
 .cq-sem { font-size: .85rem; color: #5B6B7F; margin: -8px 0 10px; }
 .cq-why { margin: 10px 0 0; font-size: 1rem; }
+
+// IRT Review Board (points-board quiz game)
+.review-board { padding: 18px 20px; background: #fff; scroll-margin-top: 80px; }
+.review-board:fullscreen { overflow-y: auto; padding: 28px 40px; font-size: 1.25rem; }
+.rb-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+.rb-left { font-weight: 700; color: #14284B; }
+.rb-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .9rem; }
+.rb-tools select { margin-left: 4px; }
+.rb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.rb-cat { background: #14284B; color: #fff; font-weight: 800; text-align: center; padding: 12px 6px; border-radius: .5rem; font-size: 1.05rem; }
+.rb-cell { background: #1F6FB5; color: #fff; border: 0; border-radius: .5rem; min-height: 86px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform .1s, background .1s; }
+.rb-cell:hover { background: #185A94; transform: translateY(-2px); }
+.rb-cell .rb-pts { font-size: 1.9rem; font-weight: 800; color: #FFD27A; }
+.rb-cell.played { background: #E9EDF2; color: #5B6B7F; }
+.rb-cell.played:hover { background: #DDE3EA; }
+.rb-cell.played .rb-pts { color: #9AA7B6; font-size: 1.3rem; text-decoration: line-through; }
+.rb-done { font-size: .85rem; font-weight: 700; color: #1D6B60; }
+.rb-who { font-size: .8rem; }
+.rb-scores { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.rb-team { background: #F4F8FC; border-radius: .5rem; padding: 6px 10px; display: flex; gap: 8px; align-items: center; }
+.rb-tname { font-weight: 700; color: #14284B; }
+.rb-tscore { font-size: 1.3rem; font-weight: 800; color: #1F6FB5; min-width: 3ch; text-align: right; }
+.rb-mini { border: 1px solid #C9D8E8; background: #fff; border-radius: .3rem; font-size: .75rem; padding: 0 5px; margin-left: 2px; }
+.rb-q { background: #F4F8FC; border-radius: .8rem; padding: 18px 22px; }
+.rb-qhead { display: flex; justify-content: space-between; font-weight: 700; color: #5B6B7F; }
+.rb-qpts { background: #14284B; color: #FFD27A; border-radius: 999px; padding: 1px 12px; }
+.rb-qtext { font-size: 1.5rem; color: #14284B; margin: 12px 0 14px; line-height: 1.35; }
+.rb-img { max-width: 440px; margin: 0 0 12px; }
+.rb-icc { width: 100%; height: auto; background: #fff; border-radius: .5rem; }
+.rb-tick { font-size: 12px; fill: #5B6B7F; }
+.rb-axis { font-size: 13px; fill: #1E2A3B; }
+.rb-opts { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; }
+.rb-opt { background: #fff; border: 2px solid #C9D8E8; border-radius: .6rem; padding: 12px 14px; font-size: 1.15rem; transition: opacity .2s; }
+.rb-letter { font-weight: 800; color: #1F6FB5; margin-right: 10px; }
+.rb-letter:empty { display: none; }
+.rb-opt.right { border-color: #2E9E8F; background: #DDF2EE; font-weight: 700; }
+.rb-opt.dim { opacity: .45; }
+.rb-tick-ok { color: #1D6B60; }
+.rb-why { background: #fff; border-left: 5px solid #2E9E8F; border-radius: .5rem; padding: 10px 14px; margin-bottom: 12px; font-size: 1.05rem; }
+.rb-why p { margin: 6px 0 0; }
+.rb-award { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
+.rb-award span { font-weight: 700; margin-right: 4px; }
+.rb-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.review-board:fullscreen .rb-qtext { font-size: 2.1rem; }
+.review-board:fullscreen .rb-opt { font-size: 1.5rem; }
+.review-board:fullscreen .rb-cell { min-height: 130px; }
+.review-board:fullscreen .rb-cell .rb-pts { font-size: 2.8rem; }
+@media (max-width: 576px) {
+  .review-board { padding: 12px; }
+  .rb-grid { gap: 4px; }
+  .rb-cat { font-size: .75rem; padding: 8px 2px; }
+  .rb-cell { min-height: 60px; }
+  .rb-cell .rb-pts { font-size: 1.15rem; }
+  .rb-done { font-size: .7rem; }
+  .rb-opts { grid-template-columns: 1fr; }
+  .rb-qtext { font-size: 1.2rem; }
+}
