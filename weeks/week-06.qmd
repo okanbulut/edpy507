@@ -28,6 +28,8 @@ title: "6. Scaling Using IRT; Item Analysis, Part II"
 
 Finish the [IRT lab](../labs/irt.qmd) (scores and reliability). In the workbench, open the Scores tab, and try the Response times tab with the simulated example. Then try the [item curves](../labs/explore.qmd#icc) and [build a test](../labs/explore.qmd#build) explorables in your browser.
 
+In class, we review the IRT basics in groups with the [IRT Review Board](../labs/review-board.qmd) game.
+
 ::: {.callout-tip}
 ## Try this
 For the SAPA test, where on the ability scale is the standard error smallest? Who would this test serve best, and who least?

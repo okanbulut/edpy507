@@ -56,6 +56,8 @@ website:
             text: Interactive figures
           - href: labs/capitals.qmd
             text: "Capitals Quest: An adaptive test game"
+          - href: labs/review-board.qmd
+            text: "IRT Review Board: A team quiz game"
       - href: glossary.qmd
         text: Glossary
       - href: resources.qmd
