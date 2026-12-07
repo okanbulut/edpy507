@@ -27,7 +27,7 @@ title: "9. Modern Test Administration"
 
 ## Lab
 
-Follow Example 2 of book chapter 11 to build a short adaptive test, then repeat it with the SAPA item parameters from the [IRT lab](../labs/irt.qmd) and compare the adaptive scores with the full-test scores.
+Follow Example 2 of book chapter 11 to build a short adaptive test, then repeat it with the SAPA item parameters from the [IRT lab](../labs/irt.qmd) and compare the adaptive scores with the full-test scores. Before you start, watch a test adapt one item at a time in the [adaptive testing explorable](../labs/explore.qmd#cat).
 
 ::: {.callout-tip}
 ## Try this

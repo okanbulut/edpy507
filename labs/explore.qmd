@@ -2,11 +2,30 @@
 title: "Explorables"
 subtitle: "Move the sliders and watch the measurement ideas change"
 toc: true
+toc-depth: 3
 ---
 
 These small interactive figures run in your browser, so you don't need R for them. Each one goes with a lecture, and each has a few questions to try. Hover over a chart to read exact values.
 
-## Reliability and score bands {#sem}
+The first group is about classical test theory (Lectures 2, 3 and 10). The second group is about item response theory (Lectures 4 to 9).
+
+## Classical test theory
+
+### Test length and reliability {#length}
+
+*Goes with [Lecture 2](../weeks/week-02.qmd).* The Spearman-Brown formula predicts the reliability of a longer or shorter test, as long as the new items are like the old ones.
+
+::: {.explore data-explore="length"}
+:::
+
+::: {.callout-tip}
+## Try this
+1. A 10-item scale has reliability .70. How many items do you need for .80? For .90?
+2. Why does each added item buy less reliability than the one before it?
+3. Cut the same scale to 5 items. How much reliability do you lose? When would a short form still be worth it?
+:::
+
+### Reliability and score bands {#sem}
 
 *Goes with [Lecture 2](../weeks/week-02.qmd).* Ana and Ben took the same test. Is the difference between their scores real, or could it be measurement error?
 
@@ -20,7 +39,35 @@ These small interactive figures run in your browser, so you don't need R for the
 3. Move Ana's score to 98. What happens to her band, and why?
 :::
 
-## Cut scores and classification errors {#cut}
+### Item discrimination {#discrim}
+
+*Goes with [Lecture 3](../weeks/week-03.qmd).* Each dot is one test taker: Their rest score (the total on the other 19 items) and whether they got this item right. A good item is answered correctly more often by people with higher rest scores.
+
+::: {.explore data-explore="discrim"}
+:::
+
+::: {.callout-tip}
+## Try this
+1. Set the first slider to 0. What does the item-rest correlation become, and what does the item tell you about a person?
+2. Drag it below 0. This is what a miskeyed item looks like. Where would you spot it in an item analysis table?
+3. Make the item very easy or very hard. Why does the item-rest correlation drop even though the item still separates people?
+:::
+
+### Unreliable scores hide correlations {#atten}
+
+*Goes with [Lecture 3](../weeks/week-03.qmd).* Two traits can be strongly related, but measurement error in either score pulls the observed correlation toward zero. The correction for attenuation estimates the correlation between the true scores.
+
+::: {.explore data-explore="atten"}
+:::
+
+::: {.callout-tip}
+## Try this
+1. Set the true correlation to .60 and both reliabilities to .70. What correlation would a study report?
+2. Raise one reliability to 1. How much of the lost correlation comes back?
+3. A study reports r = .30 with reliabilities of .50 and .60. What is the corrected correlation, and why should you be careful with it?
+:::
+
+### Cut scores and classification errors {#cut}
 
 *Goes with [Lecture 10](../weeks/week-10.qmd).* The curve shows the observed scores of all candidates. Every cut passes some people whose true score is below it and fails some whose true score is above it.
 
@@ -34,7 +81,9 @@ These small interactive figures run in your browser, so you don't need R for the
 3. A licensing board cares more about false passes than false fails. Which way would you move the cut, and what is the price?
 :::
 
-## Item curves and information {#icc}
+## Item response theory
+
+### Item curves and information {#icc}
 
 *Goes with [Lectures 4 to 6](../weeks/week-04.qmd).* Change the three parameters of the 3PL model and compare your item with a reference item (dashed).
 
@@ -46,6 +95,76 @@ These small interactive figures run in your browser, so you don't need R for the
 1. Set c to 0 and move b. What happens to the curve, and where is the information highest?
 2. Raise a from 0.5 to 2.5. What does a steeper curve buy you, and what does it cost?
 3. Raise c from 0 to 0.3. Why does guessing lower the information, most of all for low θ?
+:::
+
+### Partial credit model {#pcm}
+
+*Goes with [Lecture 5](../weeks/week-05.qmd).* An item is scored 0, 1, 2 or 3. In the PCM, each step difficulty δ is the θ where two **neighbouring** category curves cross: There, a person is equally likely to score k or k + 1.
+
+::: {.explore data-explore="pcm"}
+:::
+
+::: {.callout-tip}
+## Try this
+1. Move δ2. Which two curves change where they cross? Does the crossing of curves 0 and 1 move?
+2. Push δ1 and δ2 close together. What happens to the curve for score 1?
+3. Set δ2 below δ1. The steps are now disordered. Is score 1 ever the most likely score? What would that tell you about the category?
+:::
+
+### Graded response model {#grm}
+
+*Goes with [Lecture 5](../weeks/week-05.qmd).* The GRM works with **cumulative** splits: 1 versus 2 or higher, 1 or 2 versus 3 or higher, and 1 to 3 versus 4. Each threshold b is where a person has a 50% chance of scoring in the higher part of its split. The category curves then come from subtracting one boundary curve from the next.
+
+::: {.explore data-explore="grm"}
+:::
+
+::: {.callout-tip}
+## Try this
+1. Put θ at b2. In the left panel, what is the chance of scoring 3 or higher? Why is it exactly .50?
+2. Use the table to find P(score = 2) at your θ. Which two boundary curves do you subtract?
+3. In the PCM, the step difficulties are where neighbouring category curves cross. Find where curves 1 and 2 cross here and compare that point with b1. Why are they different?
+:::
+
+### Build a test from an item bank {#build}
+
+*Goes with [Lectures 6](../weeks/week-06.qmd) and [7](../weeks/week-07.qmd).* Pick items from a bank of 12. The test information is the sum of the item information, and the standard error of θ is 1 / √information.
+
+::: {.explore data-explore="build"}
+:::
+
+::: {.callout-tip}
+## Try this
+1. Build a test of 4 items for a scholarship decision made near θ = 1.5. Which items do you pick?
+2. Compare "Items near the middle" with "Spread across the scale". Who is measured well by each?
+3. Pick all 12 items. Where is the SE below 0.55? Who is still measured poorly, and what items would you write next?
+:::
+
+### DIF or impact? {#dif}
+
+*Goes with [Lecture 8](../weeks/week-08.qmd).* Two groups answer the same item. The raw gap compares group averages. The matched gap compares people at the same θ, and only that gap is DIF.
+
+::: {.explore data-explore="dif"}
+:::
+
+::: {.callout-tip}
+## Try this
+1. Set both DIF sliders to "no DIF" (0 and 1) and the group difference to −1. Is there a raw gap? Is the item unfair?
+2. Now set the group difference to 0 and add uniform DIF. What changes in the left panel?
+3. Add non-uniform DIF. Which group does the item favour at low θ, and which at high θ?
+:::
+
+### Adaptive testing {#cat}
+
+*Goes with [Lecture 9](../weeks/week-09.qmd).* A computerized adaptive test gives the item with the most information at the current θ estimate, scores the answer and updates the estimate. It stops when the SE is small enough or the item limit is reached.
+
+::: {.explore data-explore="cat"}
+:::
+
+::: {.callout-tip}
+## Try this
+1. Click "Next item" five times. How does the difficulty of each new item follow the estimate?
+2. Set the true θ to 2.3. Why does this person need more items than someone at 0?
+3. Click "New test taker" a few times. Do two people with the same θ get the same items and the same estimate? Why not?
 :::
 
 <script src="../assets/explore.js"></script>

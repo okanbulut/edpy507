@@ -26,7 +26,7 @@ title: "6. Scaling Using IRT; Item Analysis, Part II"
 
 ## Lab
 
-Finish the [IRT lab](../labs/irt.qmd) (scores and reliability). In the workbench, open the Scores tab, and try the Response times tab with the simulated example. Then try the [item curves and information explorable](../labs/explore.qmd#icc) in your browser.
+Finish the [IRT lab](../labs/irt.qmd) (scores and reliability). In the workbench, open the Scores tab, and try the Response times tab with the simulated example. Then try the [item curves](../labs/explore.qmd#icc) and [build a test](../labs/explore.qmd#build) explorables in your browser.
 
 ::: {.callout-tip}
 ## Try this

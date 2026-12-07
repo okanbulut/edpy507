@@ -28,7 +28,7 @@ title: "5. Scaling Using IRT; Item Analysis, Part I"
 
 ## Lab
 
-Work through sections 1 to 4 of the [IRT lab](../labs/irt.qmd). In the workbench, open the item health cards and read `interpret()` for your model. Then try the [item curves and information explorable](../labs/explore.qmd#icc) in your browser.
+Work through sections 1 to 4 of the [IRT lab](../labs/irt.qmd). In the workbench, open the item health cards and read `interpret()` for your model. Then try the [partial credit model](../labs/explore.qmd#pcm) and [graded response model](../labs/explore.qmd#grm) explorables in your browser.
 
 ::: {.callout-tip}
 ## Try this

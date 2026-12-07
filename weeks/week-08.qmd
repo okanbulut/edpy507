@@ -26,7 +26,7 @@ title: "8. Test Fairness, DIF and Bias"
 
 ## Lab
 
-In `launch_ctt()`, run the Fairness step on the NFC data (women and men). Then run IRT-based DIF on the same items in the workbench.
+In `launch_ctt()`, run the Fairness step on the NFC data (women and men). Then run IRT-based DIF on the same items in the workbench, and try the [DIF or impact explorable](../labs/explore.qmd#dif) in your browser.
 
 ::: {.callout-tip}
 ## Try this
