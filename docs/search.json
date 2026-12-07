@@ -242,7 +242,7 @@
     "href": "schedule.html",
     "title": "Schedule",
     "section": "",
-    "text": "All classes meet on Wednesdays from 9:00 to 11:50 AM. The schedule may change as the term goes on; Canvas has the final dates."
+    "text": "All classes meet in ED 176 on Wednesdays from 9:00 to 11:50 AM. The schedule may change as the term goes on; Canvas has the final dates."
   },
   {
     "objectID": "schedule.html#the-big-picture",
@@ -404,6 +404,13 @@
     "title": "EDPY 507: Measurement Theory I",
     "section": "Instructor",
     "text": "Instructor\nDr. Okan Bulut, Centre for Research in Applied Measurement and Evaluation\nEducation Centre North 6-110\nEmail: bulut@ualberta.ca (email to book an in-person or virtual meeting)\nWebsite: www.okanbulut.com · Blog: okan.cloud"
+  },
+  {
+    "objectID": "index.html#teaching-assistant",
+    "href": "index.html#teaching-assistant",
+    "title": "EDPY 507: Measurement Theory I",
+    "section": "Teaching assistant",
+    "text": "Teaching assistant\nYaxin Dong\nEmail: yd19@ualberta.ca"
   },
   {
     "objectID": "index.html#textbooks",
@@ -915,12 +922,5 @@
     "title": "9. Modern Test Administration",
     "section": "Check yourself",
     "text": "Check yourself\nPick an answer to see whether you are right. Nothing is recorded.\n\n1. A CAT usually picks the next item that:\n\nIs the hardest left\nWas used least often\nGives the most information at the current θ estimate, within the constraints\nComes next in the booklet\n\n\nInformation is highest for items near the person’s estimated level, subject to content and exposure rules.\n\n\n\n2. Exposure control in adaptive testing aims to:\n\nMake tests longer\nStop the same items from being overused and leaked\nRaise reliability\nRemove DIF\n\n\nWithout it, the most informative items would appear for almost everyone.\n\n\n\n3. Multistage testing differs from item-level CAT because it:\n\nDoesn’t use IRT\nRoutes people between preassembled modules\nGives everyone the same items\nHas no scoring\n\n\nModules can be reviewed by experts before use, and test takers can often revise answers within a module.\n\n\n\n\n\n\n\n\nThe validity question this week: Do delivery and scoring choices change what the scores mean?"
-  },
-  {
-    "objectID": "index.html#teaching-assistant",
-    "href": "index.html#teaching-assistant",
-    "title": "EDPY 507: Measurement Theory I",
-    "section": "Teaching assistant",
-    "text": "Teaching assistant\nYaxin Dong\nEmail: yd19@ualberta.ca"
   }
 ]

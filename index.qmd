@@ -1,6 +1,6 @@
 ---
 title: "EDPY 507: Measurement Theory I"
-subtitle: "University of Alberta · Winter 2027 · Wednesdays, 9:00 to 11:50 AM"
+subtitle: "University of Alberta · Winter 2027 · Wednesdays, 9:00 to 11:50 AM · ED 176"
 toc: false
 ---
 
