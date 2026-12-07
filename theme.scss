@@ -121,7 +121,7 @@ table { font-size: .95rem; }
 .ex-lab-svg { font-size: 12px; fill: #1E2A3B; font-weight: 600; }
 .ex-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; margin-top: 6px; color: #1E2A3B; }
 .ex-legend i { display: inline-block; width: 18px; height: 3px; margin-right: 6px; vertical-align: middle; border-radius: 2px; }
-.ex-legend i.dash { background: repeating-linear-gradient(90deg, #8A96A8 0 5px, transparent 5px 9px); }
+.ex-legend i.dash { background: repeating-linear-gradient(90deg, var(--c, #8A96A8) 0 5px, transparent 5px 9px); }
 .ex-readout { background: #F4F8FC; border-radius: .5rem; padding: 8px 12px; margin: 10px 0 0; font-size: .95rem; }
 .ex-tip { display: none; position: absolute; background: #14284B; color: #fff; font-size: .8rem; padding: 6px 9px; border-radius: .4rem; pointer-events: none; z-index: 5; line-height: 1.35; min-width: 120px; }
 .ex-table table { font-size: .9rem; margin: 10px 0 0; width: 100%; }
@@ -129,6 +129,20 @@ table { font-size: .95rem; }
 .ex-table tbody th { text-align: left; }
 .ex-table td.bad { background: #FDF3E4; }
 .ex-table small { color: #5B6B7F; }
+.ex-table { overflow-x: auto; }
+.grm-bar { margin-top: 12px; }
+.grm-title { font-size: .9rem; color: #1E2A3B; margin-bottom: 4px; }
+.grm-stack { display: flex; height: 26px; border-radius: 4px; overflow: hidden; gap: 2px; background: #fff; }
+.grm-stack span { display: flex; align-items: center; justify-content: center; color: #fff; font-size: .8rem; font-weight: 700; min-width: 0; }
+.grm-table { font-size: .88rem; margin-top: 8px; width: 100%; }
+.grm-table td { padding: 2px 8px; white-space: nowrap; }
+.grm-table td:last-child { text-align: right; }
+.grm-table i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: baseline; }
+.grm-bar { overflow-x: auto; }
+.build-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; margin-bottom: 8px; font-size: .9rem; }
+.build-item { cursor: pointer; }
+.build-item small { color: #5B6B7F; }
+.build-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 @media (max-width: 768px) { .ex-two { grid-template-columns: 1fr; } }
 
 // Item detective and class project boxes

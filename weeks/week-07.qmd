@@ -27,7 +27,7 @@ title: "7. Item and Test Development"
 
 ## Lab
 
-This week's lecture is pre-recorded. Review the example AI-generated items posted on Canvas and flag each problem you find, using the item-writing guidelines.
+This week's lecture is pre-recorded. Review the example AI-generated items posted on Canvas and flag each problem you find, using the item-writing guidelines. Then try the [build a test explorable](../labs/explore.qmd#build) to see how the items you choose shape a form.
 
 ::: {.callout-tip}
 ## Try this

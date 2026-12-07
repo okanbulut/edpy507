@@ -27,7 +27,7 @@ title: "3. Scaling Using CTT; Item Analysis"
 
 ## Lab
 
-Run all nine steps of `launch_ctt()` on the NFC data, then on SAT12 with its answer key. Open the downloaded R script in RStudio and run it line by line.
+Run all nine steps of `launch_ctt()` on the NFC data, then on SAT12 with its answer key. Open the downloaded R script in RStudio and run it line by line. Then try the [item discrimination](../labs/explore.qmd#discrim) and [attenuation](../labs/explore.qmd#atten) explorables in your browser.
 
 ::: {.callout-tip}
 ## Try this

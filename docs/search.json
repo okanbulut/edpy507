@@ -67,7 +67,7 @@
     "href": "weeks/week-08.html#lab",
     "title": "8. Test Fairness, DIF and Bias",
     "section": "Lab",
-    "text": "Lab\nIn launch_ctt(), run the Fairness step on the NFC data (women and men). Then run IRT-based DIF on the same items in the workbench.\n\n\n\n\n\n\nTipTry this\n\n\n\nRun Mantel-Haenszel and logistic regression on the same 0/1 items. Do they flag the same items? Look at the curves of one flagged item: Do the lines cross?"
+    "text": "Lab\nIn launch_ctt(), run the Fairness step on the NFC data (women and men). Then run IRT-based DIF on the same items in the workbench, and try the DIF or impact explorable in your browser.\n\n\n\n\n\n\nTipTry this\n\n\n\nRun Mantel-Haenszel and logistic regression on the same 0/1 items. Do they flag the same items? Look at the curves of one flagged item: Do the lines cross?"
   },
   {
     "objectID": "weeks/week-08.html#item-detective",
@@ -116,7 +116,7 @@
     "href": "weeks/week-06.html#lab",
     "title": "6. Scaling Using IRT; Item Analysis, Part II",
     "section": "Lab",
-    "text": "Lab\nFinish the IRT lab (scores and reliability). In the workbench, open the Scores tab, and try the Response times tab with the simulated example. Then try the item curves and information explorable in your browser.\n\n\n\n\n\n\nTipTry this\n\n\n\nFor the SAPA test, where on the ability scale is the standard error smallest? Who would this test serve best, and who least?"
+    "text": "Lab\nFinish the IRT lab (scores and reliability). In the workbench, open the Scores tab, and try the Response times tab with the simulated example. Then try the item curves and build a test explorables in your browser.\n\n\n\n\n\n\nTipTry this\n\n\n\nFor the SAPA test, where on the ability scale is the standard error smallest? Who would this test serve best, and who least?"
   },
   {
     "objectID": "weeks/week-06.html#item-detective",
@@ -214,7 +214,7 @@
     "href": "weeks/week-02.html#lab",
     "title": "2. Classical Test Theory",
     "section": "Lab",
-    "text": "Lab\nIn launch_ctt(), load the Need for Cognition example and work through the Reliability and Split-half steps. Download the R script at the end. Then try the reliability and score bands explorable in your browser.\n\n\n\n\n\n\nTipTry this\n\n\n\nUse the Spearman-Brown slider to find how many items the NFC scale would need for a reliability of .90. Is that a practical test length?"
+    "text": "Lab\nIn launch_ctt(), load the Need for Cognition example and work through the Reliability and Split-half steps. Download the R script at the end. Then try the test length and score bands explorables in your browser.\n\n\n\n\n\n\nTipTry this\n\n\n\nUse the Spearman-Brown slider to find how many items the NFC scale would need for a reliability of .90. Is that a practical test length?"
   },
   {
     "objectID": "weeks/week-02.html#item-detective",
@@ -354,28 +354,21 @@
     "href": "labs/explore.html",
     "title": "Explorables",
     "section": "",
-    "text": "These small interactive figures run in your browser, so you don’t need R for them. Each one goes with a lecture, and each has a few questions to try. Hover over a chart to read exact values."
+    "text": "These small interactive figures run in your browser, so you don’t need R for them. Each one goes with a lecture, and each has a few questions to try. Hover over a chart to read exact values.\nThe first group is about classical test theory (Lectures 2, 3 and 10). The second group is about item response theory (Lectures 4 to 9)."
   },
   {
-    "objectID": "labs/explore.html#sem",
-    "href": "labs/explore.html#sem",
+    "objectID": "labs/explore.html#classical-test-theory",
+    "href": "labs/explore.html#classical-test-theory",
     "title": "Explorables",
-    "section": "Reliability and score bands",
-    "text": "Reliability and score bands\nGoes with Lecture 2. Ana and Ben took the same test. Is the difference between their scores real, or could it be measurement error?\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nKeep the scores at 62 and 70. How high must reliability be before the bands stop overlapping?\nKeep reliability at .80 and raise the score SD. Why does the band get wider even though reliability did not change?\nMove Ana’s score to 98. What happens to her band, and why?"
+    "section": "Classical test theory",
+    "text": "Classical test theory\n\nTest length and reliability\nGoes with Lecture 2. The Spearman-Brown formula predicts the reliability of a longer or shorter test, as long as the new items are like the old ones.\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nA 10-item scale has reliability .70. How many items do you need for .80? For .90?\nWhy does each added item buy less reliability than the one before it?\nCut the same scale to 5 items. How much reliability do you lose? When would a short form still be worth it?\n\n\n\n\n\nReliability and score bands\nGoes with Lecture 2. Ana and Ben took the same test. Is the difference between their scores real, or could it be measurement error?\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nKeep the scores at 62 and 70. How high must reliability be before the bands stop overlapping?\nKeep reliability at .80 and raise the score SD. Why does the band get wider even though reliability did not change?\nMove Ana’s score to 98. What happens to her band, and why?\n\n\n\n\n\nItem discrimination\nGoes with Lecture 3. Each dot is one test taker: Their rest score (the total on the other 19 items) and whether they got this item right. A good item is answered correctly more often by people with higher rest scores.\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nSet the first slider to 0. What does the item-rest correlation become, and what does the item tell you about a person?\nDrag it below 0. This is what a miskeyed item looks like. Where would you spot it in an item analysis table?\nMake the item very easy or very hard. Why does the item-rest correlation drop even though the item still separates people?\n\n\n\n\n\nUnreliable scores hide correlations\nGoes with Lecture 3. Two traits can be strongly related, but measurement error in either score pulls the observed correlation toward zero. The correction for attenuation estimates the correlation between the true scores.\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nSet the true correlation to .60 and both reliabilities to .70. What correlation would a study report?\nRaise one reliability to 1. How much of the lost correlation comes back?\nA study reports r = .30 with reliabilities of .50 and .60. What is the corrected correlation, and why should you be careful with it?\n\n\n\n\n\nCut scores and classification errors\nGoes with Lecture 10. The curve shows the observed scores of all candidates. Every cut passes some people whose true score is below it and fails some whose true score is above it.\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nWith reliability at .85, where do you put the cut to make the most errors? Why there?\nRaise reliability to .95. How many misclassifications disappear?\nA licensing board cares more about false passes than false fails. Which way would you move the cut, and what is the price?"
   },
   {
-    "objectID": "labs/explore.html#cut",
-    "href": "labs/explore.html#cut",
+    "objectID": "labs/explore.html#item-response-theory",
+    "href": "labs/explore.html#item-response-theory",
     "title": "Explorables",
-    "section": "Cut scores and classification errors",
-    "text": "Cut scores and classification errors\nGoes with Lecture 10. The curve shows the observed scores of all candidates. Every cut passes some people whose true score is below it and fails some whose true score is above it.\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nWith reliability at .85, where do you put the cut to make the most errors? Why there?\nRaise reliability to .95. How many misclassifications disappear?\nA licensing board cares more about false passes than false fails. Which way would you move the cut, and what is the price?"
-  },
-  {
-    "objectID": "labs/explore.html#icc",
-    "href": "labs/explore.html#icc",
-    "title": "Explorables",
-    "section": "Item curves and information",
-    "text": "Item curves and information\nGoes with Lectures 4 to 6. Change the three parameters of the 3PL model and compare your item with a reference item (dashed).\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nSet c to 0 and move b. What happens to the curve, and where is the information highest?\nRaise a from 0.5 to 2.5. What does a steeper curve buy you, and what does it cost?\nRaise c from 0 to 0.3. Why does guessing lower the information, most of all for low θ?"
+    "section": "Item response theory",
+    "text": "Item response theory\n\nItem curves and information\nGoes with Lectures 4 to 6. Change the three parameters of the 3PL model and compare your item with a reference item (dashed).\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nSet c to 0 and move b. What happens to the curve, and where is the information highest?\nRaise a from 0.5 to 2.5. What does a steeper curve buy you, and what does it cost?\nRaise c from 0 to 0.3. Why does guessing lower the information, most of all for low θ?\n\n\n\n\n\nPartial credit model\nGoes with Lecture 5. An item is scored 0, 1, 2 or 3. In the PCM, each step difficulty δ is the θ where two neighbouring category curves cross: There, a person is equally likely to score k or k + 1.\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nMove δ2. Which two curves change where they cross? Does the crossing of curves 0 and 1 move?\nPush δ1 and δ2 close together. What happens to the curve for score 1?\nSet δ2 below δ1. The steps are now disordered. Is score 1 ever the most likely score? What would that tell you about the category?\n\n\n\n\n\nGraded response model\nGoes with Lecture 5. The GRM works with cumulative splits: 1 versus 2 or higher, 1 or 2 versus 3 or higher, and 1 to 3 versus 4. Each threshold b is where a person has a 50% chance of scoring in the higher part of its split. The category curves then come from subtracting one boundary curve from the next.\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nPut θ at b2. In the left panel, what is the chance of scoring 3 or higher? Why is it exactly .50?\nUse the table to find P(score = 2) at your θ. Which two boundary curves do you subtract?\nIn the PCM, the step difficulties are where neighbouring category curves cross. Find where curves 1 and 2 cross here and compare that point with b1. Why are they different?\n\n\n\n\n\nBuild a test from an item bank\nGoes with Lectures 6 and 7. Pick items from a bank of 12. The test information is the sum of the item information, and the standard error of θ is 1 / √information.\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nBuild a test of 4 items for a scholarship decision made near θ = 1.5. Which items do you pick?\nCompare “Items near the middle” with “Spread across the scale”. Who is measured well by each?\nPick all 12 items. Where is the SE below 0.55? Who is still measured poorly, and what items would you write next?\n\n\n\n\n\nDIF or impact?\nGoes with Lecture 8. Two groups answer the same item. The raw gap compares group averages. The matched gap compares people at the same θ, and only that gap is DIF.\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nSet both DIF sliders to “no DIF” (0 and 1) and the group difference to −1. Is there a raw gap? Is the item unfair?\nNow set the group difference to 0 and add uniform DIF. What changes in the left panel?\nAdd non-uniform DIF. Which group does the item favour at low θ, and which at high θ?\n\n\n\n\n\nAdaptive testing\nGoes with Lecture 9. A computerized adaptive test gives the item with the most information at the current θ estimate, scores the answer and updates the estimate. It stops when the SE is small enough or the item limit is reached.\n\n\n\n\n\n\n\n\n\nTipTry this\n\n\n\n\nClick “Next item” five times. How does the difficulty of each new item follow the estimate?\nSet the true θ to 2.3. Why does this person need more items than someone at 0?\nClick “New test taker” a few times. Do two people with the same θ get the same items and the same estimate? Why not?"
   },
   {
     "objectID": "index.html",
@@ -578,7 +571,7 @@
     "href": "labs/index.html#more-ways-to-learn",
     "title": "Labs",
     "section": "More ways to learn",
-    "text": "More ways to learn\n\nExplorables: Interactive figures for score bands, cut scores and item curves that run in your browser.\nBuild a test together: An ungraded class project, one step per week, from a construct to a cut score.\nSimulate responses: Make up responses to your own items, with realistic problems to find.\nItem detective: Lectures 2 to 6 and 8 each have a case with a planted problem in a course dataset. Find it, then open the reveal."
+    "text": "More ways to learn\n\nExplorables: Eleven interactive figures that run in your browser, grouped into classical test theory and item response theory.\nBuild a test together: An ungraded class project, one step per week, from a construct to a cut score.\nSimulate responses: Make up responses to your own items, with realistic problems to find.\nItem detective: Lectures 2 to 6 and 8 each have a case with a planted problem in a course dataset. Find it, then open the reveal."
   },
   {
     "objectID": "labs/project.html",
@@ -767,7 +760,7 @@
     "href": "weeks/week-03.html#lab",
     "title": "3. Scaling Using CTT; Item Analysis",
     "section": "Lab",
-    "text": "Lab\nRun all nine steps of launch_ctt() on the NFC data, then on SAT12 with its answer key. Open the downloaded R script in RStudio and run it line by line.\n\n\n\n\n\n\nTipTry this\n\n\n\nIn the Correlations step, decide which set of NFC items to reverse by reading their wording. Then find the item with the lowest item-rest correlation and explain why people might answer it differently."
+    "text": "Lab\nRun all nine steps of launch_ctt() on the NFC data, then on SAT12 with its answer key. Open the downloaded R script in RStudio and run it line by line. Then try the item discrimination and attenuation explorables in your browser.\n\n\n\n\n\n\nTipTry this\n\n\n\nIn the Correlations step, decide which set of NFC items to reverse by reading their wording. Then find the item with the lowest item-rest correlation and explain why people might answer it differently."
   },
   {
     "objectID": "weeks/week-03.html#item-detective",
@@ -816,7 +809,7 @@
     "href": "weeks/week-05.html#lab",
     "title": "5. Scaling Using IRT; Item Analysis, Part I",
     "section": "Lab",
-    "text": "Lab\nWork through sections 1 to 4 of the IRT lab. In the workbench, open the item health cards and read interpret() for your model. Then try the item curves and information explorable in your browser.\n\n\n\n\n\n\nTipTry this\n\n\n\nFind the SAPA item with the worst fit. Look at its item characteristic curve against the observed proportions. What does the misfit look like?"
+    "text": "Lab\nWork through sections 1 to 4 of the IRT lab. In the workbench, open the item health cards and read interpret() for your model. Then try the partial credit model and graded response model explorables in your browser.\n\n\n\n\n\n\nTipTry this\n\n\n\nFind the SAPA item with the worst fit. Look at its item characteristic curve against the observed proportions. What does the misfit look like?"
   },
   {
     "objectID": "weeks/week-05.html#item-detective",
@@ -865,7 +858,7 @@
     "href": "weeks/week-07.html#lab",
     "title": "7. Item and Test Development",
     "section": "Lab",
-    "text": "Lab\nThis week’s lecture is pre-recorded. Review the example AI-generated items posted on Canvas and flag each problem you find, using the item-writing guidelines.\n\n\n\n\n\n\nTipTry this\n\n\n\nTake one item you flagged and rewrite it so it meets the guidelines. Note which flaws a field test would catch and which only a human review would catch.\n\n\n\nBuild a test together, step 7: Review and revise. See the class project for what to do this week."
+    "text": "Lab\nThis week’s lecture is pre-recorded. Review the example AI-generated items posted on Canvas and flag each problem you find, using the item-writing guidelines. Then try the build a test explorable to see how the items you choose shape a form.\n\n\n\n\n\n\nTipTry this\n\n\n\nTake one item you flagged and rewrite it so it meets the guidelines. Note which flaws a field test would catch and which only a human review would catch.\n\n\n\nBuild a test together, step 7: Review and revise. See the class project for what to do this week."
   },
   {
     "objectID": "weeks/week-07.html#in-the-real-world",
@@ -907,7 +900,7 @@
     "href": "weeks/week-09.html#lab",
     "title": "9. Modern Test Administration",
     "section": "Lab",
-    "text": "Lab\nFollow Example 2 of book chapter 11 to build a short adaptive test, then repeat it with the SAPA item parameters from the IRT lab and compare the adaptive scores with the full-test scores.\n\n\n\n\n\n\nTipTry this\n\n\n\nHow many items does the adaptive test need to match the precision of the full 16-item test? What would you lose by stopping earlier?\n\n\n\nBuild a test together, step 9: Make it adaptive. See the class project for what to do this week."
+    "text": "Lab\nFollow Example 2 of book chapter 11 to build a short adaptive test, then repeat it with the SAPA item parameters from the IRT lab and compare the adaptive scores with the full-test scores. Before you start, watch a test adapt one item at a time in the adaptive testing explorable.\n\n\n\n\n\n\nTipTry this\n\n\n\nHow many items does the adaptive test need to match the precision of the full 16-item test? What would you lose by stopping earlier?\n\n\n\nBuild a test together, step 9: Make it adaptive. See the class project for what to do this week."
   },
   {
     "objectID": "weeks/week-09.html#in-the-real-world",

@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7de92525338127360037bff3263356ba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-166b668d0db22330f877fd4958c46eae.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -217,9 +217,23 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#sem" id="toc-sem" class="nav-link active" data-scroll-target="#sem">Reliability and score bands</a></li>
+  <li><a href="#classical-test-theory" id="toc-classical-test-theory" class="nav-link active" data-scroll-target="#classical-test-theory">Classical test theory</a>
+  <ul class="collapse">
+  <li><a href="#length" id="toc-length" class="nav-link" data-scroll-target="#length">Test length and reliability</a></li>
+  <li><a href="#sem" id="toc-sem" class="nav-link" data-scroll-target="#sem">Reliability and score bands</a></li>
+  <li><a href="#discrim" id="toc-discrim" class="nav-link" data-scroll-target="#discrim">Item discrimination</a></li>
+  <li><a href="#atten" id="toc-atten" class="nav-link" data-scroll-target="#atten">Unreliable scores hide correlations</a></li>
   <li><a href="#cut" id="toc-cut" class="nav-link" data-scroll-target="#cut">Cut scores and classification errors</a></li>
+  </ul></li>
+  <li><a href="#item-response-theory" id="toc-item-response-theory" class="nav-link" data-scroll-target="#item-response-theory">Item response theory</a>
+  <ul class="collapse">
   <li><a href="#icc" id="toc-icc" class="nav-link" data-scroll-target="#icc">Item curves and information</a></li>
+  <li><a href="#pcm" id="toc-pcm" class="nav-link" data-scroll-target="#pcm">Partial credit model</a></li>
+  <li><a href="#grm" id="toc-grm" class="nav-link" data-scroll-target="#grm">Graded response model</a></li>
+  <li><a href="#build" id="toc-build" class="nav-link" data-scroll-target="#build">Build a test from an item bank</a></li>
+  <li><a href="#dif" id="toc-dif" class="nav-link" data-scroll-target="#dif">DIF or impact?</a></li>
+  <li><a href="#cat" id="toc-cat" class="nav-link" data-scroll-target="#cat">Adaptive testing</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -247,8 +261,35 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>These small interactive figures run in your browser, so you don’t need R for them. Each one goes with a lecture, and each has a few questions to try. Hover over a chart to read exact values.</p>
-<section id="sem" class="level2">
-<h2 class="anchored" data-anchor-id="sem">Reliability and score bands</h2>
+<p>The first group is about classical test theory (Lectures 2, 3 and 10). The second group is about item response theory (Lectures 4 to 9).</p>
+<section id="classical-test-theory" class="level2">
+<h2 class="anchored" data-anchor-id="classical-test-theory">Classical test theory</h2>
+<section id="length" class="level3">
+<h3 class="anchored" data-anchor-id="length">Test length and reliability</h3>
+<p><em>Goes with <a href="../weeks/week-02.html">Lecture 2</a>.</em> The Spearman-Brown formula predicts the reliability of a longer or shorter test, as long as the new items are like the old ones.</p>
+<div class="explore" data-explore="length">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try this
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>A 10-item scale has reliability .70. How many items do you need for .80? For .90?</li>
+<li>Why does each added item buy less reliability than the one before it?</li>
+<li>Cut the same scale to 5 items. How much reliability do you lose? When would a short form still be worth it?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="sem" class="level3">
+<h3 class="anchored" data-anchor-id="sem">Reliability and score bands</h3>
 <p><em>Goes with <a href="../weeks/week-02.html">Lecture 2</a>.</em> Ana and Ben took the same test. Is the difference between their scores real, or could it be measurement error?</p>
 <div class="explore" data-explore="sem">
 
@@ -271,8 +312,56 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="cut" class="level2">
-<h2 class="anchored" data-anchor-id="cut">Cut scores and classification errors</h2>
+<section id="discrim" class="level3">
+<h3 class="anchored" data-anchor-id="discrim">Item discrimination</h3>
+<p><em>Goes with <a href="../weeks/week-03.html">Lecture 3</a>.</em> Each dot is one test taker: Their rest score (the total on the other 19 items) and whether they got this item right. A good item is answered correctly more often by people with higher rest scores.</p>
+<div class="explore" data-explore="discrim">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try this
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Set the first slider to 0. What does the item-rest correlation become, and what does the item tell you about a person?</li>
+<li>Drag it below 0. This is what a miskeyed item looks like. Where would you spot it in an item analysis table?</li>
+<li>Make the item very easy or very hard. Why does the item-rest correlation drop even though the item still separates people?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="atten" class="level3">
+<h3 class="anchored" data-anchor-id="atten">Unreliable scores hide correlations</h3>
+<p><em>Goes with <a href="../weeks/week-03.html">Lecture 3</a>.</em> Two traits can be strongly related, but measurement error in either score pulls the observed correlation toward zero. The correction for attenuation estimates the correlation between the true scores.</p>
+<div class="explore" data-explore="atten">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try this
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Set the true correlation to .60 and both reliabilities to .70. What correlation would a study report?</li>
+<li>Raise one reliability to 1. How much of the lost correlation comes back?</li>
+<li>A study reports r = .30 with reliabilities of .50 and .60. What is the corrected correlation, and why should you be careful with it?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="cut" class="level3">
+<h3 class="anchored" data-anchor-id="cut">Cut scores and classification errors</h3>
 <p><em>Goes with <a href="../weeks/week-10.html">Lecture 10</a>.</em> The curve shows the observed scores of all candidates. Every cut passes some people whose true score is below it and fails some whose true score is above it.</p>
 <div class="explore" data-explore="cut">
 
@@ -295,8 +384,11 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="icc" class="level2">
-<h2 class="anchored" data-anchor-id="icc">Item curves and information</h2>
+</section>
+<section id="item-response-theory" class="level2">
+<h2 class="anchored" data-anchor-id="item-response-theory">Item response theory</h2>
+<section id="icc" class="level3">
+<h3 class="anchored" data-anchor-id="icc">Item curves and information</h3>
 <p><em>Goes with <a href="../weeks/week-04.html">Lectures 4 to 6</a>.</em> Change the three parameters of the 3PL model and compare your item with a reference item (dashed).</p>
 <div class="explore" data-explore="icc">
 
@@ -318,9 +410,130 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 </div>
 </div>
+</section>
+<section id="pcm" class="level3">
+<h3 class="anchored" data-anchor-id="pcm">Partial credit model</h3>
+<p><em>Goes with <a href="../weeks/week-05.html">Lecture 5</a>.</em> An item is scored 0, 1, 2 or 3. In the PCM, each step difficulty δ is the θ where two <strong>neighbouring</strong> category curves cross: There, a person is equally likely to score k or k + 1.</p>
+<div class="explore" data-explore="pcm">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try this
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Move δ2. Which two curves change where they cross? Does the crossing of curves 0 and 1 move?</li>
+<li>Push δ1 and δ2 close together. What happens to the curve for score 1?</li>
+<li>Set δ2 below δ1. The steps are now disordered. Is score 1 ever the most likely score? What would that tell you about the category?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="grm" class="level3">
+<h3 class="anchored" data-anchor-id="grm">Graded response model</h3>
+<p><em>Goes with <a href="../weeks/week-05.html">Lecture 5</a>.</em> The GRM works with <strong>cumulative</strong> splits: 1 versus 2 or higher, 1 or 2 versus 3 or higher, and 1 to 3 versus 4. Each threshold b is where a person has a 50% chance of scoring in the higher part of its split. The category curves then come from subtracting one boundary curve from the next.</p>
+<div class="explore" data-explore="grm">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try this
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Put θ at b2. In the left panel, what is the chance of scoring 3 or higher? Why is it exactly .50?</li>
+<li>Use the table to find P(score = 2) at your θ. Which two boundary curves do you subtract?</li>
+<li>In the PCM, the step difficulties are where neighbouring category curves cross. Find where curves 1 and 2 cross here and compare that point with b1. Why are they different?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="build" class="level3">
+<h3 class="anchored" data-anchor-id="build">Build a test from an item bank</h3>
+<p><em>Goes with <a href="../weeks/week-06.html">Lectures 6</a> and <a href="../weeks/week-07.html">7</a>.</em> Pick items from a bank of 12. The test information is the sum of the item information, and the standard error of θ is 1 / √information.</p>
+<div class="explore" data-explore="build">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try this
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Build a test of 4 items for a scholarship decision made near θ = 1.5. Which items do you pick?</li>
+<li>Compare “Items near the middle” with “Spread across the scale”. Who is measured well by each?</li>
+<li>Pick all 12 items. Where is the SE below 0.55? Who is still measured poorly, and what items would you write next?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="dif" class="level3">
+<h3 class="anchored" data-anchor-id="dif">DIF or impact?</h3>
+<p><em>Goes with <a href="../weeks/week-08.html">Lecture 8</a>.</em> Two groups answer the same item. The raw gap compares group averages. The matched gap compares people at the same θ, and only that gap is DIF.</p>
+<div class="explore" data-explore="dif">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try this
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Set both DIF sliders to “no DIF” (0 and 1) and the group difference to −1. Is there a raw gap? Is the item unfair?</li>
+<li>Now set the group difference to 0 and add uniform DIF. What changes in the left panel?</li>
+<li>Add non-uniform DIF. Which group does the item favour at low θ, and which at high θ?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="cat" class="level3">
+<h3 class="anchored" data-anchor-id="cat">Adaptive testing</h3>
+<p><em>Goes with <a href="../weeks/week-09.html">Lecture 9</a>.</em> A computerized adaptive test gives the item with the most information at the current θ estimate, scores the answer and updates the estimate. It stops when the SE is small enough or the item limit is reached.</p>
+<div class="explore" data-explore="cat">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Try this
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Click “Next item” five times. How does the difficulty of each new item follow the estimate?</li>
+<li>Set the true θ to 2.3. Why does this person need more items than someone at 0?</li>
+<li>Click “New test taker” a few times. Do two people with the same θ get the same items and the same estimate? Why not?</li>
+</ol>
+</div>
+</div>
 <script src="../assets/explore.js"></script>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

@@ -26,7 +26,7 @@ title: "2. Classical Test Theory"
 
 ## Lab
 
-In `launch_ctt()`, load the Need for Cognition example and work through the Reliability and Split-half steps. Download the R script at the end. Then try the [reliability and score bands explorable](../labs/explore.qmd#sem) in your browser.
+In `launch_ctt()`, load the Need for Cognition example and work through the Reliability and Split-half steps. Download the R script at the end. Then try the [test length](../labs/explore.qmd#length) and [score bands](../labs/explore.qmd#sem) explorables in your browser.
 
 ::: {.callout-tip}
 ## Try this
