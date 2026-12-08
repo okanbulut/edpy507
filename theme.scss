@@ -542,3 +542,29 @@ table { font-size: .95rem; }
 .rb-lock form span { display: flex; gap: 8px; justify-content: center; }
 .rb-lock input { border: 1px solid #C9CED6; border-radius: .4rem; padding: 4px 8px; width: 170px; }
 .rb-lock .rb-lock-msg { color: #C0302B; margin: 10px 0 0; }
+
+/* Activity timeline on the schedule page */
+.act-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: .25rem 0 .75rem; }
+.act-legend .act { cursor: default; }
+.act-timeline { border-left: 3px solid #E3EDF6; margin: 0 0 1.5rem 6px; padding-left: 14px; }
+.act-row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid #EEF3F8; position: relative; }
+.act-row::before { content: ""; position: absolute; left: -21px; top: 14px; width: 11px; height: 11px; border-radius: 50%; background: #2C5F8A; border: 2px solid #fff; }
+.act-row.quiz::before { background: #F4A63A; }
+.act-row.quiz { background: #FDF8EF; }
+.act-when { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.act-date { font-weight: 700; color: #14284B; min-width: 52px; }
+.act-lec { background: #14284B; color: #fff !important; text-decoration: none; font-size: .78rem; font-weight: 700; padding: 1px 8px; border-radius: 1rem; }
+.act-lec:hover { background: #F4A63A; color: #14284B !important; }
+.act-quiz { font-size: .8rem; font-weight: 700; color: #8A5A10; }
+.act-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.act-note { font-size: .85rem; color: #5B6B7F; font-style: italic; }
+.act { display: inline-block; font-size: .84rem; line-height: 1.3; padding: 3px 10px; border-radius: .5rem; text-decoration: none; border: 1px solid transparent; }
+a.act:hover { filter: brightness(.94); text-decoration: underline; }
+.act.lab { background: #E3EDF6; color: #14284B; border-color: #C9DAEA; }
+.act.exp { background: #E9F8F9; color: #0F5257; border-color: #BFE7EA; }
+.act.game { background: #FDF3E4; color: #6B4208; border-color: #F6D9A8; }
+.act.proj { background: #F3F0FA; color: #3D2E6B; border-color: #DCD3EF; }
+.act.pi { font-weight: 600; }
+@media (max-width: 768px) {
+  .act-row { grid-template-columns: 1fr; gap: 6px; }
+}
