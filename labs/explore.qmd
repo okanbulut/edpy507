@@ -43,6 +43,13 @@ The first group is about classical test theory (Lectures 2, 3 and 10). The secon
 
 *Goes with [Lecture 3](../weeks/week-03.qmd).* Each dot is one test taker: Their rest score (the total on the other 19 items) and whether they got this item right. A good item is answered correctly more often by people with higher rest scores.
 
+The two sliders set the item's true properties, on the scale you will meet again in the IRT lectures. Ability is in standard deviations: 0 is an average test taker, +1 is one SD above average, and most people fall between −2 and +2.
+
+- **Discrimination (a)** is how fast the chance of a right answer rises as ability goes up. At 0 the item is a coin flip for everyone, so it tells you nothing about a person. Around 0.5 is weak, 1 to 1.5 is typical of a good item, and 2 or more is very sharp. A negative value means stronger people are *less* likely to get it right, which is what a wrong answer key produces.
+- **Difficulty (b)** is the ability level where a person has a 50% chance of a right answer. At 0 an average person has even odds; at +2 only the top few percent are likely to get it right; at −2 almost everyone does.
+
+The readout below the plot gives the CTT statistics you would actually compute from the data: Difficulty as the proportion right (p) and discrimination as the item-rest correlation. Move the sliders and watch how the true a and b show up in p and the correlation.
+
 ::: {.explore data-explore="discrim"}
 :::
 
