@@ -4,13 +4,14 @@ subtitle: "A team quiz game to review Lectures 4 to 6"
 toc: false
 ---
 
-*Goes with [Lectures 4 to 6](../weeks/week-04.qmd).* We play this together in class. The instructor runs the board on the projector and the class plays in groups.
+*Goes with [Lectures 4 to 6](../weeks/week-04.qmd).* We play this together in class. The instructor runs the board on the projector and the class plays in groups. The questions stay locked until then.
 
 ::: {#review-board .explore .review-board}
 :::
 
 ::: {.callout-note collapse="true"}
 ## How to run the game (for the instructor)
+1. Type the instructor passcode on the board and click **Unlock**. The questions open on this computer only, and it remembers the passcode until you click **Lock**.
 1. Split the class into groups and decide the order of play.
 2. The group whose turn it is picks a category and a point value. Click that tile to open the question, and read it out.
 3. Give the groups time to answer, then click **Show the answer**. The right option turns green and the explanation appears.
