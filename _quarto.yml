@@ -60,6 +60,8 @@ website:
             text: "IRT Review Board: A team quiz game"
           - href: labs/test-doctor.qmd
             text: "The Test Doctor: A CTT story game"
+          - href: labs/prove-it.qmd
+            text: "Prove It: A validity game for the whole course"
       - href: glossary.qmd
         text: Glossary
       - href: resources.qmd

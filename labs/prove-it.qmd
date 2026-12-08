@@ -1,0 +1,31 @@
+---
+title: "Prove It"
+subtitle: "A game for the whole course: Build the validity argument for a new school screener"
+toc: false
+---
+
+*Play one level after each lecture, on your own. Each level takes 15 to 20 minutes.* Levels open in order, and your progress is saved in this browser, so you can stop and come back. Nothing is graded and nothing is sent anywhere.
+
+::: {#validity-quest .explore .validity-quest}
+:::
+
+::: {.callout-note collapse="true"}
+## How the game works
+Each level has four layers:
+
+- **Know:** Quick checks on the ideas from the lecture.
+- **Analyze:** Work with the screener's pilot data: Compute, read output and find problems.
+- **Judge:** Decisions with trade-offs, raised by the people on the project. There is rarely one perfect answer.
+- **Transfer:** The same ideas in other settings, such as a licensure exam or a classroom quiz. You can skip it, but it counts toward the level's top score.
+
+Your decisions add **evidence cards** to a validity argument with four links: Scoring, generalization, extrapolation and decision (Kane's interpretation and use argument). Each card also names its source of evidence from the *Standards*. Weak decisions leave open rebuttals, and they come back later in the game. At the end of the term, a review panel questions the weakest links in your argument.
+
+Levels 1 to 3 are open now. The other levels and the final hearing are added as the course goes on.
+:::
+
+::: {.callout-note collapse="true"}
+## What's real and what's made up
+The measurement centre, the school division, the people and the 1,200 students are invented, and the photos are computer-generated. The answers were simulated with a graded response model so that the pilot has a few planted problems. Every statistic in the game (alpha, the SEM, item-rest correlations, alpha if deleted and Spearman–Brown) is computed from those answers as you play.
+:::
+
+<script src="../assets/prove-it.js"></script>
