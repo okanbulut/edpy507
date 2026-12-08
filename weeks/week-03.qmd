@@ -29,6 +29,8 @@ title: "3. Scaling Using CTT; Item Analysis"
 
 Run all nine steps of `launch_ctt()` on the NFC data, then on SAT12 with its answer key. Open the downloaded R script in RStudio and run it line by line. Then try the [item discrimination](../labs/explore.qmd#discrim) and [attenuation](../labs/explore.qmd#atten) explorables in your browser.
 
+After this lecture, play [Level 3 of Validity Quest](../labs/validity-quest.qmd), the course-long game about building a validity argument.
+
 To practise item analysis decisions, play [The Test Doctor](../labs/test-doctor.qmd), a story game where you fix a flawed school screener case by case.
 
 ::: {.callout-tip}

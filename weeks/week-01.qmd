@@ -28,6 +28,8 @@ title: "1. Introduction to Measurement Theory"
 
 Install R, RStudio and mirtverse, then run the setup check on the [Start here](../getting-started.qmd) page. Open the CTT app with `launch_ctt()` and click through the welcome page and the example data.
 
+After this lecture, play [Level 1 of Validity Quest](../labs/validity-quest.qmd), the course-long game about building a validity argument.
+
 ::: {.callout-tip}
 ## Try this
 Pick a test you know well (a driving test, a course exam, a depression screener). Write one sentence on what its scores are used for, and list two kinds of evidence you would want before trusting that use.

@@ -28,6 +28,8 @@ title: "2. Classical Test Theory"
 
 In `launch_ctt()`, load the Need for Cognition example and work through the Reliability and Split-half steps. Download the R script at the end. Then try the [test length](../labs/explore.qmd#length) and [score bands](../labs/explore.qmd#sem) explorables in your browser.
 
+After this lecture, play [Level 2 of Validity Quest](../labs/validity-quest.qmd), the course-long game about building a validity argument.
+
 ::: {.callout-tip}
 ## Try this
 Use the Spearman-Brown slider to find how many items the NFC scale would need for a reliability of .90. Is that a practical test length?
