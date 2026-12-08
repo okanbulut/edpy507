@@ -29,6 +29,8 @@ title: "9. Modern Test Administration"
 
 Follow Example 2 of book chapter 11 to build a short adaptive test, then repeat it with the SAPA item parameters from the [IRT lab](../labs/irt.qmd) and compare the adaptive scores with the full-test scores. Before you start, take an adaptive test yourself in [Capitals Quest](../labs/capitals.qmd), then watch one adapt item by item in the [adaptive testing explorable](../labs/explore.qmd#cat).
 
+After this lecture, play [Level 9 of Prove It](../labs/prove-it.qmd), the course-long game about building a validity argument.
+
 ::: {.callout-tip}
 ## Try this
 How many items does the adaptive test need to match the precision of the full 16-item test? What would you lose by stopping earlier?
