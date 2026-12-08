@@ -29,6 +29,8 @@ title: "4. Item Response Theory"
 
 Open the workbench with `launch_workbench()`, load the SAPA ability items, and let mirtverse compare the Rasch, 2PL and 3PL models in the Model tab. Then try the [item curves and information explorable](../labs/explore.qmd#icc) in your browser.
 
+After this lecture, play [Level 4 of Prove It](../labs/prove-it.qmd), the course-long game about building a validity argument.
+
 ::: {.callout-tip}
 ## Try this
 Compare the 2PL difficulty of each SAPA item with its CTT p-value from Week 3. Do the two rank the items the same way?

@@ -20,12 +20,12 @@ Each level has four layers:
 
 Your decisions add **evidence cards** to a validity argument with four links: Scoring, generalization, extrapolation and decision (Kane's interpretation and use argument). Each card also names its source of evidence from the *Standards*. Weak decisions leave open rebuttals, and they come back later in the game. At the end of the term, a review panel questions the weakest links in your argument.
 
-Levels 1 to 3 are open now. The other levels and the final hearing are added as the course goes on.
+Levels 1 to 7 are ready. Levels 8 to 10 and the final hearing are added as the course goes on.
 :::
 
 ::: {.callout-note collapse="true"}
 ## What's real and what's made up
-The measurement centre, the school division, the people and the 1,200 students are invented, and the photos are computer-generated. The answers were simulated with a graded response model so that the pilot has a few planted problems. Every statistic in the game (alpha, the SEM, item-rest correlations, alpha if deleted and Spearman–Brown) is computed from those answers as you play.
+The measurement centre, the school division, the people and the 1,200 students are invented, and the photos are computer-generated. The answers were simulated with a graded response model so that the pilot has a few planted problems. Every statistic in the game is computed from those answers as you play: Alpha, the SEM, item-rest correlations, alpha if deleted and Spearman–Brown, and from Level 4 on, the IRT models themselves (PCM, GPCM and GRM, fitted by marginal maximum likelihood in your browser), with eigenvalues, residual correlations, category curves and test information.
 :::
 
 <script src="../assets/prove-it.js"></script>

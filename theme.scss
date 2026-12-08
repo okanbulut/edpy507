@@ -481,6 +481,24 @@ table { font-size: .95rem; }
 .vq-score div:first-child { background: #14284B; color: #fff; }
 .vq-score span { font-size: .78rem; opacity: .85; }
 .vq-score strong { font-size: 1.3rem; }
+.vq-fig { margin: 10px 0; padding: 10px 12px; border: 1px solid #E3EDF6; border-radius: .6rem; background: #fff; }
+.vq-svg { width: 100%; height: auto; display: block; }
+.vq-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.vq-cap { font-size: .82rem; color: #5B6B7F; margin: 4px 0 0; }
+.vq-two .vq-cap { margin: 0 0 2px; font-weight: 700; color: #14284B; }
+.vq-sel { display: block; font-size: .88rem; margin-bottom: 6px; }
+.vq-sel select { margin-left: 6px; max-width: 100%; padding: 2px 4px; border: 1px solid #C9D8E8; border-radius: .3rem; }
+.vq-mini { width: 100%; font-size: .9rem; border-collapse: collapse; }
+.vq-mini th, .vq-mini td { padding: 4px 8px; border-bottom: 1px solid #EEF2F6; text-align: left; }
+.vq-mini td.low { color: #C0302B; font-weight: 700; }
+.vq-mini tr.best td { font-weight: 700; background: #F0FAF8; }
+.vq-bars { display: grid; gap: 6px; }
+.vq-bar { display: grid; grid-template-columns: 110px 1fr 90px; align-items: center; gap: 8px; font-size: .88rem; }
+.vq-bar i { display: block; height: 14px; border-radius: 0 4px 4px 0; min-width: 2px; }
+.vq-bar b { font-weight: 600; color: #14284B; }
+.vq-quote { font-style: italic; color: #14284B; }
+.vq-wait { color: #5B6B7F; font-style: italic; }
+.vq-layer-h a { margin-left: 4px; }
 @media (max-width: 700px) { .vq-infs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 576px) {
   .validity-quest > *:not(.vq-banner):not(.vq-top) { margin-left: 12px; margin-right: 12px; }
@@ -492,4 +510,7 @@ table { font-size: .95rem; }
   .vq-table td:first-child { min-width: 0; }
   .vq-table .vq-area { display: none; }
   .vq-table th, .vq-table td { padding: 4px 4px; font-size: .8rem; }
+  .vq-two { grid-template-columns: 1fr; }
+  .vq-bar { grid-template-columns: 90px 1fr 76px; font-size: .8rem; }
+  .vq-mini th, .vq-mini td { padding: 4px; font-size: .82rem; }
 }

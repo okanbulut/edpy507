@@ -30,6 +30,8 @@ title: "5. Scaling Using IRT; Item Analysis, Part I"
 
 Work through sections 1 to 4 of the [IRT lab](../labs/irt.qmd). In the workbench, open the item health cards and read `interpret()` for your model. Then try the [partial credit model](../labs/explore.qmd#pcm) and [graded response model](../labs/explore.qmd#grm) explorables in your browser.
 
+After this lecture, play [Level 5 of Prove It](../labs/prove-it.qmd), the course-long game about building a validity argument.
+
 ::: {.callout-tip}
 ## Try this
 Find the SAPA item with the worst fit. Look at its item characteristic curve against the observed proportions. What does the misfit look like?
