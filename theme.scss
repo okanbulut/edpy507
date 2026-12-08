@@ -379,7 +379,7 @@ table { font-size: .95rem; }
 .td-evidence .td-after { font-size: .82rem; color: #5B6B7F; }
 @media (max-width: 576px) { .td-sv { font-size: 1rem; } .td-name span { display: block; margin-left: 0; } .td-item .td-bar { display: none; } .td-table th, .td-table td { padding: 4px 5px; } .td-table caption { white-space: normal; } }
 
-// Validity Quest (course-long game)
+// Prove It (course-long validity game)
 .validity-quest { padding: 0 0 16px; overflow: hidden; scroll-margin-top: 80px; }
 .validity-quest > *:not(.vq-banner):not(.vq-top) { margin-left: 20px; margin-right: 20px; }
 .vq-banner { position: relative; min-height: 190px; background-size: cover; background-position: center; display: flex; align-items: flex-end; }

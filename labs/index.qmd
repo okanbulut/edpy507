@@ -16,7 +16,7 @@ Both apps run on your own computer. To see what they look like, watch the short 
 
 - [Explorables](explore.qmd): Eleven interactive figures that run in your browser, grouped into classical test theory and item response theory.
 - [Capitals Quest](capitals.qmd): A game that is also an adaptive test. Name world capitals, then see how the test chose each question.
-- [Validity Quest](validity-quest.qmd): A game for the whole course. Build the validity argument for a school anxiety screener, one level per lecture.
+- [Prove It](prove-it.qmd): A game for the whole course. Build the validity argument for a school anxiety screener, one level per lecture.
 - [The Test Doctor](test-doctor.qmd): A story game about classical test theory. Fix a flawed school screener case by case while alpha and the SEM change live.
 - [IRT Review Board](review-board.qmd): A team quiz game we play in class to review the IRT basics.
 - [Build a test together](project.qmd): An ungraded class project, one step per week, from a construct to a cut score.

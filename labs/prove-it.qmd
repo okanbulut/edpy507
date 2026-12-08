@@ -1,5 +1,5 @@
 ---
-title: "Validity Quest"
+title: "Prove It"
 subtitle: "A game for the whole course: Build the validity argument for a new school screener"
 toc: false
 ---
@@ -28,4 +28,4 @@ Levels 1 to 3 are open now. The other levels and the final hearing are added as 
 The measurement centre, the school division, the people and the 1,200 students are invented, and the photos are computer-generated. The answers were simulated with a graded response model so that the pilot has a few planted problems. Every statistic in the game (alpha, the SEM, item-rest correlations, alpha if deleted and Spearman–Brown) is computed from those answers as you play.
 :::
 
-<script src="../assets/validity-quest.js"></script>
+<script src="../assets/prove-it.js"></script>

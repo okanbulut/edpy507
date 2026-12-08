@@ -1,4 +1,4 @@
-// Validity Quest: A course-long game about building a validity argument.
+// Prove It: A course-long game about building a validity argument.
 // Plain JS, no libraries. Progress is saved only in this browser (localStorage).
 // The 1,200 pilot students and their answers are simulated from a fixed seed,
 // so every player works with the same data. All statistics are computed live.
@@ -315,7 +315,7 @@
   let local = {}; // per-screen scratch state (answers chosen, tries)
 
   function home() {
-    let h = `<div class="vq-banner vq-hero" style="background-image:url('${IMG(SCENES.office.img)}')"><div class="vq-banner-in"><span>EDPY 507 · A game for the whole course</span><strong>Validity Quest</strong><em>Build the validity argument for a new school anxiety screener, one lecture at a time.</em></div></div>`;
+    let h = `<div class="vq-banner vq-hero" style="background-image:url('${IMG(SCENES.office.img)}')"><div class="vq-banner-in"><span>EDPY 507 · A game for the whole course</span><strong>Prove It</strong><em>Build the validity argument for a new school anxiety screener, one lecture at a time.</em></div></div>`;
     if (!S.started) {
       h += `<div class="vq-welcome">${say('rahman', 'Welcome to the Prairie Centre for Educational Measurement. Northbridge School Division has asked us to build a screener for anxiety and wellbeing in Grades 7 to 9. You’ll be on the project from the first meeting to the final review. Every decision you make goes into the validity argument, and the review panel will read it at the end.')}
         <label class="vq-namel">What should we call you? <input id="vq-name" maxlength="30" placeholder="Your first name"></label>
