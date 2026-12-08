@@ -1,6 +1,6 @@
 ---
 title: "Prove It"
-subtitle: "A game for the whole course: Build the validity argument for a new school screener"
+subtitle: "Build the validity argument for a new school screener"
 toc: false
 ---
 

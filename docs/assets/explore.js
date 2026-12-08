@@ -238,8 +238,8 @@
         : rir < 0.3 ? 'Between .20 and .30: <b>Acceptable</b>, but worth a second look.' : 'Above .30: The item <b>separates people well</b>.';
       out.innerHTML = `Difficulty (proportion right) p = <b>${fmt(p)}</b>. Item-rest correlation = <b>${fmt(rir)}</b>. ${verdict}`;
     };
-    slider(ctl, 'How well the item separates people (negative = miskeyed)', -1.5, 2.5, 0.1, s.a, v => { s.a = v; draw(); }, v => fmt(v, 1)).refresh();
-    slider(ctl, 'How hard the item is', -2.5, 2.5, 0.1, s.b, v => { s.b = v; draw(); }, v => fmt(v, 1)).refresh();
+    slider(ctl, 'How well the item separates strong and weak test takers', -1.5, 2.5, 0.1, s.a, v => { s.a = v; draw(); }, v => (v < -0.05 ? 'Backwards (miskeyed)' : v < 0.05 ? 'Not at all' : v < 0.6 ? 'Weakly' : v < 1.6 ? 'Well' : 'Very sharply')).refresh();
+    slider(ctl, 'How hard the item is', -2.5, 2.5, 0.1, s.b, v => { s.b = v; draw(); }, v => (v < -1.5 ? 'Very easy' : v < -0.5 ? 'Easy' : v <= 0.5 ? 'Medium' : v <= 1.5 ? 'Hard' : 'Very hard')).refresh();
   }
 
   // ---- Attenuation: unreliable scores hide a real relationship --------------

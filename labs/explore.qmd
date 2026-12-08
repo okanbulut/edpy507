@@ -43,13 +43,18 @@ The first group is about classical test theory (Lectures 2, 3 and 10). The secon
 
 *Goes with [Lecture 3](../weeks/week-03.qmd).* Each dot is one test taker: Their rest score (the total on the other 19 items) and whether they got this item right. A good item is answered correctly more often by people with higher rest scores.
 
+The two sliders describe how the item behaves, in words: How well it separates strong and weak test takers, and how hard it is. You don't need a formula for them. They are there so you can watch what happens to the two numbers you compute in an item analysis, shown below the plot:
+
+- **Difficulty (p)** is the proportion of test takers who got the item right. A high p means an easy item, and a low p means a hard one.
+- **Discrimination (item-rest correlation)** is the correlation between the item score and the rest score. It runs from −1 to +1. Above .30 is good, .20 to .30 is acceptable, below .20 is weak, and a negative value usually means the answer key is wrong.
+
 ::: {.explore data-explore="discrim"}
 :::
 
 ::: {.callout-tip}
 ## Try this
-1. Set the first slider to 0. What does the item-rest correlation become, and what does the item tell you about a person?
-2. Drag it below 0. This is what a miskeyed item looks like. Where would you spot it in an item analysis table?
+1. Set the first slider to “Not at all”. What does the item-rest correlation become, and what does the item tell you about a person?
+2. Drag it further left, to “Backwards”. This is what a miskeyed item looks like. Where would you spot it in an item analysis table?
 3. Make the item very easy or very hard. Why does the item-rest correlation drop even though the item still separates people?
 :::
 

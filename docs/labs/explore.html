@@ -338,6 +338,11 @@ ul.task-list li input[type="checkbox"] {
 <section id="discrim" class="level3">
 <h3 class="anchored" data-anchor-id="discrim">Item discrimination</h3>
 <p><em>Goes with <a href="../weeks/week-03.html">Lecture 3</a>.</em> Each dot is one test taker: Their rest score (the total on the other 19 items) and whether they got this item right. A good item is answered correctly more often by people with higher rest scores.</p>
+<p>The two sliders describe how the item behaves, in words: How well it separates strong and weak test takers, and how hard it is. You don’t need a formula for them. They are there so you can watch what happens to the two numbers you compute in an item analysis, shown below the plot:</p>
+<ul>
+<li><strong>Difficulty (p)</strong> is the proportion of test takers who got the item right. A high p means an easy item, and a low p means a hard one.</li>
+<li><strong>Discrimination (item-rest correlation)</strong> is the correlation between the item score and the rest score. It runs from −1 to +1. Above .30 is good, .20 to .30 is acceptable, below .20 is weak, and a negative value usually means the answer key is wrong.</li>
+</ul>
 <div class="explore" data-explore="discrim">
 
 </div>
@@ -352,8 +357,8 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>Set the first slider to 0. What does the item-rest correlation become, and what does the item tell you about a person?</li>
-<li>Drag it below 0. This is what a miskeyed item looks like. Where would you spot it in an item analysis table?</li>
+<li>Set the first slider to “Not at all”. What does the item-rest correlation become, and what does the item tell you about a person?</li>
+<li>Drag it further left, to “Backwards”. This is what a miskeyed item looks like. Where would you spot it in an item analysis table?</li>
 <li>Make the item very easy or very hard. Why does the item-rest correlation drop even though the item still separates people?</li>
 </ol>
 </div>
