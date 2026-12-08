@@ -52,7 +52,8 @@
       let eta = rev ? -t : t;
       if (j === 13) eta = norm();
       // graded response model with thresholds around the shift
-      const b = [-1.6, -0.5, 0.5, 1.5].map((x) => x + shift);
+      // Q12 (stay home): "Often" sits in a very narrow band, so students rarely choose it.
+      const b = (j === 11 ? [-1.6, -0.5, 0.45, 0.6] : [-1.6, -0.5, 0.5, 1.5]).map((x) => x + shift);
       const u = rnd();
       let k = 0;
       for (let c = 0; c < 4; c++) if (u < 1 / (1 + Math.exp(-a * (eta - b[c])))) k = c + 1;
@@ -94,7 +95,152 @@
   const itemCorr = (keyRev, a, b) => { const k = Array(J).fill(false); k[a] = k[b] = true; const s = score(keyRev, k); return corr(s.X[0], s.X[1]); };
   const sbPredict = (alpha, n) => (n * alpha) / (1 + (n - 1) * alpha);
 
-  if (NODE) { module.exports = { stats, alphaWithout, itemCorr, sbPredict, SENT_REVERSE, ITEMS, R, J, N }; return; }
+  // ===================================================================
+  // 2b. IRT in the browser: Marginal maximum likelihood (EM, 21 nodes)
+  // ===================================================================
+  const QN = 21, QX = [], QW = [];
+  for (let q = 0; q < QN; q++) { const x = -4 + (8 * q) / (QN - 1); QX.push(x); QW.push(Math.exp(-x * x / 2)); }
+  { const ws = QW.reduce((a, b) => a + b, 0); for (let q = 0; q < QN; q++) QW[q] /= ws; }
+  const logis = (z) => 1 / (1 + Math.exp(-z));
+  // Category probabilities for one item at theta. GRM: {a, b[4]}. GPCM/PCM: {a, d[4]}.
+  function catProbs(model, p, t) {
+    const out = new Array(K);
+    if (model === 'grm') {
+      let prev = 1;
+      for (let k = 0; k < K - 1; k++) { const c = logis(p.a * (t - p.b[k])); out[k] = Math.max(prev - c, 1e-12); prev = c; }
+      out[K - 1] = Math.max(prev, 1e-12);
+    } else {
+      let s = 0, m = 0; const z = [0];
+      for (let k = 0; k < K - 1; k++) { s += p.a * (t - p.d[k]); z.push(s); if (s > m) m = s; }
+      let tot = 0; for (let k = 0; k < K; k++) { out[k] = Math.exp(z[k] - m); tot += out[k]; }
+      for (let k = 0; k < K; k++) out[k] = Math.max(out[k] / tot, 1e-12);
+    }
+    return out;
+  }
+  const expScore = (model, p, t) => catProbs(model, p, t).reduce((a, pk, k) => a + k * pk, 0);
+  function itemInfo(model, p, t) {
+    const h = 1e-4, p0 = catProbs(model, p, t), p1 = catProbs(model, p, t + h), p2 = catProbs(model, p, t - h);
+    let s = 0; for (let k = 0; k < K; k++) { const d = (p1[k] - p2[k]) / (2 * h); s += (d * d) / p0[k]; }
+    return s;
+  }
+  // parameters <-> unconstrained vector
+  const toVec = (model, p) => (model === 'grm' ? [p.a, p.b[0], Math.log(p.b[1] - p.b[0]), Math.log(p.b[2] - p.b[1]), Math.log(p.b[3] - p.b[2])] : model === 'gpcm' ? [p.a, ...p.d] : [...p.d]);
+  const fromVec = (model, v, aShared) => {
+    if (model === 'grm') { const b = [v[1]]; for (let k = 2; k < 5; k++) b.push(b[k - 2] + Math.exp(v[k])); return { a: v[0], b }; }
+    return model === 'gpcm' ? { a: v[0], d: v.slice(1) } : { a: aShared, d: v.slice() };
+  };
+  // Newton steps with numerical derivatives on f (to maximize)
+  function newton(f, v0, steps) {
+    let v = v0.slice(), fv = f(v); const n = v.length, h = 1e-3;
+    for (let it = 0; it < steps; it++) {
+      const g = [], H = [];
+      for (let i = 0; i < n; i++) { const a = v.slice(), b = v.slice(); a[i] += h; b[i] -= h; g.push((f(a) - f(b)) / (2 * h)); }
+      for (let i = 0; i < n; i++) { H.push([]); for (let j = 0; j < n; j++) {
+        if (j < i) { H[i].push(H[j][i]); continue; }
+        const pp = v.slice(), pm = v.slice(), mp = v.slice(), mm = v.slice();
+        pp[i] += h; pp[j] += h; pm[i] += h; pm[j] -= h; mp[i] -= h; mp[j] += h; mm[i] -= h; mm[j] -= h;
+        H[i].push((f(pp) - f(pm) - f(mp) + f(mm)) / (4 * h * h)); } }
+      // solve (-H) s = g by Gaussian elimination; fall back to gradient if needed
+      const A = H.map((r, i) => [...r.map((x) => -x), g[i]]);
+      let ok = true;
+      for (let c = 0; c < n && ok; c++) {
+        let piv = c; for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
+        if (Math.abs(A[piv][c]) < 1e-10) { ok = false; break; }
+        [A[c], A[piv]] = [A[piv], A[c]];
+        for (let r = 0; r < n; r++) if (r !== c) { const m = A[r][c] / A[c][c]; for (let k = c; k <= n; k++) A[r][k] -= m * A[c][k]; }
+      }
+      let s = ok ? A.map((r, i) => r[n] / r[i]) : g.map((x) => 0.1 * x);
+      if (s.reduce((a, x, i) => a + x * g[i], 0) <= 0) s = g.map((x) => 0.1 * x);
+      let step = 1, nv, fn;
+      for (let t = 0; t < 12; t++) { nv = v.map((x, i) => x + step * s[i]); fn = f(nv); if (fn >= fv) break; step /= 2; }
+      if (!(fn >= fv)) break;
+      const gain = fn - fv; v = nv; fv = fn; if (gain < 1e-7) break;
+    }
+    return v;
+  }
+  // Responses keyed for scoring: 0..4, higher = more anxiety.
+  const keyed = (keyRev, j, i) => (keyRev[j] ? 4 - R[i][j] : R[i][j]);
+  // Fit 'grm', 'gpcm' or 'pcm' to the kept items.
+  function fitIRT(model, keyRev, kept, maxIt = 150) {
+    const idx = []; for (let j = 0; j < J; j++) if (kept[j]) idx.push(j);
+    const n = idx.length, X = idx.map((j) => { const c = new Int8Array(N); for (let i = 0; i < N; i++) c[i] = keyed(keyRev, j, i); return c; });
+    let aS = 1;
+    const pars = X.map((c) => {
+      const cnt = [0, 0, 0, 0, 0]; for (let i = 0; i < N; i++) cnt[c[i]]++;
+      const b = []; let above = N;
+      for (let k = 1; k < K; k++) { above -= cnt[k - 1]; const pr = Math.min(Math.max(above / N, 0.01), 0.99); b.push(-Math.log(pr / (1 - pr)) / 1.2); }
+      for (let k = 1; k < 4; k++) if (b[k] <= b[k - 1] + 0.05) b[k] = b[k - 1] + 0.05;
+      return model === 'grm' ? { a: 1.2, b } : { a: 1, d: b.slice() };
+    });
+    const logP = (jj) => QX.map((t) => catProbs(model, pars[jj], t).map(Math.log));
+    let ll = -Infinity, it = 0;
+    const post = new Float64Array(QN), lq = new Float64Array(QN);
+    for (; it < maxIt; it++) {
+      const LP = pars.map((_, jj) => logP(jj));
+      const NQ = pars.map(() => Array.from({ length: QN }, () => new Float64Array(K)));
+      let tot = 0;
+      for (let i = 0; i < N; i++) {
+        let mx = -Infinity;
+        for (let q = 0; q < QN; q++) { let s = Math.log(QW[q]); for (let jj = 0; jj < n; jj++) s += LP[jj][q][X[jj][i]]; lq[q] = s; if (s > mx) mx = s; }
+        let z = 0; for (let q = 0; q < QN; q++) { post[q] = Math.exp(lq[q] - mx); z += post[q]; }
+        tot += mx + Math.log(z);
+        for (let q = 0; q < QN; q++) { const w = post[q] / z; if (w < 1e-10) continue; for (let jj = 0; jj < n; jj++) NQ[jj][q][X[jj][i]] += w; }
+      }
+      const f = (jj, p) => { let s = 0; for (let q = 0; q < QN; q++) { const pr = catProbs(model, p, QX[q]); for (let k = 0; k < K; k++) if (NQ[jj][q][k] > 0) s += NQ[jj][q][k] * Math.log(pr[k]); } return s; };
+      for (let jj = 0; jj < n; jj++) {
+        const v = newton((v) => f(jj, fromVec(model, v, aS)), toVec(model, pars[jj]), 3);
+        pars[jj] = fromVec(model, v, aS);
+      }
+      if (model === 'pcm') {
+        const g = (a) => pars.reduce((s, p, jj) => s + f(jj, { a: a[0], d: p.d }), 0);
+        aS = newton(g, [aS], 3)[0]; pars.forEach((p) => { p.a = aS; });
+      }
+      if (Math.abs(tot - ll) < 1e-3) { ll = tot; break; }
+      ll = tot;
+    }
+    const npar = model === 'pcm' ? 4 * n + 1 : 5 * n;
+    return { model, idx, pars, ll, npar, aic: -2 * ll + 2 * npar, bic: -2 * ll + npar * Math.log(N), it, X };
+  }
+  // EAP scores and posterior SDs
+  function eap(fit) {
+    const { model, pars, X } = fit, n = pars.length;
+    const LP = pars.map((p) => QX.map((t) => catProbs(model, p, t).map(Math.log)));
+    const th = new Float64Array(N), se = new Float64Array(N), lq = new Float64Array(QN);
+    for (let i = 0; i < N; i++) {
+      let mx = -Infinity; for (let q = 0; q < QN; q++) { let s = Math.log(QW[q]); for (let jj = 0; jj < n; jj++) s += LP[jj][q][X[jj][i]]; lq[q] = s; if (s > mx) mx = s; }
+      let z = 0, m1 = 0, m2 = 0; for (let q = 0; q < QN; q++) { const w = Math.exp(lq[q] - mx); z += w; m1 += w * QX[q]; m2 += w * QX[q] * QX[q]; }
+      th[i] = m1 / z; se[i] = Math.sqrt(Math.max(m2 / z - th[i] * th[i], 0));
+    }
+    return { th, se };
+  }
+  // Yen's Q3: Correlations of residuals after the model
+  function q3(fit) {
+    const { th } = eap(fit), { model, pars, X } = fit, n = pars.length;
+    const res = pars.map((p, jj) => { const r = new Float64Array(N); for (let i = 0; i < N; i++) r[i] = X[jj][i] - expScore(model, p, th[i]); return r; });
+    const out = []; for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) out.push([fit.idx[a], fit.idx[b], corr(res[a], res[b])]);
+    return out.sort((x, y) => y[2] - x[2]);
+  }
+  // Eigenvalues of the inter-item correlation matrix (Jacobi rotations)
+  function eigen(keyRev, kept) {
+    const { X } = score(keyRev, kept), n = X.length;
+    const A = X.map((x) => X.map((y) => corr(x, y)));
+    for (let sweep = 0; sweep < 60; sweep++) {
+      let off = 0; for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += A[p][q] ** 2;
+      if (off < 1e-12) break;
+      for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
+        if (Math.abs(A[p][q]) < 1e-14) continue;
+        const th = (A[q][q] - A[p][p]) / (2 * A[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+        for (let k = 0; k < n; k++) { const akp = A[k][p], akq = A[k][q]; A[k][p] = c * akp - s * akq; A[k][q] = s * akp + c * akq; }
+        for (let k = 0; k < n; k++) { const apk = A[p][k], aqk = A[q][k]; A[p][k] = c * apk - s * aqk; A[q][k] = s * apk + c * aqk; }
+      }
+    }
+    return A.map((r, i) => r[i]).sort((a, b) => b - a);
+  }
+  const testInfo = (fit, t) => fit.pars.reduce((s, p) => s + itemInfo(fit.model, p, t), 0);
+  const tcc = (fit, t) => fit.pars.reduce((s, p) => s + expScore(fit.model, p, t), 0);
+  const thetaAt = (fit, raw) => { let lo = -4, hi = 4; for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; if (tcc(fit, m) < raw) lo = m; else hi = m; } return (lo + hi) / 2; };
+
+  if (NODE) { module.exports = { stats, alphaWithout, itemCorr, sbPredict, SENT_REVERSE, ITEMS, R, J, N, fitIRT, eap, q3, eigen, testInfo, tcc, thetaAt, catProbs, itemInfo }; return; }
 
   // ===================================================================
   // 3. People, places and saved progress
@@ -109,6 +255,8 @@
     office: { img: 'scene-office.jpg', place: 'Prairie Centre for Educational Measurement' },
     boardroom: { img: 'scene-boardroom.jpg', place: 'Northbridge School Division, board office' },
     counselling: { img: 'scene-counselling.jpg', place: 'Hillcrest Junior High, counselling office' },
+    lab: { img: 'scene-lab.jpg', place: 'Prairie Centre, analysis room' },
+    library: { img: 'scene-library.jpg', place: 'Hillcrest Junior High, library study room' },
   };
   const INFERENCES = [
     { id: 'scoring', name: 'Scoring', claim: 'Responses are scored as intended' },
@@ -130,7 +278,7 @@
   const L = 'ABCDE';
 
   // ===================================================================
-  // 4. Content: Levels 1 to 3 (Phase 1). Levels 4 to 10 come later.
+  // 4. Content: Levels 1 to 7. Levels 8 to 10 and the hearing come later.
   // ===================================================================
   const tf = (q, ans, why) => ({ q, opts: ['True', 'False'], ans: ans ? 0 : 1, why });
   const LEVELS = [
@@ -270,11 +418,290 @@
         ];
       },
     },
+    {
+      n: 4, title: 'Choosing a model', lecture: 4, scene: 'lab',
+      showMe: ['explore.qmd#grm', 'the graded response model figure'],
+      needs: () => [['pcm'], ['gpcm'], ['grm']],
+      intro: [
+        ['rahman', 'Good news: The district liked the item clinic report. Now they want IRT scores, so a student’s result doesn’t depend on exactly which items they answered.'],
+        ['rahman', () => `Before we pick a model, we check its assumptions: One main dimension and items that are locally independent. Then we let the data choose between models. I’ve set up the analysis room for you, ${you()}.`],
+      ],
+      know: [
+        { q: 'Local independence means that, for students with the same θ:', opts: ['All items have the same difficulty', 'Answers to one item tell us nothing extra about answers to another', 'Every student answers every item', 'Items are presented in a random order'], ans: 1, why: 'Once θ is taken into account, item responses should be unrelated. Near-duplicate items break this, because they share something beyond θ.' },
+        { q: 'Which IRT model is built for ordered rating categories such as Never to Almost always?', opts: ['The 3PL model', 'The graded response model', 'The Rasch model for right/wrong items', 'The nominal response model only'], ans: 1, why: 'The GRM models the chance of answering in category k or higher. The partial credit family (PCM, GPCM) is the other common choice for ordered categories.' },
+        { q: 'When comparing models fitted to the same data, a lower BIC means:', opts: ['A worse fit', 'A better balance of fit and simplicity', 'More parameters', 'Higher reliability'], ans: 1, why: 'BIC adds a penalty for each parameter to −2 log-likelihood. The model with the lowest BIC fits well without needless parameters.' },
+        tf('In the partial credit model, every item has the same slope (discrimination).', true, 'That is what makes it a Rasch-family model: The total score is all you need to estimate θ. The GPCM and GRM let slopes differ.'),
+      ],
+      analyze: [
+        { type: 'pick', fig: () => screeFig(), prompt: 'Here are the eigenvalues of the inter-item correlations for the items you kept. What do they suggest?',
+          opts: ['One strong dimension, with nothing else above 1', 'Two clear dimensions', 'Four dimensions, one per area', 'No common dimension at all'], ans: 0,
+          why: () => { const e = eigen(S.screen.rev, S.screen.kept); return `The first eigenvalue is ${f2(e[0])} and the second is ${f2(e[1])}. One dimension dominates, so a unidimensional model is reasonable. The four areas are facets of one construct, not separate scales.`; } },
+        { type: 'pick', fig: () => q3Fig(), prompt: 'After fitting the GRM, these are the largest residual correlations (Yen’s Q3) between item pairs. Is any pair locally dependent (Q3 above .20)?',
+          opts: () => ['Yes: Q2 and Q3', 'Yes: Q13 and Q14', 'No pair is above .20'], ans: () => (S.screen.kept[2] ? 0 : 2),
+          why: () => (S.screen.kept[2] ? 'Q2 and Q3 still share a lot after θ is removed, because you kept both near-duplicates in Level 3. The GRM treats them as two independent pieces of evidence, so it overstates precision for students who worry about tests.' : 'Every pair is below .20. Dropping the near-duplicate in Level 3 paid off: Without it, Q2 and Q3 would sit at about .62.') },
+        { type: 'pick', fig: () => fitTable(), prompt: 'Three models fitted to the same responses. Which one does BIC prefer?',
+          opts: ['Partial credit (PCM)', 'Generalized partial credit (GPCM)', 'Graded response (GRM)'], ans: 2,
+          why: () => { const g = fitOf('grm'), p = fitOf('pcm'); return `The GRM has the lowest BIC, ${Math.round(p.bic - g.bic).toLocaleString()} points below the PCM. Its extra slope parameters are worth it: Items such as Q19 and Q10 discriminate far less than Q5 or Q1.`; } },
+      ],
+      judge: [
+        { who: 'rahman', prompt: 'Which model should we use to score the screener?', key: 'model',
+          choices: [
+            { label: 'The GRM: It fits best, it suits ordered categories, and its slopes show which items do the most work.', pts: 2, react: ['rahman', 'Agreed. We’ll calibrate with the GRM and report how well it fits.'], why: 'The choice rests on fit evidence, the item format and the purpose. That is scoring evidence based on internal structure.' },
+            { label: 'The PCM: The total score is sufficient, so scores are easy to explain.', pts: 1, react: ['rahman', 'A fair argument for simplicity, but the data say slopes really differ. We’d be forcing a weak item to count as much as a strong one.'], why: 'Rasch models have real advantages, but choosing one against clear fit evidence needs a stated reason, and it should be reported.' },
+            { label: 'Whichever model gives the highest reliability.', pts: 0, react: ['rahman', 'Reliability doesn’t tell us whether a model describes the data. Fit does.'], why: 'Model choice is about fit, purpose and assumptions, not about getting the biggest coefficient.' },
+          ] },
+        { who: 'kowalski', prompt: 'My board won’t know what θ is. How do I explain the new scores?', key: 'explain',
+          choices: [
+            { label: 'Each student gets a score on one anxiety scale. Students who answer different items can still be compared, and we know how precise each score is.', pts: 2, react: ['kowalski', 'That I can say in a board meeting.'], why: 'A good plain-language summary names the benefit (comparability, precision for each student) without jargon.' },
+            { label: 'IRT is the modern, scientific way to score tests.', pts: 0, react: ['rahman', 'That sounds impressive but says nothing they can check.'], why: 'Appeals to authority are not evidence. Stakeholders deserve a description of what the scores mean.' },
+            { label: 'IRT scores are percentages of anxiety, from 0 to 100.', pts: 0, react: ['rahman', 'θ isn’t a percentage. Saying so would invite exactly the wrong reading.'], why: 'Misdescribing the scale leads to misinterpretation, which is a validity problem in its own right.' },
+          ] },
+      ],
+      transfer: [
+        { q: 'A reading test has 4 questions about the same passage. What assumption is most at risk?', opts: ['Unidimensionality', 'Local independence', 'Monotonicity', 'Normality of θ'], ans: 1, why: 'Items that share a passage form a testlet. Understanding the passage helps on all four, beyond overall reading ability.' },
+        { q: 'A licensure exam uses right/wrong multiple-choice items, and weak candidates guess. Which model allows for guessing?', opts: ['Rasch', '2PL', '3PL', 'GRM'], ans: 2, why: 'The 3PL adds a lower asymptote (c), so even very low-θ candidates have some chance of a right answer.' },
+        { q: 'A 2PL fits a 40-item quiz slightly better than the Rasch model, but the teacher wants students scored by number correct. What is a defensible choice?', opts: ['Use the Rasch model and report the small misfit', 'Always use the best-fitting model', 'Avoid IRT', 'Use the 3PL'], ans: 0, why: 'Simplicity and transparency can justify a slightly worse-fitting model, as long as the misfit is small and reported.' },
+      ],
+      cards: () => {
+        const dep = S.screen.kept[2] && S.screen.kept[1];
+        return [
+          { inf: 'scoring', source: 'Internal structure', text: S.choices.model === 0 ? 'Scoring model: GRM, chosen by fit (lowest BIC)' : S.choices.model === 1 ? 'Scoring model: PCM, chosen for simplicity despite worse fit' : 'Scoring model chosen without fit evidence', strong: S.choices.model === 0 },
+          { inf: 'generalization', source: 'Internal structure', text: dep ? 'Local dependence: Q2 and Q3 share variance beyond θ' : 'One dimension, and no locally dependent pairs', strong: !dep },
+        ];
+      },
+    },
+    {
+      n: 5, title: 'Reading the curves', lecture: 5, scene: 'office',
+      showMe: ['explore.qmd#grm', 'the graded response model figure'],
+      needs: () => [['grm']],
+      intro: [
+        ['harper', 'Dr. Rahman sent me the item curves. Most look like the ones in your course notes, but one item looks crowded to me.'],
+        ['rahman', 'Category curves show how students use the response scale. If a category is never the most likely answer, students may not see it as a separate step. Let’s look item by item.'],
+      ],
+      know: [
+        { q: 'In the GRM, the threshold b<sub>k</sub> is the θ at which a student has a 50% chance of answering:', opts: ['Exactly category k', 'In category k or higher', 'Below category k', 'Any category'], ans: 1, why: 'The GRM models cumulative splits: P(X ≥ k). Category curves come from the differences between those cumulative curves.' },
+        { q: 'An item has slope a = 2.0, another a = 0.8. Compared with the second, the first item’s category curves are:', opts: ['Flatter and more spread out', 'Steeper, so categories separate students more sharply', 'Shifted to the right', 'Identical'], ans: 1, why: 'A larger slope means responses change faster as θ rises, so the item tells students apart more sharply.' },
+        tf('For a five-category GRM item, the four thresholds must be in increasing order.', true, 'The cumulative curves can’t cross, so b1 < b2 < b3 < b4. A category squeezed between two close thresholds is rarely chosen.'),
+        { q: 'Evidence about how students understand and use a response scale belongs to which source in the <em>Standards</em>?', opts: ['Test content', 'Response processes', 'Relations to other variables', 'Consequences of testing'], ans: 1, why: 'Response-process evidence asks whether students engage with items the way we intend, including how they choose a category.' },
+      ],
+      analyze: [
+        { type: 'pick', fig: () => curvesFig(), prompt: 'Open Q12, “I stay home to avoid things that scare me”. Which category is <strong>never the most likely answer</strong> at any θ?',
+          opts: SCALE.slice(), ans: 3,
+          why: () => { const p = parsOf(11); return `“Often” sits between b3 = ${f2(p.b[2])} and b4 = ${f2(p.b[3])}, which are almost the same. Students at any θ are more likely to pick a neighbour, so “Often” never peaks.`; } },
+        { type: 'numeric', key: 'cum', prompt: () => { const p = parsOf(4); return `For Q5, “I can’t stop thinking about my worries”, the GRM gives a = <strong>${f2(p.a)}</strong> and b<sub>2</sub> = <strong>${f2(p.b[1])}</strong>. What is the chance that a student at θ = 1 answers <strong>Sometimes or higher</strong>? P = 1 / (1 + e<sup>−a(θ − b<sub>2</sub>)</sup>). Give a proportion, such as 0.42.`; },
+          answer: () => { const p = parsOf(4); return 1 / (1 + Math.exp(-p.a * (1 - p.b[1]))); }, tol: 0.012, hint: 'Work out a × (1 − b2) first, then 1 / (1 + e to the minus that).', why: (v) => `P = ${f2(v)}. A student one SD above average usually reports at least “Sometimes” on this item.` },
+        { type: 'pick', fig: () => countsFig(11), prompt: 'Only a few students chose “Often” for Q12. What is the most likely reason?',
+          opts: ['Staying home is something that either happens a lot or not at all, so students can’t tell “Often” from “Almost always”', 'Q12 should be reverse-scored', 'The GRM was fitted incorrectly', 'The pilot had too many anxious students'], ans: 0,
+          why: 'The data point to how students use the scale for this behaviour, not to a scoring error. Think-alouds in Level 7 can confirm it.' },
+      ],
+      judge: [
+        { who: 'harper', prompt: 'What should we do about Q12’s response scale?', key: 'q12',
+          choices: [
+            { label: 'Collapse “Often” and “Almost always” for scoring this year, and try clearer anchors (for example “1–2 days a week”) in the next pilot.', pts: 2, react: ['harper', 'Good. Counting days is easier for students than “Often”.'], why: 'Collapsing fixes the scoring now. New anchors address the cause, and need response-process evidence before they’re used.' },
+            { label: 'Keep it as it is: The GRM can still estimate it.', pts: 1, react: ['rahman', 'It can, but b3 and b4 are poorly separated and the scale still confuses students.'], why: 'A model can absorb a weak category, but the anchor problem remains, so the score means slightly different things for different students.' },
+            { label: 'Drop Q12.', pts: 1, react: ['harper', 'It’s one of our best avoidance items otherwise. Seems a shame.'], why: 'Q12 discriminates well. Dropping it fixes the scale problem but loses content.' },
+            { label: 'Reverse-score Q12.', pts: 0, react: ['rahman', 'Q12 is keyed correctly. Reversing it would break scoring.'], why: 'The problem is how students use the categories, not the direction of the item.' },
+          ] },
+        { who: 'kowalski', prompt: 'If one item has trouble, why not make every item Yes / Sometimes / No? Simpler for everyone.', key: 'scale',
+          choices: [
+            { label: 'No. The five categories work for the other items, and fewer categories would cost information.', pts: 2, react: ['kowalski', 'Fine. I just wanted to be sure we weren’t over-complicating it.'], why: 'Change the scale where the data show a problem. A blanket change throws away precision elsewhere.' },
+            { label: 'Yes, simpler is always better for students.', pts: 0, react: ['rahman', 'Simpler helps when students struggle with the scale. Here, only one item does.'], why: 'Fewer categories lower information, especially near the cut.' },
+          ] },
+      ],
+      transfer: [
+        { q: 'On a 7-point satisfaction scale, categories 2 and 3 are almost never used. A common remedy is to:', opts: ['Collapse them with a neighbouring category and check fit again', 'Delete all respondents who used them', 'Switch to a right/wrong scale', 'Ignore it'], ans: 0, why: 'Collapsing sparse categories gives stable thresholds. Check the fit and the meaning of the new categories afterwards.' },
+        { q: 'A clinician’s depression inventory has a category “Not applicable” at the end of the scale. In an ordered IRT model, what is the problem?', opts: ['None', 'It isn’t part of the ordered severity scale, so it should be treated as missing', 'It should be scored highest', 'It raises the slope'], ans: 1, why: 'Ordered models assume each category means more of the trait. “Not applicable” doesn’t, so treat it as missing.' },
+        { q: 'For a 4-category essay rubric, PCM step parameters come out disordered (step 3 is easier than step 2). This suggests:', opts: ['Raters rarely give category 2, so the rubric levels may not work as intended', 'The essays were too long', 'The model is a GRM', 'The students guessed'], ans: 0, why: 'Disordered steps often mean a category is rarely the most likely. Review the rubric descriptors with raters.' },
+      ],
+      cards: () => [
+        { inf: 'scoring', source: 'Response processes', text: S.choices.q12 === 0 ? 'Response scale: Q12’s crowded category collapsed, new anchors planned' : S.choices.q12 === 2 ? 'Response scale: Q12 dropped because of an unused category' : 'Q12’s “Often” category is rarely used and not addressed', strong: S.choices.q12 === 0 || S.choices.q12 === 2 },
+      ],
+    },
+    {
+      n: 6, title: 'Where the test is precise', lecture: 6, scene: 'lab',
+      showMe: ['explore.qmd#build', 'the test-building figure'],
+      needs: () => [['grm'], ['grm', FULLREV, ALL]],
+      intro: [
+        ['rahman', () => `In CTT we had one SEM for everybody. IRT lets us ask a sharper question: How precise is the screener for students at each level of anxiety? For referrals, the students who matter most are those near the cut.`],
+        ['rahman', () => `On the IRT scale, the provisional cut of ${CUT} sits at about θ = ${cutTheta().toFixed(2)}. Let’s see how well we measure there.`],
+      ],
+      know: [
+        { q: 'Test information at θ is:', opts: ['The number of items', 'The sum of the item information values at θ', 'The average item slope', 'The reliability'], ans: 1, why: 'Item information adds up, so you can see exactly how much each item contributes at each θ.' },
+        { q: 'If test information at θ is 16, the standard error there is:', opts: ['16', '4', '0.25', '0.0625'], ans: 2, why: 'SE(θ) = 1 / √I(θ) = 1 / 4 = 0.25.' },
+        { q: 'An item gives the most information:', opts: ['Near its thresholds, where students are split between categories', 'At very low θ', 'At very high θ', 'Equally everywhere'], ans: 0, why: 'Responses are least predictable, and therefore most informative, where students are split between neighbouring categories.' },
+        tf('Unlike the CTT standard error of measurement, the IRT standard error can differ from one student to another.', true, 'IRT gives a conditional standard error. CTT gives one SEM for the whole group.'),
+      ],
+      analyze: [
+        { type: 'numeric', key: 'se', fig: () => infoFig(), prompt: () => `At the cut (θ = ${cutTheta().toFixed(2)}), test information is <strong>${testInfo(fitOf('grm'), cutTheta()).toFixed(2)}</strong>. What is the standard error of θ there?`,
+          answer: () => 1 / Math.sqrt(testInfo(fitOf('grm'), cutTheta())), tol: 0.006, hint: 'SE = 1 / √information.', why: (v) => `SE = ${v.toFixed(3)}. A 95% band around a student at the cut spans about ±${(1.96 * v).toFixed(2)} on the θ scale.` },
+        { type: 'pick', fig: () => infoFig(), prompt: 'Where is the screener most precise?',
+          opts: ['Below θ = −1', 'Between θ = −1 and 0', 'Between θ = 0 and 1', 'Above θ = 1'], ans: () => { const pk = peakTheta(); return pk < -1 ? 0 : pk < 0 ? 1 : pk < 1 ? 2 : 3; },
+          why: () => `Information peaks at about θ = ${peakTheta().toFixed(1)}, close to the cut. The items’ thresholds cluster there, which is what a screener needs.` },
+        { type: 'numeric', key: 'relcut', prompt: () => `With θ scaled to variance 1, a local reliability is 1 − SE². Use SE = ${(1 / Math.sqrt(testInfo(fitOf('grm'), cutTheta()))).toFixed(3)} at the cut.`,
+          answer: () => 1 - 1 / testInfo(fitOf('grm'), cutTheta()), tol: 0.006, hint: 'Square the SE, then subtract it from 1.', why: (v) => `About ${f2(v)} near the cut. Precision drops at the extremes: At θ = 3, the SE is ${(1 / Math.sqrt(testInfo(fitOf('grm'), 3))).toFixed(2)}.` },
+      ],
+      judge: [
+        { who: 'kowalski', prompt: 'The board approved four new items. Where should they add the most?', key: 'newitems',
+          choices: [
+            { label: 'Write items with thresholds near the cut, so decisions about students close to it get even more precise.', pts: 2, react: ['kowalski', 'So we spend the money where the decisions are. Good.'], why: 'Information should be highest where decisions are made. That strengthens both the generalization and decision links.' },
+            { label: 'Spread them evenly across all anxiety levels.', pts: 1, react: ['rahman', 'Not wrong, but much of that information lands where no decisions are made.'], why: 'Even coverage helps general measurement, but a screener’s purpose is the referral decision.' },
+            { label: 'Write very easy items, so calm students get exact scores too.', pts: 0, react: ['harper', 'We don’t act on scores at the calm end, though.'], why: 'Precision at low θ doesn’t help the referral decision, which is what the screener is for.' },
+          ] },
+        { who: 'harper', prompt: 'Students above θ = 2.5 are measured less precisely. Should that worry us?', key: 'extreme',
+          choices: [
+            { label: 'Not for referrals: They are far above the cut and will be referred either way. Their follow-up conversation will tell us more.', pts: 2, react: ['harper', 'True. Those students usually come to us anyway.'], why: 'Precision matters relative to the decision. Wide bands far from the cut rarely change a decision.' },
+            { label: 'Yes. We should add severe items until everyone has the same precision.', pts: 1, react: ['rahman', 'That would lengthen the screener for little decision value.'], why: 'Equal precision everywhere is a goal for a general measure, not a screener with one cut.' },
+            { label: 'Yes. Leave those students out of the results.', pts: 0, react: ['harper', 'They’re the students who most need us.'], why: 'Excluding students because they are hard to measure precisely would harm the very students the screener is for.' },
+          ] },
+      ],
+      transfer: [
+        { q: 'A scholarship exam selects the top 5% of applicants. Where should its items be most informative?', opts: ['At the average applicant', 'Near the θ of the top 5% cut', 'At the lowest θ', 'Evenly everywhere'], ans: 1, why: 'For a single high cut, put the information where the decision is made.' },
+        { q: 'A depression inventory has a test information peak at θ = −1, but clinics use it to find severe cases (θ ≈ 2). What is the risk?', opts: ['Severe cases are measured imprecisely, so referral decisions are noisy', 'None', 'Reliability will be too high', 'The items are too hard'], ans: 0, why: 'A mismatch between where a test is precise and where decisions are made weakens the decision inference.' },
+        { q: 'A classroom test reports one SEM of 3 points for all students. With IRT, a student with a very high score will usually have:', opts: ['The same SE as everyone', 'A larger SE, because few items are hard enough for them', 'A smaller SE', 'No SE'], ans: 1, why: 'At the extremes, fewer items are informative, so the conditional SE grows.' },
+      ],
+      cards: () => {
+        const se = 1 / Math.sqrt(testInfo(fitOf('grm'), cutTheta()));
+        return [
+          { inf: 'generalization', source: 'Internal structure', text: `Precision at the cut: SE = ${se.toFixed(2)} (local reliability ${f2(1 - se * se)})`, strong: se < 0.32 },
+          { inf: 'decision', source: 'Consequences', text: S.choices.newitems === 0 ? 'New items targeted at the referral cut' : 'New items not targeted where referral decisions are made', strong: S.choices.newitems === 0 },
+        ];
+      },
+    },
+    {
+      n: 7, title: 'Back to the drawing board', lecture: 7, scene: 'library',
+      showMe: null,
+      intro: [
+        ['harper', 'We ran think-aloud interviews in our library last week. Twelve students read each item out loud and said what they were thinking as they answered. With their parents’ consent, of course.'],
+        ['harper', () => `Numbers tell us that an item misbehaves. Students tell us why. Let’s code what they said, ${you()}, and check the blueprint before I start rewriting.`],
+      ],
+      know: [
+        { q: 'In a think-aloud interview, the student:', opts: ['Explains the right answer to the interviewer', 'Says aloud what they are thinking while answering each item', 'Takes the test twice', 'Rates the items for difficulty'], ans: 1, why: 'Think-alouds capture how students read, interpret and answer items, which is response-process evidence.' },
+        { q: 'A test blueprint (table of specifications) mainly supports:', opts: ['Reliability', 'Content coverage of the construct', 'The cut score', 'Model fit'], ans: 1, why: 'The blueprint sets how many items each part of the construct gets, so the scores represent the whole construct.' },
+        { q: 'Which is <strong>not</strong> a good item-writing practice for a rating-scale item?', opts: ['One idea per item', 'Words that Grade 7 students know', 'Double negatives, such as “I don’t feel unsafe”', 'A clear time frame'], ans: 2, why: 'Double negatives make students work out the meaning, which adds error and construct-irrelevant variance.' },
+        tf('If an item has good statistics, it doesn’t need a think-aloud check.', false, 'Good statistics can hide a shared misreading. An item can correlate with the total for the wrong reason, as a think-aloud may show.'),
+      ],
+      analyze: [
+        { type: 'classify', prompt: 'Code each think-aloud note. Did the student read the item as intended?', levels: ['As intended', 'Different meaning', 'Unclear word'],
+          rows: [
+            ['Q1 “I worry about things at school”: <span class=\"vq-quote\">“Like if my friends are mad at me, or the math test on Friday. So, Often.”</span>', 0],
+            ['Q10 “I get headaches at school”: <span class=\"vq-quote\">“I get headaches when I forget my glasses or skip lunch. Often, I guess.”</span>', 1],
+            ['Q17 “I can calm myself down when I’m upset”: <span class=\"vq-quote\">“Upset like angry? When my brother takes my stuff I just yell.”</span>', 1],
+            ['Q8 “I feel shaky or tense”: <span class=\"vq-quote\">“What does tense mean? Like past tense in English?”</span>', 2],
+            ['Q13 “I avoid places with a lot of people”: <span class=\"vq-quote\">“I don’t go to the mall because it’s loud and people push me. Sometimes.”</span>', 0],
+            ['Q11 “I avoid speaking up in class”: <span class=\"vq-quote\">“At home we learn not to interrupt the teacher. I talk when she asks me. I’m not scared.”</span>', 1],
+          ],
+          why: 'Q10 picks up headaches from other causes, Q17 is read as anger and Q11 picks up a cultural norm rather than fear. Q8 has a word that some Grade 7 students don’t know. Q1 and Q13 work as intended.' },
+        { type: 'numeric', key: 'blueprint', fig: () => blueprintFig(), prompt: 'The blueprint calls for <strong>5 items in each area</strong>. Counting the items still scored after your Level 3 decisions, how many new items are needed to bring every area back to 5?',
+          answer: () => AREAS.reduce((s, _, a) => s + Math.max(0, 5 - areaCount(a)), 0), tol: 0.01, hint: 'For each area, take 5 minus the number of kept items, if that is positive. Then add them up.', why: (v) => `${v} new ${v === 1 ? 'item is' : 'items are'} needed. ${v ? 'Without them, the total gives some areas less weight than the blueprint intends.' : 'You kept every item, so no area is short, though the off-construct or duplicate items still count toward their area.'}` },
+      ],
+      judge: [
+        { who: 'harper', prompt: 'Q10, “I get headaches at school”: How should we fix it?', key: 'q10',
+          choices: [
+            { label: 'Rewrite it as “I get headaches when I’m worried or nervous”, and check it with a new round of think-alouds.', pts: 2, react: ['harper', 'That keeps the body-signs idea and ties it to anxiety.'], why: 'The rewrite removes the construct-irrelevant causes. New wording needs new response-process evidence before it is scored.' },
+            { label: 'Drop it.', pts: 1, react: ['rahman', 'That leaves Body signs one item short of the blueprint.'], why: 'Dropping fixes the misreading but weakens content coverage.' },
+            { label: 'Keep it: Its item-rest r is acceptable.', pts: 0, react: ['harper', 'Acceptable, but now we know students are answering about lunch and glasses.'], why: 'An item can pass statistical checks and still measure the wrong thing for some students.' },
+          ] },
+        { who: 'harper', prompt: 'Q11, “I avoid speaking up in class”: Some students stay quiet because of family norms, not fear.', key: 'q11',
+          choices: [
+            { label: 'Rewrite it to name the fear: “I stay quiet in class because I’m afraid of saying something wrong.”', pts: 2, react: ['harper', 'Yes. Quiet for respect isn’t the same as quiet from fear.'], why: 'The item should target the anxiety, not a behaviour with several causes. This also matters for fairness across cultures, which Level 8 will test.' },
+            { label: 'Keep it: Quiet students need support anyway.', pts: 0, react: ['rahman', 'Maybe, but the screener measures anxiety. A respectful student shouldn’t score as anxious.'], why: 'Construct-irrelevant variance tied to culture can bias scores for whole groups.' },
+            { label: 'Drop it and say nothing.', pts: 1, react: ['harper', 'We’d lose our only item about classroom avoidance.'], why: 'Dropping avoids the bias but narrows the content.' },
+          ] },
+        { who: 'rahman', prompt: 'When can the rewritten items count toward students’ scores?', key: 'newpilot',
+          choices: [
+            { label: 'After think-alouds with new students and a small field test show they work.', pts: 2, react: ['rahman', 'Right. New wording is a new item, and it needs its own evidence.'], why: 'Rewritten items are untested. Score them only after response-process and statistical evidence.' },
+            { label: 'Right away: The wording is clearly better.', pts: 0, react: ['rahman', 'Clearer to us. We need to know it’s clearer to Grade 7 students.'], why: 'Adult judgement of wording is not response-process evidence.' },
+          ] },
+      ],
+      transfer: [
+        { q: 'A math word problem uses the word “quarterly”. In think-alouds, students who are new to English stop at that word. What does this threaten?', opts: ['Nothing', 'The item measures English vocabulary as well as math (construct-irrelevant variance)', 'Reliability only', 'The cut score'], ans: 1, why: 'If language knowledge affects the answer, scores mean different things for different students.' },
+        { q: 'A university admissions test blueprint gives 40% to algebra, but the actual form has 60% algebra. What kind of evidence is weakened?', opts: ['Content', 'Response processes', 'Relations to other variables', 'Reliability'], ans: 0, why: 'The form no longer matches the planned content, so scores overweight algebra.' },
+        { q: 'A clinic’s anxiety items were tested with adults only. Before using them with teenagers, the best first step is:', opts: ['Think-aloud interviews with teenagers', 'Increase the font size', 'Use the adult norms', 'Remove the reverse-keyed items'], ans: 0, why: 'A new population may read items differently. Think-alouds are the quickest way to find out.' },
+      ],
+      cards: () => [
+        { inf: 'extrapolation', source: 'Response processes', text: S.choices.q10 === 0 && S.choices.q11 === 0 ? (S.choices.newpilot === 0 ? 'Think-alouds: Misread items rewritten, and retested before scoring' : 'Think-alouds: Misread items rewritten but scored before retesting') : 'Think-alouds found misreadings that were not fully fixed', strong: S.choices.q10 === 0 && S.choices.q11 === 0 && S.choices.newpilot === 0 },
+        { inf: 'extrapolation', source: 'Test content', text: (() => { const need = AREAS.reduce((s, _, a) => s + Math.max(0, 5 - areaCount(a)), 0); return need ? `Blueprint: ${need} new ${need === 1 ? 'item' : 'items'} still needed to cover all four areas evenly` : 'Blueprint: All four areas have five items'; })(), strong: AREAS.every((_, a) => areaCount(a) >= 5) },
+      ],
+    },
   ];
   const LATER = [
-    [4, 'Choosing a model', 4], [5, 'Reading the curves', 5], [6, 'Where the test is precise', 6], [7, 'Back to the drawing board', 7],
     [8, 'Fair for everyone', 8], [9, 'Going adaptive', 9], [10, 'Drawing the line', 10], ['H', 'The hearing', 'All'],
   ];
+
+  // ===================================================================
+  // 4b. IRT results and figures for Levels 4 to 7
+  // ===================================================================
+  const fitCache = {};
+  const ALL = Array(J).fill(true);
+  const FULLREV = SENT_REVERSE.map((r, j) => r || j === 17);
+  const fkey = (m, rev, kept) => m + rev.map(Number).join('') + kept.map(Number).join('');
+  const fitOf = (m, rev = S.screen.rev, kept = S.screen.kept) => { const k = fkey(m, rev, kept); return fitCache[k] || (fitCache[k] = fitIRT(m, rev, kept)); };
+  const hasFit = ([m, rev = S.screen.rev, kept = S.screen.kept]) => !!fitCache[fkey(m, rev, kept)];
+  const parsOf = (j) => { const f = fitOf('grm'); return f.pars[f.idx.indexOf(j)]; };
+  // the provisional raw cut, placed on the theta scale with the 20-item calibration
+  const cutTheta = () => thetaAt(fitOf('grm', FULLREV, ALL), CUT);
+  const peakTheta = () => { const f = fitOf('grm'); let best = -3, bi = 0; for (let t = -3; t <= 3.001; t += 0.05) { const i = testInfo(f, t); if (i > bi) { bi = i; best = t; } } return best; };
+  const areaCount = (a) => ITEMS.filter((it, j) => it[1] === a && S.screen.kept[j]).length;
+
+  const narrow = () => host && host.clientWidth < 520;
+  const CAT_COL = ['#9bcfc1', '#5fae9d', '#2f8a7e', '#1f6470', '#173d5c'];
+  const INK = '#1b2a3a', MUTED = '#5b6b7b', GRID = '#e6ebf0';
+  // a small line chart: x from xlo to xhi, y from ylo to yhi
+  function lineChart({ w = narrow() ? 380 : 560, h = 230, x: [x0, x1], y: [y0, y1], xt, yt, xlab, ylab, lines, vline, labels = [] }) {
+    const L0 = 46, R0 = 14, T0 = 12, B0 = 38, pw = w - L0 - R0, ph = h - T0 - B0;
+    const X = (v) => L0 + ((v - x0) / (x1 - x0)) * pw, Y = (v) => T0 + ph - ((v - y0) / (y1 - y0)) * ph;
+    let s = `<svg class="vq-svg" viewBox="0 0 ${w} ${h}" role="img">`;
+    yt.forEach((v) => { s += `<line x1="${L0}" x2="${w - R0}" y1="${Y(v)}" y2="${Y(v)}" stroke="${GRID}"/><text x="${L0 - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${MUTED}">${v}</text>`; });
+    xt.forEach((v) => { s += `<text x="${X(v)}" y="${h - B0 + 16}" text-anchor="middle" font-size="11" fill="${MUTED}">${v}</text>`; });
+    s += `<text x="${L0 + pw / 2}" y="${h - 4}" text-anchor="middle" font-size="12" fill="${INK}">${xlab}</text><text x="12" y="${T0 + ph / 2}" text-anchor="middle" font-size="12" fill="${INK}" transform="rotate(-90 12 ${T0 + ph / 2})">${ylab}</text>`;
+    if (vline) s += `<line x1="${X(vline.v)}" x2="${X(vline.v)}" y1="${T0}" y2="${T0 + ph}" stroke="#c0302b" stroke-dasharray="4 3" stroke-width="1.5"/><text x="${X(vline.v) + 5}" y="${T0 + 12}" font-size="11" fill="#c0302b">${vline.label}</text>`;
+    lines.forEach((ln) => { s += `<polyline fill="none" stroke="${ln.color}" stroke-width="2" points="${ln.pts.map(([a, b]) => `${X(a).toFixed(1)},${Y(Math.min(Math.max(b, y0), y1)).toFixed(1)}`).join(' ')}"/>`; });
+    labels.forEach((lb) => { s += `<text x="${X(lb.x)}" y="${Y(lb.y) - 6}" text-anchor="middle" font-size="11" font-weight="600" fill="${INK}">${lb.text}</text>`; });
+    return s + '</svg>';
+  }
+  const grid = (lo, hi, step) => { const a = []; for (let t = lo; t <= hi + 1e-9; t += step) a.push(+t.toFixed(3)); return a; };
+
+  function screeFig() {
+    const e = eigen(S.screen.rev, S.screen.kept).slice(0, 8), w = narrow() ? 380 : 560, h = 200, L0 = 46, B0 = 34, T0 = 10, ph = h - B0 - T0, bw = (w - L0 - 20) / 8;
+    const top = Math.ceil(e[0]), Y = (v) => T0 + ph - (v / top) * ph;
+    let s = `<svg class="vq-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Eigenvalues">`;
+    for (let v = 0; v <= top; v += 2) s += `<line x1="${L0}" x2="${w - 14}" y1="${Y(v)}" y2="${Y(v)}" stroke="${GRID}"/><text x="${L0 - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${MUTED}">${v}</text>`;
+    e.forEach((v, i) => { const x = L0 + i * bw + 6; s += `<rect x="${x}" y="${Y(v)}" width="${bw - 12}" height="${Y(0) - Y(v)}" rx="3" fill="${i ? '#8cb8d8' : '#1c5cab'}"/><text x="${x + (bw - 12) / 2}" y="${Y(v) - 5}" text-anchor="middle" font-size="11" fill="${INK}">${f2(v)}</text><text x="${x + (bw - 12) / 2}" y="${h - B0 + 15}" text-anchor="middle" font-size="11" fill="${MUTED}">${i + 1}</text>`; });
+    s += `<line x1="${L0}" x2="${w - 14}" y1="${Y(1)}" y2="${Y(1)}" stroke="#c0302b" stroke-dasharray="4 3"/><line x1="${w - 130}" x2="${w - 108}" y1="${T0 + 6}" y2="${T0 + 6}" stroke="#c0302b" stroke-dasharray="4 3"/><text x="${w - 104}" y="${T0 + 10}" font-size="11" fill="#c0302b">Eigenvalue = 1</text>`;
+    s += `<text x="${L0 + (w - L0) / 2}" y="${h - 3}" text-anchor="middle" font-size="12" fill="${INK}">Component</text></svg>`;
+    return `<div class="vq-fig">${s}</div>`;
+  }
+  function q3Fig() {
+    const rows = q3(fitOf('grm')).slice(0, 5);
+    return `<div class="vq-fig"><table class="vq-mini"><thead><tr><th>Item pair</th><th>Residual correlation (Q3)</th></tr></thead><tbody>${rows.map(([a, b, r]) => `<tr><td>Q${a + 1} and Q${b + 1}</td><td class="${r > 0.2 ? 'low' : ''}">${f2(r)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  function fitTable() {
+    const ms = [['pcm', 'Partial credit (PCM)'], ['gpcm', 'Generalized partial credit (GPCM)'], ['grm', 'Graded response (GRM)']].map(([m, name]) => ({ name, f: fitOf(m) }));
+    const best = Math.min(...ms.map((x) => x.f.bic));
+    return `<div class="vq-fig vq-table"><table class="vq-mini"><thead><tr><th>Model</th><th>Parameters</th><th>−2 log L</th><th>AIC</th><th>BIC</th></tr></thead><tbody>${ms.map(({ name, f }) => `<tr${f.bic === best ? ' class="best"' : ''}><td>${name}</td><td>${f.npar}</td><td>${Math.round(-2 * f.ll).toLocaleString()}</td><td>${Math.round(f.aic).toLocaleString()}</td><td>${Math.round(f.bic).toLocaleString()}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  function curvesFig() {
+    const f = fitOf('grm'); if (local.citem == null || !f.idx.includes(local.citem)) local.citem = 11;
+    const j = local.citem, p = parsOf(j), ts = grid(-3, 3, 0.05);
+    const lines = SCALE.map((_, k) => ({ color: CAT_COL[k], pts: ts.map((t) => [t, catProbs('grm', p, t)[k]]) }));
+    const labels = SCALE.map((name, k) => { let bt = -3, bp = -1; ts.forEach((t) => { const v = catProbs('grm', p, t)[k]; if (v > bp) { bp = v; bt = t; } }); return { x: Math.min(Math.max(bt, -2.5), narrow() ? 2.2 : 2.5), y: bp, text: name }; });
+    const sel = `<label class="vq-sel">Item <select id="vq-citem">${f.idx.map((jj) => `<option value="${jj}"${jj === j ? ' selected' : ''}>Q${jj + 1} ${esc(ITEMS[jj][0])}</option>`).join('')}</select></label>`;
+    return `<div class="vq-fig">${sel}${lineChart({ x: [-3, 3], y: [0, 1], xt: [-3, -2, -1, 0, 1, 2, 3], yt: [0, 0.25, 0.5, 0.75, 1], xlab: 'Anxiety (θ)', ylab: 'Probability', lines, labels })}<p class="vq-cap">GRM estimates for Q${j + 1}: a = ${f2(p.a)}, b = ${p.b.map(f2).join(', ')}</p></div>`;
+  }
+  function countsFig(j) {
+    const c = [0, 0, 0, 0, 0]; for (let i = 0; i < N; i++) c[keyed(S.screen.rev, j, i)]++;
+    const mx = Math.max(...c);
+    return `<div class="vq-fig"><div class="vq-bars">${c.map((v, k) => `<div class="vq-bar"><span>${SCALE[k]}</span><i style="width:${(v / mx) * 100}%;background:${CAT_COL[k]}"></i><b>${v} (${Math.round((100 * v) / N)}%)</b></div>`).join('')}</div><p class="vq-cap">Q${j + 1} (“${esc(ITEMS[j][0].replace(/\.$/, ''))}”): Answers from 1,200 students.</p></div>`;
+  }
+  function infoFig() {
+    const f = fitOf('grm'), ts = grid(-3, 3, 0.05), ct = cutTheta(), top = Math.ceil(Math.max(...ts.map((t) => testInfo(f, t))) / 5) * 5;
+    const a = lineChart({ w: 360, h: 220, x: [-3, 3], y: [0, top], xt: [-3, -2, -1, 0, 1, 2, 3], yt: grid(0, top, 5), xlab: 'Anxiety (θ)', ylab: 'Information', lines: [{ color: '#1c5cab', pts: ts.map((t) => [t, testInfo(f, t)]) }], vline: { v: ct, label: 'Cut' } });
+    const b = lineChart({ w: 360, h: 220, x: [-3, 3], y: [0, 0.8], xt: [-3, -2, -1, 0, 1, 2, 3], yt: [0, 0.2, 0.4, 0.6, 0.8], xlab: 'Anxiety (θ)', ylab: 'Standard error', lines: [{ color: '#1f6470', pts: ts.map((t) => [t, 1 / Math.sqrt(testInfo(f, t))]) }], vline: { v: ct, label: 'Cut' } });
+    return `<div class="vq-fig vq-two"><div><p class="vq-cap">Test information</p>${a}</div><div><p class="vq-cap">Standard error of θ</p>${b}</div></div>`;
+  }
+  function blueprintFig() {
+    return `<div class="vq-fig"><table class="vq-mini"><thead><tr><th>Area</th><th>Blueprint</th><th>Scored now</th></tr></thead><tbody>${AREAS.map((name, a) => { const n = areaCount(a); return `<tr><td>${name}</td><td>5</td><td class="${n < 5 ? 'low' : ''}">${n}</td></tr>`; }).join('')}</tbody></table></div>`;
+  }
 
   // ===================================================================
   // 5. Rendering helpers
@@ -344,15 +771,20 @@
     return `<div class="vq-top"><button class="vq-back" id="vq-home">← All levels</button><div class="vq-steps">${steps}</div></div>` + banner(def.scene, `Level ${def.n} · Lecture ${def.lecture}${layer ? ' · ' + layer : ''}`, def.title);
   }
 
-  function levelScreen() {
+  function levelScreen(keepScroll) {
     const def = LEVELS[view.level - 1], s = lv(def.n);
+    if (def.needs && !def.needs().every(hasFit)) {
+      host.innerHTML = levelHead(def, '') + '<div class="vq-layer"><div class="vq-q vq-wait">Fitting the IRT models to 1,200 students. This takes a moment…</div></div>';
+      setTimeout(() => { def.needs().forEach(([m, rev, kept]) => fitOf(m, rev, kept)); levelScreen(keepScroll); }, 30);
+      return;
+    }
     if (s.stage === 'intro') {
       host.innerHTML = levelHead(def, '') + def.intro.map(([who, t]) => say(who, typeof t === 'function' ? t() : t)).join('') + `<div class="vq-next"><button class="btn btn-primary" id="vq-go">Begin: Know</button></div>`;
     } else if (s.stage === 'know' || s.stage === 'transfer') quizScreen(def, s.stage);
     else if (s.stage === 'analyze') analyzeScreen(def);
     else if (s.stage === 'judge') judgeScreen(def);
     else if (s.stage === 'summary') summaryScreen(def);
-    host.scrollIntoView({ block: 'start' });
+    if (!keepScroll) host.scrollIntoView({ block: 'start' });
   }
 
   function quizScreen(def, layer) {
@@ -373,17 +805,20 @@
   function analyzeScreen(def) {
     const s = lv(def.n), task = def.analyze[s.i];
     if (task.type === 'clinic') return clinicScreen(def);
-    let h = levelHead(def, 'Analyze') + `<div class="vq-layer"><div class="vq-layer-h"><strong>Analyze</strong> · Task ${s.i + 1} of ${def.analyze.length}<span>Work with the pilot data. You can try again if you’re off.</span></div>`;
+    const showMe = def.showMe ? ` <a href="${def.showMe[0]}" target="_blank" rel="noopener">Show me: Open ${def.showMe[1]}</a>` : '';
+    let h = levelHead(def, 'Analyze') + `<div class="vq-layer"><div class="vq-layer-h"><strong>Analyze</strong> · Task ${s.i + 1} of ${def.analyze.length}<span>Work with the pilot data. You can try again if you’re off.${showMe}</span></div>`;
     const prompt = typeof task.prompt === 'function' ? task.prompt() : task.prompt;
+    if (task.fig) h += task.fig();
     if (task.type === 'numeric') {
       const done = local.done;
       h += `<div class="vq-q">${prompt}</div><div class="vq-calc"><input id="vq-num" inputmode="decimal" size="8" ${done ? `value="${local.val}" disabled` : ''}> <button class="btn btn-outline-primary btn-sm" id="vq-check"${done ? ' disabled' : ''}>Check</button> <span class="vq-msg">${local.msg || ''}</span></div>`;
       if (done) h += `<div class="vq-why ok"><strong>${local.tries === 1 ? 'Right first time.' : 'Got it.'}</strong> ${task.why(task.answer())}</div>` + nextA(def);
     } else if (task.type === 'pick') {
+      const opts = val(task.opts), ans = val(task.ans);
       h += `<div class="vq-q">${prompt}</div><div class="vq-opts">`;
-      task.opts.forEach((o, k) => { const cls = local.pick == null ? '' : k === task.ans ? ' right' : k === local.pick ? ' wrong' : ' dim'; h += `<button class="vq-opt${cls}" data-apick="${k}"${local.pick != null ? ' disabled' : ''}><span>${L[k]}</span>${o}</button>`; });
+      opts.forEach((o, k) => { const cls = local.pick == null ? '' : k === ans ? ' right' : k === local.pick ? ' wrong' : ' dim'; h += `<button class="vq-opt${cls}" data-apick="${k}"${local.pick != null ? ' disabled' : ''}><span>${L[k]}</span>${o}</button>`; });
       h += '</div>';
-      if (local.pick != null) h += `<div class="vq-why ${local.pick === task.ans ? 'ok' : 'no'}"><strong>${local.pick === task.ans ? 'Correct.' : 'Not quite.'}</strong> ${task.why}</div>` + nextA(def);
+      if (local.pick != null) h += `<div class="vq-why ${local.pick === ans ? 'ok' : 'no'}"><strong>${local.pick === ans ? 'Correct.' : 'Not quite.'}</strong> ${val(task.why)}</div>` + nextA(def);
     } else if (task.type === 'classify') {
       local.sel = local.sel || {};
       h += `<div class="vq-q">${prompt}</div><div class="vq-classify">`;
@@ -393,10 +828,12 @@
       });
       h += '</div>';
       if (!local.done) h += `<div class="vq-next"><button class="btn btn-primary" id="vq-classify">Check my answers</button></div>`;
-      else h += `<div class="vq-why ${local.score === task.rows.length ? 'ok' : 'no'}"><strong>${local.score} of ${task.rows.length} right.</strong> ${task.why}</div>` + nextA(def);
+      else h += `<div class="vq-why ${local.score === task.rows.length ? 'ok' : 'no'}"><strong>${local.score} of ${task.rows.length} right.</strong> ${val(task.why)}</div>` + nextA(def);
     }
     host.innerHTML = h + '</div>';
   }
+  const fmtA = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2));
+  const val = (x) => (typeof x === 'function' ? x() : x);
   const nextA = (def) => `<div class="vq-next"><button class="btn btn-primary" id="vq-anext">${lv(def.n).i + 1 < def.analyze.length ? 'Next task' : 'On to Judge'}</button></div>`;
 
   // Level 3's item clinic: three finds in a live item table.
@@ -507,12 +944,12 @@
     if (b.id === 'vq-skip') { s.transfer = []; local = {}; finishLevel(def); levelScreen(); return; }
     // analyze
     const task = def.analyze[s.i];
-    if (b.dataset.apick != null && local.pick == null) { local.pick = +b.dataset.apick; s.analyze[s.i] = local.pick === task.ans ? 1 : 0; save(); levelScreen(); return; }
+    if (b.dataset.apick != null && local.pick == null) { local.pick = +b.dataset.apick; s.analyze[s.i] = local.pick === val(task.ans) ? 1 : 0; save(); levelScreen(); return; }
     if (b.id === 'vq-check') {
       const v = parseFloat(host.querySelector('#vq-num').value); local.tries = (local.tries || 0) + 1;
       if (!isNaN(v) && Math.abs(v - task.answer()) <= task.tol) { local.done = true; local.val = v; local.msg = '✓'; s.analyze[s.i] = local.tries === 1 ? 1 : 0.5; save(); }
-      else local.msg = isNaN(v) ? 'Enter a number.' : local.tries >= 3 ? `The answer is ${task.answer().toFixed(2)}. ${task.hint}` : 'Not quite. ' + task.hint;
-      if (!local.done && local.tries >= 3 && !isNaN(v)) { local.done = true; local.val = task.answer().toFixed(2); s.analyze[s.i] = 0; save(); }
+      else local.msg = isNaN(v) ? 'Enter a number.' : local.tries >= 3 ? `The answer is ${fmtA(task.answer())}. ${task.hint}` : 'Not quite. ' + task.hint;
+      if (!local.done && local.tries >= 3 && !isNaN(v)) { local.done = true; local.val = fmtA(task.answer()); s.analyze[s.i] = 0; save(); }
       levelScreen(); return;
     }
     if (b.id === 'vq-classify') {
@@ -542,6 +979,9 @@
       save(); levelScreen(); return;
     }
     if (b.id === 'vq-jnext') { local = {}; if (s.i + 1 < def.judge.length) { s.i++; save(); levelScreen(); } else advance(def); }
+  });
+  host.addEventListener('change', (e) => {
+    if (e.target.id === 'vq-citem') { local.citem = +e.target.value; levelScreen(true); }
   });
   host.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.id === 'vq-num') host.querySelector('#vq-check').click();

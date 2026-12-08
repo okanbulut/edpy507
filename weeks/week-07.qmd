@@ -29,6 +29,8 @@ title: "7. Item and Test Development"
 
 This week's lecture is pre-recorded. Review the example AI-generated items posted on Canvas and flag each problem you find, using the item-writing guidelines. Then try the [build a test explorable](../labs/explore.qmd#build) to see how the items you choose shape a form.
 
+After this lecture, play [Level 7 of Prove It](../labs/prove-it.qmd), the course-long game about building a validity argument.
+
 ::: {.callout-tip}
 ## Try this
 Take one item you flagged and rewrite it so it meets the guidelines. Note which flaws a field test would catch and which only a human review would catch.

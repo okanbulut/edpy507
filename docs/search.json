@@ -116,7 +116,7 @@
     "href": "weeks/week-06.html#lab",
     "title": "6. Scaling Using IRT; Item Analysis, Part II",
     "section": "Lab",
-    "text": "Lab\nFinish the IRT lab (scores and reliability). In the workbench, open the Scores tab, and try the Response times tab with the simulated example. Then try the item curves and build a test explorables in your browser.\nIn class, we review the IRT basics in groups with the IRT Review Board game.\n\n\n\n\n\n\nTipTry this\n\n\n\nFor the SAPA test, where on the ability scale is the standard error smallest? Who would this test serve best, and who least?"
+    "text": "Lab\nFinish the IRT lab (scores and reliability). In the workbench, open the Scores tab, and try the Response times tab with the simulated example. Then try the item curves and build a test explorables in your browser.\nAfter this lecture, play Level 6 of Prove It, the course-long game about building a validity argument.\nIn class, we review the IRT basics in groups with the IRT Review Board game.\n\n\n\n\n\n\nTipTry this\n\n\n\nFor the SAPA test, where on the ability scale is the standard error smallest? Who would this test serve best, and who least?"
   },
   {
     "objectID": "weeks/week-06.html#item-detective",
@@ -165,7 +165,7 @@
     "href": "weeks/week-04.html#lab",
     "title": "4. Item Response Theory",
     "section": "Lab",
-    "text": "Lab\nOpen the workbench with launch_workbench(), load the SAPA ability items, and let mirtverse compare the Rasch, 2PL and 3PL models in the Model tab. Then try the item curves and information explorable in your browser.\n\n\n\n\n\n\nTipTry this\n\n\n\nCompare the 2PL difficulty of each SAPA item with its CTT p-value from Week 3. Do the two rank the items the same way?"
+    "text": "Lab\nOpen the workbench with launch_workbench(), load the SAPA ability items, and let mirtverse compare the Rasch, 2PL and 3PL models in the Model tab. Then try the item curves and information explorable in your browser.\nAfter this lecture, play Level 4 of Prove It, the course-long game about building a validity argument.\n\n\n\n\n\n\nTipTry this\n\n\n\nCompare the 2PL difficulty of each SAPA item with its CTT p-value from Week 3. Do the two rank the items the same way?"
   },
   {
     "objectID": "weeks/week-04.html#item-detective",
@@ -368,7 +368,7 @@
     "href": "labs/index.html#more-ways-to-learn",
     "title": "Labs",
     "section": "More ways to learn",
-    "text": "More ways to learn\n\nExplorables: Eleven interactive figures that run in your browser, grouped into classical test theory and item response theory.\nCapitals Quest: A game that is also an adaptive test. Name world capitals, then see how the test chose each question.\nProve It: A game for the whole course. Build the validity argument for a school anxiety screener, one level per lecture.\nThe Test Doctor: A story game about classical test theory. Fix a flawed school screener case by case while alpha and the SEM change live.\nIRT Review Board: A team quiz game we play in class to review the IRT basics.\nBuild a test together: An ungraded class project, one step per week, from a construct to a cut score.\nSimulate responses: Make up responses to your own items, with realistic problems to find.\nItem detective: Lectures 2 to 6 and 8 each have a case with a planted problem in a course dataset. Find it, then open the reveal."
+    "text": "More ways to learn\n\nExplorables: Eleven interactive figures that run in your browser, grouped into classical test theory and item response theory.\nThe Test Doctor: A story game about classical test theory. Fix a flawed school screener case by case while alpha and the SEM change live.\nIRT Review Board: A team quiz game we play in class to review the IRT basics.\nCapitals Quest: A game that is also an adaptive test. Name world capitals, then see how the test chose each question.\nProve It: A game for the whole course. Build the validity argument for a school anxiety screener, one level per lecture.\nBuild a test together: An ungraded class project, one step per week, from a construct to a cut score.\nSimulate responses: Make up responses to your own items, with realistic problems to find.\nItem detective: Lectures 2 to 6 and 8 each have a case with a planted problem in a course dataset. Find it, then open the reveal."
   },
   {
     "objectID": "labs/ctt.html",
@@ -669,7 +669,7 @@
     "href": "labs/prove-it.html",
     "title": "Prove It",
     "section": "",
-    "text": "Play one level after each lecture, on your own. Each level takes 15 to 20 minutes. Levels open in order, and your progress is saved in this browser, so you can stop and come back. Nothing is graded and nothing is sent anywhere.\n\n\n\n\n\n\n\n\n\nNoteHow the game works\n\n\n\n\n\nEach level has four layers:\n\nKnow: Quick checks on the ideas from the lecture.\nAnalyze: Work with the screener’s pilot data: Compute, read output and find problems.\nJudge: Decisions with trade-offs, raised by the people on the project. There is rarely one perfect answer.\nTransfer: The same ideas in other settings, such as a licensure exam or a classroom quiz. You can skip it, but it counts toward the level’s top score.\n\nYour decisions add evidence cards to a validity argument with four links: Scoring, generalization, extrapolation and decision (Kane’s interpretation and use argument). Each card also names its source of evidence from the Standards. Weak decisions leave open rebuttals, and they come back later in the game. At the end of the term, a review panel questions the weakest links in your argument.\nLevels 1 to 3 are open now. The other levels and the final hearing are added as the course goes on.\n\n\n\n\n\n\n\n\n\nNoteWhat’s real and what’s made up\n\n\n\n\n\nThe measurement centre, the school division, the people and the 1,200 students are invented, and the photos are computer-generated. The answers were simulated with a graded response model so that the pilot has a few planted problems. Every statistic in the game (alpha, the SEM, item-rest correlations, alpha if deleted and Spearman–Brown) is computed from those answers as you play."
+    "text": "Play one level after each lecture, on your own. Each level takes 15 to 20 minutes. Levels open in order, and your progress is saved in this browser, so you can stop and come back. Nothing is graded and nothing is sent anywhere.\n\n\n\n\n\n\n\n\n\nNoteHow the game works\n\n\n\n\n\nEach level has four layers:\n\nKnow: Quick checks on the ideas from the lecture.\nAnalyze: Work with the screener’s pilot data: Compute, read output and find problems.\nJudge: Decisions with trade-offs, raised by the people on the project. There is rarely one perfect answer.\nTransfer: The same ideas in other settings, such as a licensure exam or a classroom quiz. You can skip it, but it counts toward the level’s top score.\n\nYour decisions add evidence cards to a validity argument with four links: Scoring, generalization, extrapolation and decision (Kane’s interpretation and use argument). Each card also names its source of evidence from the Standards. Weak decisions leave open rebuttals, and they come back later in the game. At the end of the term, a review panel questions the weakest links in your argument.\nLevels 1 to 7 are ready. Levels 8 to 10 and the final hearing are added as the course goes on.\n\n\n\n\n\n\n\n\n\nNoteWhat’s real and what’s made up\n\n\n\n\n\nThe measurement centre, the school division, the people and the 1,200 students are invented, and the photos are computer-generated. The answers were simulated with a graded response model so that the pilot has a few planted problems. Every statistic in the game is computed from those answers as you play: Alpha, the SEM, item-rest correlations, alpha if deleted and Spearman–Brown, and from Level 4 on, the IRT models themselves (PCM, GPCM and GRM, fitted by marginal maximum likelihood in your browser), with eigenvalues, residual correlations, category curves and test information."
   },
   {
     "objectID": "labs/simulate.html",
@@ -851,7 +851,7 @@
     "href": "weeks/week-05.html#lab",
     "title": "5. Scaling Using IRT; Item Analysis, Part I",
     "section": "Lab",
-    "text": "Lab\nWork through sections 1 to 4 of the IRT lab. In the workbench, open the item health cards and read interpret() for your model. Then try the partial credit model and graded response model explorables in your browser.\n\n\n\n\n\n\nTipTry this\n\n\n\nFind the SAPA item with the worst fit. Look at its item characteristic curve against the observed proportions. What does the misfit look like?"
+    "text": "Lab\nWork through sections 1 to 4 of the IRT lab. In the workbench, open the item health cards and read interpret() for your model. Then try the partial credit model and graded response model explorables in your browser.\nAfter this lecture, play Level 5 of Prove It, the course-long game about building a validity argument.\n\n\n\n\n\n\nTipTry this\n\n\n\nFind the SAPA item with the worst fit. Look at its item characteristic curve against the observed proportions. What does the misfit look like?"
   },
   {
     "objectID": "weeks/week-05.html#item-detective",
@@ -900,7 +900,7 @@
     "href": "weeks/week-07.html#lab",
     "title": "7. Item and Test Development",
     "section": "Lab",
-    "text": "Lab\nThis week’s lecture is pre-recorded. Review the example AI-generated items posted on Canvas and flag each problem you find, using the item-writing guidelines. Then try the build a test explorable to see how the items you choose shape a form.\n\n\n\n\n\n\nTipTry this\n\n\n\nTake one item you flagged and rewrite it so it meets the guidelines. Note which flaws a field test would catch and which only a human review would catch.\n\n\n\nBuild a test together, step 7: Review and revise. See the class project for what to do this week."
+    "text": "Lab\nThis week’s lecture is pre-recorded. Review the example AI-generated items posted on Canvas and flag each problem you find, using the item-writing guidelines. Then try the build a test explorable to see how the items you choose shape a form.\nAfter this lecture, play Level 7 of Prove It, the course-long game about building a validity argument.\n\n\n\n\n\n\nTipTry this\n\n\n\nTake one item you flagged and rewrite it so it meets the guidelines. Note which flaws a field test would catch and which only a human review would catch.\n\n\n\nBuild a test together, step 7: Review and revise. See the class project for what to do this week."
   },
   {
     "objectID": "weeks/week-07.html#in-the-real-world",
