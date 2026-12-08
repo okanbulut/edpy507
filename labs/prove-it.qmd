@@ -6,6 +6,8 @@ toc: false
 
 *Play one level after each lecture, on your own. Each level takes 15 to 20 minutes.* Levels open in order, and your progress is saved in this browser, so you can stop and come back. Nothing is graded and nothing is sent anywhere.
 
+The people on the project speak their lines. Press **▶ Play the briefing** at the start of a level, or the small ▶ next to any speaker, and the text stays on screen as captions. Lines that quote your own numbers or decisions are shown as text only.
+
 ::: {#validity-quest .explore .validity-quest}
 :::
 
@@ -20,12 +22,12 @@ Each level has four layers:
 
 Your decisions add **evidence cards** to a validity argument with four links: Scoring, generalization, extrapolation and decision (Kane's interpretation and use argument). Each card also names its source of evidence from the *Standards*. Weak decisions leave open rebuttals, and they come back later in the game. At the end of the term, a review panel questions the weakest links in your argument.
 
-Levels 1 to 7 are ready. Levels 8 to 10 and the final hearing are added as the course goes on.
+There are ten levels, one for each lecture, and then the final hearing. In the hearing, the panel's chair asks about up to four links in your argument, weakest first. For each one you defend the claim, qualify it or withdraw it. The verdict is "Approved", "Approved with conditions" or "Sent back for more evidence", and you can face the panel again after replaying any level.
 :::
 
 ::: {.callout-note collapse="true"}
 ## What's real and what's made up
-The measurement centre, the school division, the people and the 1,200 students are invented, and the photos are computer-generated. The answers were simulated with a graded response model so that the pilot has a few planted problems. Every statistic in the game is computed from those answers as you play: Alpha, the SEM, item-rest correlations, alpha if deleted and Spearman–Brown, and from Level 4 on, the IRT models themselves (PCM, GPCM and GRM, fitted by marginal maximum likelihood in your browser), with eigenvalues, residual correlations, category curves and test information.
+The measurement centre, the school division, the people and the 1,200 students are invented, the photos are computer-generated, and the voices are synthetic (made with ElevenLabs). The answers were simulated with a graded response model so that the pilot has a few planted problems. Every statistic in the game is computed from those answers as you play: Alpha, the SEM, item-rest correlations, alpha if deleted and Spearman–Brown, and from Level 4 on, the IRT models themselves (PCM, GPCM and GRM, fitted by marginal maximum likelihood in your browser), with eigenvalues, residual correlations, category curves and test information. Levels 8 to 10 add a fall screening of 2,000 students with one planted DIF item (Mantel–Haenszel), a post-hoc adaptive test on the pilot students' own answers, and an Angoff panel whose cut you compare with the counsellors' capacity.
 :::
 
 <script src="../assets/prove-it.js"></script>

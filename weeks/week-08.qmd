@@ -28,6 +28,8 @@ title: "8. Test Fairness, DIF and Bias"
 
 In `launch_ctt()`, run the Fairness step on the NFC data (women and men). Then run IRT-based DIF on the same items in the workbench, and try the [DIF or impact explorable](../labs/explore.qmd#dif) in your browser.
 
+After this lecture, play [Level 8 of Prove It](../labs/prove-it.qmd), the course-long game about building a validity argument.
+
 ::: {.callout-tip}
 ## Try this
 Run Mantel-Haenszel and logistic regression on the same 0/1 items. Do they flag the same items? Look at the curves of one flagged item: Do the lines cross?

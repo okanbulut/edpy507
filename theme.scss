@@ -514,3 +514,21 @@ table { font-size: .95rem; }
   .vq-bar { grid-template-columns: 90px 1fr 76px; font-size: .8rem; }
   .vq-mini th, .vq-mini td { padding: 4px; font-size: .82rem; }
 }
+.vq-slider { display: block; font-weight: 600; margin-bottom: 10px; }
+.vq-slider input { display: block; width: 100%; margin-top: 6px; accent-color: #1D6B60; }
+.vq-cutstats { margin-top: 6px; }
+.vq-verdict { border-radius: .75rem; padding: 16px 18px; margin: 4px 0 16px; background: #F7F7F5; border-left: 6px solid #5B6B7F; display: flex; flex-direction: column; gap: 2px; }
+.vq-verdict span { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5B6B7F; }
+.vq-verdict strong { font-size: 1.6rem; line-height: 1.2; }
+.vq-verdict em { font-style: normal; color: #5B6B7F; }
+.vq-verdict.ok { border-left-color: #2E9E8F; background: #EEF7F5; }
+.vq-verdict.j1 { border-left-color: #D99A2B; background: #FBF5EA; }
+.vq-verdict.no { border-left-color: #C0302B; background: #FBEFEE; }
+.vq-conds { margin: 0 0 12px; padding-left: 1.2rem; }
+.vq-conds li { margin-bottom: 4px; }
+.vq-audio { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px 0 10px; }
+.vq-audio span { font-size: .85rem; color: #5B6B7F; }
+.vq-play { float: right; border: 1px solid #C9CED6; background: #fff; border-radius: 50%; width: 26px; height: 26px; font-size: .7rem; line-height: 1; margin-left: 8px; color: #1D6B60; vertical-align: middle; padding: 0; }
+.vq-play:hover { background: #EEF7F5; }
+.vq-say.vq-speaking .vq-bubble { box-shadow: 0 0 0 2px #2E9E8F; }
+.vq-say.vq-speaking .vq-play { background: #2E9E8F; color: #fff; border-color: #2E9E8F; }

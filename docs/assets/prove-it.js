@@ -240,7 +240,88 @@
   const tcc = (fit, t) => fit.pars.reduce((s, p) => s + expScore(fit.model, p, t), 0);
   const thetaAt = (fit, raw) => { let lo = -4, hi = 4; for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; if (tcc(fit, m) < raw) lo = m; else hi = m; } return (lo + hi) / 2; };
 
-  if (NODE) { module.exports = { stats, alphaWithout, itemCorr, sbPredict, SENT_REVERSE, ITEMS, R, J, N, fitIRT, eap, q3, eigen, testInfo, tcc, thetaAt, catProbs, itemInfo }; return; }
+  // ===================================================================
+  // 2c. Levels 8 to 10: A fall sample for DIF, CAT and standard setting
+  // ===================================================================
+  // An independent generator, so the pilot data above never change.
+  const mkRnd = (s0) => { let s = s0; return () => { s |= 0; s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const mkNorm = (r) => () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+  // Fall screening: 2,000 students in 14 schools, 6 of them French immersion.
+  // Q11 ("I avoid speaking up in class") has DIF: Immersion students stay quiet in a second language.
+  const N2 = 2000, FR = new Int8Array(N2), GIRL = new Int8Array(N2), R2 = [];
+  {
+    const r = mkRnd(5070), nrm = mkNorm(r);
+    for (let i = 0; i < N2; i++) {
+      FR[i] = r() < 0.4 ? 1 : 0; GIRL[i] = r() < 0.5 ? 1 : 0;
+      const t = nrm() + (GIRL[i] ? 0.3 : 0), row = new Int8Array(J);
+      for (let j = 0; j < J; j++) {
+        const [, , rev, a, shift] = ITEMS[j];
+        const eta = j === 13 ? nrm() : rev ? -t : t;
+        const dif = j === 10 && FR[i] ? -0.8 : 0;
+        const b = (j === 11 ? [-1.6, -0.5, 0.45, 0.6] : [-1.6, -0.5, 0.5, 1.5]).map((x) => x + shift + dif);
+        const u = r(); let k = 0;
+        for (let c = 0; c < 4; c++) if (u < 1 / (1 + Math.exp(-a * (eta - b[c])))) k = c + 1;
+        if (j === 2 && r() < 0.7) k = row[1];
+        row[j] = k;
+      }
+      R2.push(row);
+    }
+  }
+  const keyed2 = (keyRev, j, i) => (keyRev[j] ? 4 - R2[i][j] : R2[i][j]);
+  const total2 = (keyRev, kept) => { const t = new Int16Array(N2); for (let i = 0; i < N2; i++) for (let j = 0; j < J; j++) if (kept[j]) t[i] += keyed2(keyRev, j, i); return t; };
+  // Mantel-Haenszel for "Often or more" on item j, matched on the total. focal = 1.
+  function mantel(keyRev, kept, j, grp) {
+    const tot = total2(keyRev, kept), S = {};
+    for (let i = 0; i < N2; i++) {
+      const s = S[tot[i]] || (S[tot[i]] = [0, 0, 0, 0]); const e = keyed2(keyRev, j, i) >= 3 ? 1 : 0;
+      if (grp[i]) s[e ? 2 : 3]++; else s[e ? 0 : 1]++;
+    }
+    let num = 0, den = 0;
+    Object.values(S).forEach(([A, B, C, D]) => { const T = A + B + C + D; if (T > 1) { num += (A * D) / T; den += (B * C) / T; } });
+    const alpha = num / den, delta = -2.35 * Math.log(alpha);
+    return { alpha, delta, cat: Math.abs(delta) < 1 ? 'A' : Math.abs(delta) < 1.5 ? 'B' : 'C' };
+  }
+  // Endorsement ("Often or more") by total-score band, for each group
+  function endorseBands(keyRev, kept, j, grp, nb = 6) {
+    const tot = total2(keyRev, kept), sorted = Array.from(tot).sort((a, b) => a - b);
+    const cuts = []; for (let b = 1; b < nb; b++) cuts.push(sorted[Math.floor((b * N2) / nb)]);
+    const band = (t) => { let b = 0; while (b < cuts.length && t >= cuts[b]) b++; return b; };
+    const acc = [0, 1].map(() => Array.from({ length: nb }, () => [0, 0]));
+    for (let i = 0; i < N2; i++) { const a = acc[grp[i]][band(tot[i])]; a[0] += keyed2(keyRev, j, i) >= 3 ? 1 : 0; a[1]++; }
+    return { cuts, p: acc.map((g) => g.map(([e, n]) => (n ? e / n : null))) };
+  }
+  // Post-hoc CAT on the pilot students' own answers, with the GRM they chose
+  function catSim(fit, rule, cutT) {
+    const { model, pars, X } = fit, n = pars.length;
+    const LP = pars.map((p) => QX.map((t) => catProbs(model, p, t).map(Math.log)));
+    const full = eap(fit).th, est = new Float64Array(N), used = new Float64Array(N), expo = new Float64Array(n);
+    const lw = QW.map(Math.log), ll = new Float64Array(QN);
+    for (let i = 0; i < N; i++) {
+      for (let q = 0; q < QN; q++) ll[q] = lw[q];
+      const done = new Uint8Array(n); let th = 0, se = 1, k = 0;
+      while (k < n) {
+        let best = -1, bi = -1;
+        for (let jj = 0; jj < n; jj++) if (!done[jj]) { const v = itemInfo(model, pars[jj], th); if (v > bi) { bi = v; best = jj; } }
+        done[best] = 1; expo[best]++; k++;
+        let mx = -Infinity; for (let q = 0; q < QN; q++) { ll[q] += LP[best][q][X[best][i]]; if (ll[q] > mx) mx = ll[q]; }
+        let z = 0, m1 = 0, m2 = 0; for (let q = 0; q < QN; q++) { const w = Math.exp(ll[q] - mx); z += w; m1 += w * QX[q]; m2 += w * QX[q] * QX[q]; }
+        th = m1 / z; se = Math.sqrt(Math.max(m2 / z - th * th, 0));
+        if (rule.fixed ? k >= rule.fixed : k >= (rule.min || 1) && (se <= rule.se || (rule.cls && Math.abs(th - cutT) > 1.96 * se))) break;
+      }
+      est[i] = th; used[i] = k;
+    }
+    let agree = 0; for (let i = 0; i < N; i++) if ((est[i] >= cutT) === (full[i] >= cutT)) agree++;
+    let top = 0; for (let jj = 1; jj < n; jj++) if (expo[jj] > expo[top]) top = jj;
+    return { items: meanOf(used), r: corr(est, full), agree: agree / N, topItem: fit.idx[top], topExpo: expo[top] / N };
+  }
+  // Classification against an independent clinical interview (true theta above 1)
+  function classify(keyRev, kept, cut) {
+    const { tot } = score(keyRev, kept); let tp = 0, fp = 0, fn = 0, tn = 0;
+    for (let i = 0; i < N; i++) { const flag = tot[i] >= cut, ill = theta[i] > 1; if (flag && ill) tp++; else if (flag) fp++; else if (ill) fn++; else tn++; }
+    return { tp, fp, fn, tn, rate: (tp + fp) / N, sens: tp / (tp + fn), spec: tn / (tn + fp) };
+  }
+
+  if (NODE) { module.exports = { stats, alphaWithout, itemCorr, sbPredict, SENT_REVERSE, ITEMS, R, J, N, fitIRT, eap, q3, eigen, testInfo, tcc, thetaAt, catProbs, itemInfo, mantel, endorseBands, catSim, classify, FR, GIRL, theta }; return; }
 
   // ===================================================================
   // 3. People, places and saved progress
@@ -250,6 +331,8 @@
     rahman: { name: 'Dr. Nadia Rahman', role: 'Lead psychometrician, your mentor', img: 'rahman.jpg' },
     harper: { name: 'Daniel Harper', role: 'School psychologist, Hillcrest Junior High', img: 'harper.jpg' },
     kowalski: { name: 'Diane Kowalski', role: 'Superintendent, Northbridge School Division', img: 'kowalski.jpg' },
+    gagnon: { name: 'Claire Gagnon', role: 'Parent, École Saint-Laurent', img: 'gagnon.jpg' },
+    chair: { name: 'Dr. Henrik Lindqvist', role: 'Chair, external review panel', img: 'chair.jpg' },
   };
   const SCENES = {
     office: { img: 'scene-office.jpg', place: 'Prairie Centre for Educational Measurement' },
@@ -257,6 +340,7 @@
     counselling: { img: 'scene-counselling.jpg', place: 'Hillcrest Junior High, counselling office' },
     lab: { img: 'scene-lab.jpg', place: 'Prairie Centre, analysis room' },
     library: { img: 'scene-library.jpg', place: 'Hillcrest Junior High, library study room' },
+    hearing: { img: 'scene-hearing.jpg', place: 'Provincial review hearing room' },
   };
   const INFERENCES = [
     { id: 'scoring', name: 'Scoring', claim: 'Responses are scored as intended' },
@@ -278,7 +362,7 @@
   const L = 'ABCDE';
 
   // ===================================================================
-  // 4. Content: Levels 1 to 7. Levels 8 to 10 and the hearing come later.
+  // 4. Content: Levels 1 to 10 and the final hearing
   // ===================================================================
   const tf = (q, ans, why) => ({ q, opts: ['True', 'False'], ans: ans ? 0 : 1, why });
   const LEVELS = [
@@ -287,7 +371,7 @@
       intro: [
         ['kowalski', 'Thank you for coming in. Our counsellors are seeing more anxious students than they can handle. I want a screener that finds anxious students in Grades 7 to 9 early, so we can help them before things get worse.'],
         ['rahman', 'We can build that, Superintendent. But before we write a single item, we need to agree on what the scores will mean and how they will be used. That is the first claim in any validity argument.'],
-        ['rahman', () => `${you()}, this one is yours. Start with the basics, then help us write the claim.`],
+        ['rahman', () => `${S.name ? esc(S.name) + ', this' : 'This'} one is yours. Start with the basics, then help us write the claim.`],
       ],
       know: [
         { q: 'Screener items are answered Never (0), Rarely (1), Sometimes (2), Often (3) or Almost always (4). What level of measurement are the item responses?', opts: ['Nominal', 'Ordinal', 'Interval', 'Ratio'], ans: 1, why: 'The categories are ordered, but nothing tells us the step from Never to Rarely equals the step from Often to Almost always. Summed scores are usually treated as interval, which is an assumption we should state.' },
@@ -375,7 +459,7 @@
     {
       n: 3, title: 'Item clinic', lecture: 3, scene: 'counselling',
       intro: [
-        ['harper', () => `Welcome to Hillcrest, ${you()}. I wrote most of these items with our counselling team, from what students tell us in this room.`],
+        ['harper', () => `Welcome to Hillcrest${S.name ? ', ' + esc(S.name) : ''}. I wrote most of these items with our counselling team, from what students tell us in this room.`],
         ['harper', 'Dr. Rahman says a few of them are misbehaving in the pilot data. I’d rather hear it from the numbers than from a parent. Let’s go through them together.'],
       ],
       know: [
@@ -424,7 +508,7 @@
       needs: () => [['pcm'], ['gpcm'], ['grm']],
       intro: [
         ['rahman', 'Good news: The district liked the item clinic report. Now they want IRT scores, so a student’s result doesn’t depend on exactly which items they answered.'],
-        ['rahman', () => `Before we pick a model, we check its assumptions: One main dimension and items that are locally independent. Then we let the data choose between models. I’ve set up the analysis room for you, ${you()}.`],
+        ['rahman', () => `Before we pick a model, we check its assumptions: One main dimension and items that are locally independent. Then we let the data choose between models. I’ve set up the analysis room for you${S.name ? ', ' + esc(S.name) : ''}.`],
       ],
       know: [
         { q: 'Local independence means that, for students with the same θ:', opts: ['All items have the same difficulty', 'Answers to one item tell us nothing extra about answers to another', 'Every student answers every item', 'Items are presented in a random order'], ans: 1, why: 'Once θ is taken into account, item responses should be unrelated. Near-duplicate items break this, because they share something beyond θ.' },
@@ -572,7 +656,7 @@
       showMe: null,
       intro: [
         ['harper', 'We ran think-aloud interviews in our library last week. Twelve students read each item out loud and said what they were thinking as they answered. With their parents’ consent, of course.'],
-        ['harper', () => `Numbers tell us that an item misbehaves. Students tell us why. Let’s code what they said, ${you()}, and check the blueprint before I start rewriting.`],
+        ['harper', () => `Numbers tell us that an item misbehaves. Students tell us why. Let’s code what they said${S.name ? ', ' + esc(S.name) + ',' : ''} and check the blueprint before I start rewriting.`],
       ],
       know: [
         { q: 'In a think-aloud interview, the student:', opts: ['Explains the right answer to the interviewer', 'Says aloud what they are thinking while answering each item', 'Takes the test twice', 'Rates the items for difficulty'], ans: 1, why: 'Think-alouds capture how students read, interpret and answer items, which is response-process evidence.' },
@@ -623,10 +707,171 @@
         { inf: 'extrapolation', source: 'Test content', text: (() => { const need = AREAS.reduce((s, _, a) => s + Math.max(0, 5 - areaCount(a)), 0); return need ? `Blueprint: ${need} new ${need === 1 ? 'item' : 'items'} still needed to cover all four areas evenly` : 'Blueprint: All four areas have five items'; })(), strong: AREAS.every((_, a) => areaCount(a) >= 5) },
       ],
     },
+    {
+      n: 8, title: 'Fair for everyone', lecture: 8, scene: 'boardroom',
+      showMe: ['explore.qmd#dif', 'the DIF or impact figure'],
+      intro: [
+        ['kowalski', 'The screener ran this fall in all 14 schools: 2,000 students. And I have a letter from the parent council at École Saint-Laurent, one of our six French-immersion schools.'],
+        ['gagnon', 'My son was flagged for a follow-up. He told me he answered “Often” to staying quiet in class, but that’s because class is in French, his second language. He isn’t scared. Is the screener fair to immersion students?'],
+        ['rahman', 'It’s a fair question, and we can answer it with data. We compare immersion and English-program students who have the same overall anxiety. If one item still treats them differently, that item has DIF.'],
+      ],
+      know: [
+        { q: 'Differential item functioning (DIF) means that:', opts: ['Two groups have different average scores', 'Students from different groups with the same level of the trait have different chances of a response', 'An item is hard for everyone', 'An item has a low slope'], ans: 1, why: 'DIF is about students who are matched on the trait. Group differences in the trait itself are called impact.' },
+        { q: 'Girls score higher than boys on the screener, on average. On its own, this shows:', opts: ['Gender DIF on every item', 'Impact: A real group difference in reported anxiety, unless items show DIF', 'That the screener is biased', 'That girls answered carelessly'], ans: 1, why: 'Higher average scores can reflect a real difference. Only items that behave differently for matched students show DIF.' },
+        { q: 'In the Mantel–Haenszel procedure, students are matched on:', opts: ['Their age', 'Their total score', 'Their school', 'Their answer to the studied item only'], ans: 1, why: 'MH compares the groups within each total-score level, so differences in overall anxiety are held constant.' },
+        tf('Statistical DIF on its own proves that an item is biased.', false, 'DIF is a statistical flag. Bias is a judgement, made by reviewers who look at why the item works differently and whether that reason is irrelevant to the construct.'),
+      ],
+      analyze: [
+        { type: 'pick', fig: () => endorseFig(10), prompt: 'Students are grouped into bands by total score. The lines show the share answering “Often” or “Almost always” to Q11, “I avoid speaking up in class”. What do you see?',
+          opts: ['At every total-score band, immersion students endorse Q11 more: That is DIF', 'The groups differ in overall anxiety, so the lines must differ: That is impact', 'The two lines are the same', 'Q11 favours English-program students'], ans: 0,
+          why: 'Within every band, students have similar totals, so similar overall anxiety. Immersion students still endorse Q11 more often, which is what DIF looks like.' },
+        { type: 'numeric', key: 'delta', fig: () => mhFig(), prompt: () => `For Q11 by language program, the Mantel–Haenszel common odds ratio is α<sub>MH</sub> = <strong>${mhOf(10, FR).alpha.toFixed(2)}</strong>. Compute the ETS delta: Δ = −2.35 × ln(α<sub>MH</sub>).`,
+          answer: () => -2.35 * Math.log(+mhOf(10, FR).alpha.toFixed(2)), tol: 0.06, hint: 'Take the natural log of α (it is negative here), then multiply by −2.35.', why: (v) => `Δ = ${v.toFixed(2)}. Its size, not its sign, sets the ETS category. Here the positive sign means immersion students endorse Q11 more at the same total.` },
+        { type: 'pick', fig: () => mhFig(), prompt: 'ETS rules: A (negligible) |Δ| < 1, B (moderate) 1 to 1.5, C (large) 1.5 or more. Which item shows large (C) DIF?',
+          opts: () => [8, 0, 10, 4].map((j) => `Q${j + 1}`), ans: 2,
+          why: 'Only Q11 reaches C, and only for language program. Every item is A for gender, so the girls’ higher average is impact, not DIF.' },
+      ],
+      judge: [
+        { who: 'rahman', prompt: 'Q11 shows large DIF for immersion students. What do we do?', key: 'dif',
+          choices: [
+            { label: 'Send it to a bias review with bilingual counsellors, and stop scoring it until the fear-focused rewrite from Level 7 is tested in both languages.', pts: 2, drop: [10], react: ['rahman', 'Good. The statistics flagged it, the reviewers will explain it, and the rewrite already targets the fear itself.'], why: 'DIF is a flag. A review decides whether it is bias, and the item should not count while the evidence says it works differently.' },
+            { label: 'Drop it from scoring and move on.', pts: 1, drop: [10], react: ['rahman', 'That protects students this year, but without a review we don’t learn why, and the next item could have the same problem.'], why: 'Removing the item helps, but a review is how the team learns what went wrong.' },
+            { label: 'Keep it: Immersion students may really be more anxious.', pts: 0, react: ['gagnon', 'Then my son will be flagged again next year for speaking quietly in French.'], why: 'Students were matched on overall anxiety. A real difference in anxiety would show up on every item, not just one.' },
+            { label: 'Keep it, and use a higher cut score for immersion schools.', pts: 0, react: ['rahman', 'A separate cut would hide the problem, and it treats all immersion students differently because of one item.'], why: 'Group-specific cuts change the meaning of scores for whole groups. Fixing the item is the targeted fix.' },
+          ] },
+        { who: 'gagnon', prompt: 'So, what do you tell me about my son’s result?', key: 'parent',
+          choices: [
+            { label: 'You were right about one item. We’ve stopped scoring it and rescored every student. Your son’s follow-up is a conversation with the school psychologist, not a diagnosis.', pts: 2, react: ['gagnon', 'Thank you. That’s all I wanted: For someone to check.'], why: 'An honest answer names the problem, the fix and what the score is used for. That is evidence about the consequences of testing.' },
+            { label: 'The screener is scientifically validated, so his result stands.', pts: 0, react: ['gagnon', 'Then I’ll take it to the board.'], why: 'Claiming the screener is “validated” in general ignores the evidence the team just found.' },
+            { label: 'We’ll delete his result from the system.', pts: 1, react: ['rahman', 'That helps one student, but the other immersion students were scored with the same item.'], why: 'A fix for one family doesn’t fix the item for everyone.' },
+          ] },
+      ],
+      transfer: [
+        { q: 'A math test has long word problems. MH shows DIF against English-language learners on those items. The most likely cause to check first:', opts: ['Reading load that is irrelevant to the math being tested', 'The math is harder for them', 'The test is too short', 'Random error'], ans: 0, why: 'When language affects math scores for matched students, reading load is construct-irrelevant variance.' },
+        { q: 'On a licensure exam, graduates of one program score higher on every item, and no item shows DIF. This is:', opts: ['Item bias', 'Impact, probably from better preparation', 'Nonuniform DIF', 'A scoring error'], ans: 1, why: 'Higher scores across all items with no DIF suggest a real group difference in what is measured.' },
+        { q: 'On a depression inventory, women endorse “I cry easily” more than men with the same total score. What should the team do?', opts: ['Ignore it', 'Review whether crying reflects depression equally for both groups, given social norms', 'Drop all women from the norms', 'Add more crying items'], ans: 1, why: 'The item may tap a social norm as well as depression. Reviewers decide whether that difference is construct-irrelevant.' },
+      ],
+      cards: () => [
+        { inf: 'scoring', source: 'Internal structure', text: S.choices.dif === 0 ? 'DIF review: Q11 flagged (C) and removed pending a bilingual review' : S.choices.dif === 1 ? 'DIF: Q11 removed, but without a review of why' : 'Q11 shows large DIF for immersion students and is still scored', strong: S.choices.dif <= 1 },
+        { inf: 'decision', source: 'Consequences', text: S.choices.parent === 0 ? 'Families answered with the evidence, and all students rescored' : 'A parent complaint about fairness was not fully answered', strong: S.choices.parent === 0 },
+      ],
+    },
+    {
+      n: 9, title: 'Going adaptive', lecture: 9, scene: 'lab',
+      showMe: ['explore.qmd#cat', 'the adaptive testing figure'],
+      needs: () => [['grm'], ['grm', FULLREV, ALL]],
+      intro: [
+        ['kowalski', 'Principals love the screener, but they want it shorter. Every school now has tablets. Can we give each student only the questions they need?'],
+        ['rahman', () => `That’s a computerized adaptive test. We have a calibrated GRM, so we can try it on the pilot students’ own answers before anyone sees a tablet. ${you() === 'there' ? 'Let’s' : esc(S.name) + ', let’s'} compare a few stopping rules.`],
+      ],
+      know: [
+        { q: 'In a CAT with maximum-information selection, the next item is the one that:', opts: ['Comes next in the paper version', 'Gives the most information at the student’s current θ estimate', 'Is the easiest left', 'Was answered “Often” most in the pilot'], ans: 1, why: 'The test adapts by picking the most informative item where the student seems to be.' },
+        { q: 'A rule that stops “when SE ≤ 0.30” means that:', opts: ['Everyone answers the same number of items', 'Test length varies: The test stops once a student’s score is precise enough', 'The test always stops after 30 items', 'Reliability is .30'], ans: 1, why: 'Variable-length rules give each student just enough items for the target precision.' },
+        { q: 'Item exposure is:', opts: ['How often an item is shown across students', 'The item’s slope', 'How long the item stays on screen', 'The item’s DIF'], ans: 0, why: 'Highly exposed items carry a lot of weight. On high-stakes tests, they can also be shared or memorized.' },
+        tf('A classification CAT can stop early when the student’s 95% interval lies clearly above or below the cut.', true, 'For a screener, the question is which side of the cut a student is on. Once that is clear, more items add little.'),
+      ],
+      analyze: [
+        { type: 'pick', fig: () => catFig(), prompt: 'Each rule was run on the pilot students’ real answers and compared with their full-length score. Which item does every student see first?',
+          opts: () => { const t = catRes()[0].topItem, others = [9, 18, 6].filter((j) => j !== t && S.screen.kept[j]); return [others[0], t, ...others.slice(1, 3)].map((j) => `Q${j + 1}: ${esc(ITEMS[j][0])}`); }, ans: 1,
+          why: () => { const t = catRes()[0].topItem; return `Everyone starts at θ = 0, and Q${t + 1} is the most informative item there, so it is shown to 100% of students. Its wording and fairness matter more than any other item’s.`; } },
+        { type: 'pick', fig: () => catFig(), prompt: 'Which rule agrees with the full test’s referral decision for at least 95% of students with the fewest items on average?',
+          opts: () => CAT_RULES.map((r) => r.name), ans: () => { const res = catRes(); let best = -1; res.forEach((r, i) => { if (r.agree >= 0.95 && (best < 0 || r.items < res[best].items)) best = i; }); return best < 0 ? res.reduce((b, r, i) => (r.agree > res[b].agree ? i : b), 0) : best; },
+          why: () => { const res = catRes(), c = res[4]; return `The classification rule stops as soon as a student is clearly above or below the cut. It reaches ${(100 * c.agree).toFixed(1)}% agreement with ${c.items.toFixed(1)} items on average, because only students near the cut need many items.`; } },
+        { type: 'numeric', key: 'saved', prompt: () => { const c = catRes()[4], n = fitOf('grm').idx.length; return `With the classification rule, students answer <strong>${c.items.toFixed(1)}</strong> items on average instead of all <strong>${n}</strong>. What percentage of items does that save? (Give a percentage, such as 40.)`; },
+          answer: () => { const c = catRes()[4], n = fitOf('grm').idx.length; return 100 * (1 - +c.items.toFixed(1) / n); }, tol: 1, hint: 'Saved = 1 − (average items ÷ all items), times 100.', why: (v) => `About ${Math.round(v)}% fewer items, and nearly the same referral decisions.` },
+      ],
+      judge: [
+        { who: 'kowalski', prompt: 'Which version should schools use?', key: 'catrule',
+          choices: [
+            { label: 'The classification rule, with at least 3 items: It keeps referral decisions close to the full test and saves the most time where it matters least.', pts: 2, react: ['kowalski', 'Short for most students, careful for the ones near the line. Good.'], why: 'A screener exists to make one decision, so a stopping rule built around the cut fits its purpose.' },
+            { label: 'Fixed 5 items for everyone: Simple and predictable.', pts: 1, react: ['rahman', 'Simple, yes, but students near the cut get the same five items as everyone else, and agreement drops.'], why: 'Fixed-length CATs are easy to explain but don’t spend items where decisions are uncertain.' },
+            { label: 'Stop when SE ≤ 0.30: The most precise.', pts: 1, react: ['kowalski', 'That’s nearly the whole test again.'], why: 'Precision everywhere costs time, and much of it lands far from the cut.' },
+          ] },
+        { who: 'harper', prompt: 'Two of our schools have no tablets yet. Can they keep using the paper form?', key: 'paper',
+          choices: [
+            { label: 'Yes, as long as we check that paper and CAT scores are on the same scale and give similar referral rates.', pts: 2, react: ['harper', 'Fair. I don’t want a student’s referral to depend on the device.'], why: 'Comparability across modes is part of the generalization argument: Scores must mean the same thing however they’re collected.' },
+            { label: 'Yes. Same items, so no check is needed.', pts: 0, react: ['rahman', 'Different items, order and length. That needs checking.'], why: 'Mode and adaptivity can change scores. Comparability is an empirical question.' },
+            { label: 'No. Everyone must use the CAT.', pts: 1, react: ['harper', 'Then two schools skip the screener this year.'], why: 'Consistency is good, but excluding schools has consequences of its own.' },
+          ] },
+      ],
+      transfer: [
+        { q: 'A high-stakes licensure CAT shows the same 20 items to most candidates. What is the main risk?', opts: ['Those items get shared and memorized, so scores lose meaning', 'Reliability rises too much', 'The test gets longer', 'None'], ans: 0, why: 'On high-stakes tests, exposure control (such as randomesque selection) protects the item bank.' },
+        { q: 'A reading CAT’s bank has no items easier than θ = −1, but many Grade 3 students are lower. What happens?', opts: ['Their scores are imprecise and the test can’t adapt down to them', 'Nothing', 'They get extra items', 'Their scores are biased upward only'], ans: 0, why: 'A CAT can only be as good as its bank. Gaps in difficulty mean poor precision there.' },
+        { q: 'Why do most CATs not let students go back and change answers?', opts: ['Changed answers would make the earlier item choices wrong for the student’s θ', 'Students never change answers', 'It saves paper', 'Changing answers lowers reliability'], ans: 0, why: 'Each item was chosen from the previous answers. Allowing changes can also be exploited.' },
+      ],
+      cards: () => {
+        const res = catRes(), r = S.choices.catrule === 0 ? res[4] : S.choices.catrule === 2 ? res[3] : res[0];
+        return [
+          { inf: 'generalization', source: 'Internal structure', text: `CAT: ${(100 * r.agree).toFixed(0)}% agreement with the full test, ${r.items.toFixed(1)} items on average`, strong: r.agree >= 0.95 },
+          { inf: 'generalization', source: 'Internal structure', text: S.choices.paper === 0 ? 'Paper and CAT comparability is being checked' : 'Paper and CAT scores used without a comparability check', strong: S.choices.paper === 0 },
+        ];
+      },
+    },
+    {
+      n: 10, title: 'Drawing the line', lecture: 10, scene: 'office',
+      showMe: ['explore.qmd#cut', 'the cut score figure'],
+      needs: () => [['grm']],
+      get intro() { return [
+        ['rahman', 'The provisional cut of 48 was a placeholder. Today a panel of eight school psychologists and counsellors sets the real one, with a modified Angoff study.'],
+        ['harper', () => `I was on the panel. For each item we pictured a student who just needs a follow-up, and estimated their answer from 0 to 4. We did two rounds, with discussion in between.${S.choices.length === 8 ? ' Remember, though: The board approved an 8-item form in Level 2. With so few items, many students near any cut will be misclassified.' : ''}`],
+        ...(S.choices.dif >= 2 ? [['gagnon', 'Before you set a cut: The parent council has filed a formal complaint. Q11 is still scored, and immersion students are still being flagged for staying quiet in French.']] : []),
+        ['kowalski', 'And I need to know what each cut means for my counsellors. They can follow up with about one student in five.'],
+      ]; },
+      know: [
+        { q: 'In a modified Angoff study, panelists estimate, for each item:', opts: ['How hard the item is for an average student', 'The expected answer of a borderline student, one who just meets the standard', 'Whether the item is biased', 'How long the item takes'], ans: 1, why: 'The sum of a panelist’s item estimates is their cut. The panel’s cut is the average across panelists.' },
+        { q: 'For this screener, a false negative is:', opts: ['A calm student who is referred', 'An anxious student who is not referred', 'A student who skips an item', 'A wrongly keyed item'], ans: 1, why: 'False negatives miss students who need help. False positives use up counselling time.' },
+        { q: 'Classification consistency is:', opts: ['How often the same student would get the same decision on another form or occasion', 'The cut divided by the maximum score', 'The share of students referred', 'Inter-rater agreement among panelists'], ans: 0, why: 'Near the cut, measurement error flips decisions. Consistency measures how often that happens.' },
+        tf('The cut that gives the most correct classifications overall is always the best cut.', false, 'Errors aren’t equally costly. Missing an anxious student can matter more than one extra conversation, so the cut reflects values as well as accuracy.'),
+      ],
+      analyze: [
+        { type: 'numeric', key: 'angoff', fig: () => angoffFig(), prompt: () => `These are the eight panelists’ Round 2 totals (the sums of their item estimates). What is the panel’s cut (their mean)?`,
+          answer: () => angoff().mean, tol: 0.3, hint: 'Add the eight Round 2 totals and divide by 8.', why: (v) => `The panel’s cut is ${v.toFixed(1)}, so students scoring ${Math.ceil(v)} or more out of ${4 * fitOf('grm').idx.length} are referred.` },
+        { type: 'numeric', key: 'secut', fig: () => angoffFig(), prompt: () => `The Round 2 totals have SD = <strong>${angoff().sd.toFixed(2)}</strong>. What is the standard error of the panel’s cut (SD ÷ √8)?`,
+          answer: () => +angoff().sd.toFixed(2) / Math.sqrt(8), tol: 0.06, hint: '√8 is about 2.83.', why: (v) => `SE = ${v.toFixed(2)}. Round 1 was more spread out: Discussion brought the panel closer together, which is the point of a second round.` },
+        { type: 'numeric', key: 'capacity', fig: () => cutFig(), prompt: 'Counsellors can follow up with at most 20% of students. Move the slider to find the <strong>lowest</strong> cut that keeps referrals at or below 20%.',
+          answer: () => capacityCut(), tol: 0.01, hint: 'Slide the cut up until “Referred” drops to 20% or less.', why: (v) => { const a = classify(S.screen.rev, S.screen.kept, angoff().cut), b = classify(S.screen.rev, S.screen.kept, v); return `A cut of ${v} refers ${(100 * b.rate).toFixed(1)}% and misses ${b.fn} anxious students. The panel’s cut (${angoff().cut}) refers ${(100 * a.rate).toFixed(1)}% and misses ${a.fn}. That trade-off is the next decision.`; } },
+      ],
+      judge: [
+        { who: 'kowalski', prompt: () => { const a = classify(S.screen.rev, S.screen.kept, angoff().cut), b = classify(S.screen.rev, S.screen.kept, capacityCut()); return `The panel’s cut refers ${(100 * a.rate).toFixed(0)}% of students; the capacity cut refers ${(100 * b.rate).toFixed(0)}% but misses ${b.fn - a.fn} more anxious students. Which do we use?`; }, key: 'cut',
+          choices: [
+            { label: 'The panel’s cut, and ask the board to fund extra counselling time for the additional referrals.', pts: 2, react: ['kowalski', 'It costs more, but I’d rather explain a budget line than a missed student.'], why: 'The cut comes from a documented standard-setting process, and the cost of false negatives is weighed openly.' },
+            { label: 'The capacity cut, and report to the board how many anxious students it is likely to miss.', pts: 1, react: ['rahman', 'Defensible, if it’s transparent. The board should decide that trade-off knowingly.'], why: 'Capacity is a real constraint. Reporting its cost keeps the decision honest.' },
+            { label: 'The capacity cut, and don’t mention the missed students.', pts: 0, react: ['harper', 'Some of those students are the ones who sit in my office a year later.'], why: 'Hiding the consequences of a cut undermines the decision inference and trust.' },
+          ] },
+        { who: 'harper', prompt: 'What about students who score just below the cut?', key: 'band',
+          choices: [
+            { label: 'Students within one SEM below the cut get a brief check-in with a counsellor, not a full referral.', pts: 2, react: ['harper', 'That’s what I’d want for my own kids.'], why: 'Measurement error is largest in its effect near the cut. A lighter follow-up for that band reduces false negatives at low cost.' },
+            { label: 'Nothing. Below the cut is below the cut.', pts: 0, react: ['rahman', 'Their true scores could easily be above it. Remember Ava in Level 2.'], why: 'Treating a cut as exact ignores the SEM.' },
+            { label: 'Re-test them all next week.', pts: 1, react: ['harper', 'Possible, but students get tired of the same questions.'], why: 'Retesting helps with error but costs time, and practice effects can change answers.' },
+          ] },
+      ],
+      transfer: [
+        { q: 'A licensure exam’s Angoff panel has a cut SE of 4 points. A candidate fails by 1 point. What does this suggest?', opts: ['The decision is very uncertain near the cut', 'The candidate clearly lacks competence', 'The SE doesn’t matter', 'The panel was too large'], ans: 0, why: 'Both the cut and the score have error. Many programs allow retakes for that reason.' },
+        { q: 'In a bookmark study, panelists place a bookmark in a booklet ordered by:', opts: ['Item difficulty (from IRT)', 'Item number', 'Topic', 'Panelist preference'], ans: 0, why: 'The bookmark marks the point where a borderline candidate would stop answering successfully. Its IRT location becomes the cut.' },
+        { q: 'For a cancer screening test, which error is usually treated as more serious?', opts: ['False negative: A missed case', 'False positive', 'Both are always equal', 'Neither'], ans: 0, why: 'Screening tests often accept more false positives to miss fewer cases, which is the same reasoning as the anxiety screener.' },
+      ],
+      cards: () => {
+        const cut = S.choices.cut === 0 ? angoff().cut : capacityCut(), c = classify(S.screen.rev, S.screen.kept, cut);
+        return [
+          { inf: 'decision', source: 'Consequences', text: `Cut ${cut} set by modified Angoff (panel SE ${(angoff().sd / Math.sqrt(8)).toFixed(1)}); ${(100 * c.rate).toFixed(0)}% referred${S.choices.cut === 2 ? ', missed students not reported' : ''}`, strong: S.choices.cut !== 2 },
+          { inf: 'extrapolation', source: 'Relations to other variables', text: `Against clinical interviews: Sensitivity ${f2(c.sens)}, specificity ${f2(c.spec)}`, strong: c.sens >= 0.8 },
+          { inf: 'decision', source: 'Consequences', text: S.choices.band === 0 ? 'A check-in band below the cut protects students near the line' : 'Students just below the cut get no follow-up', strong: S.choices.band === 0 },
+          ...(S.choices.dif >= 2 ? [{ inf: 'decision', source: 'Consequences', text: 'A formal complaint about Q11 and immersion students is unresolved', strong: false }] : []),
+        ];
+      },
+    },
+    {
+      n: 11, title: 'The hearing', lecture: 'All', scene: 'hearing', hearing: true,
+      intro: [
+        ['chair', () => `Good morning. I chair the external review panel. We have read your validity argument for the Northbridge anxiety screener. We will not ask about what is strong. We will ask about what is weak.`],
+        ['rahman', () => `${you() === 'there' ? 'You' : esc(S.name) + ', you'} built this argument, so you answer. For each question you can defend the claim, qualify it or withdraw it. Be honest about the gaps. Panels trust that more than polish.`],
+      ],
+      know: [], analyze: [], transfer: [],
+      get judge() { return hearingQs(); },
+      cards: () => [],
+    },
   ];
-  const LATER = [
-    [8, 'Fair for everyone', 8], [9, 'Going adaptive', 9], [10, 'Drawing the line', 10], ['H', 'The hearing', 'All'],
-  ];
+  const LATER = [];
 
   // ===================================================================
   // 4b. IRT results and figures for Levels 4 to 7
@@ -703,11 +948,124 @@
     return `<div class="vq-fig"><table class="vq-mini"><thead><tr><th>Area</th><th>Blueprint</th><th>Scored now</th></tr></thead><tbody>${AREAS.map((name, a) => { const n = areaCount(a); return `<tr><td>${name}</td><td>5</td><td class="${n < 5 ? 'low' : ''}">${n}</td></tr>`; }).join('')}</tbody></table></div>`;
   }
 
+  // ---- Levels 8 to 10 and the hearing ----
+  const memo = {};
+  const keepKey = () => S.screen.rev.map(Number).join('') + S.screen.kept.map(Number).join('');
+  const mhOf = (j, grp) => { const k = 'mh' + j + (grp === FR ? 'f' : 'g') + keepKey(); return memo[k] || (memo[k] = mantel(S.screen.rev, S.screen.kept, j, grp)); };
+  const CAT_RULES = [
+    { name: 'Fixed length: 5 items', fixed: 5 },
+    { name: 'Fixed length: 8 items', fixed: 8 },
+    { name: 'Stop when SE ≤ 0.40 (at least 3 items)', se: 0.4, min: 3 },
+    { name: 'Stop when SE ≤ 0.30 (at least 3 items)', se: 0.3, min: 3 },
+    { name: 'Classification: Stop when clearly above or below the cut (at least 3 items)', cls: true, se: 0.3, min: 3 },
+  ];
+  const catRes = () => { const k = 'cat' + keepKey(); return memo[k] || (memo[k] = CAT_RULES.map((r) => catSim(fitOf('grm'), r, cutTheta()))); };
+  // The Angoff panel: 8 panelists, 2 rounds, on the items the player kept
+  const BORDER = 0.75; // the panel's borderline student, on the θ scale
+  function angoff() {
+    const k = 'ang' + keepKey(); if (memo[k]) return memo[k];
+    const f = fitOf('grm'), r = mkRnd(8080), nrm = mkNorm(r), P = 8;
+    const ex = f.pars.map((p) => expScore('grm', p, BORDER)), bias = Array.from({ length: P }, () => nrm() * 0.18);
+    const round = (sdN, shrink) => bias.map((bb) => ex.reduce((s, e) => s + Math.min(4, Math.max(0, Math.round((e + bb * shrink + nrm() * sdN) * 2) / 2)), 0));
+    const r1 = round(0.55, 1), r2 = round(0.3, 0.5), mean = meanOf(r2), sd = Math.sqrt(varOf(r2));
+    return (memo[k] = { r1, r2, mean, sd, cut: Math.ceil(mean - 1e-9) });
+  }
+  const capacityCut = () => { const max = 4 * S.screen.kept.filter(Boolean).length; for (let c = 0; c <= max; c++) if (classify(S.screen.rev, S.screen.kept, c).rate <= 0.2) return c; return max; };
+
+  const GRP_COL = ['#1c5cab', '#c0302b'];
+  function endorseFig(j) {
+    const { cuts, p } = endorseBands(S.screen.rev, S.screen.kept, j, FR), nb = p[0].length, xs = p[0].map((_, b) => b + 1);
+    const lines = [0, 1].map((g) => ({ color: GRP_COL[g], pts: xs.map((x, b) => [x, p[g][b]]) }));
+    const m = Math.min(nb - 2, 3), labels = [{ x: m + 1, y: Math.min(0.97, p[1][m] + 0.07), text: 'French immersion' }, { x: m + 1.2, y: Math.max(0.04, p[0][m] - 0.07), text: 'English program' }];
+    const ch = lineChart({ x: [0.6, nb + 0.4], y: [0, 1], xt: xs, yt: [0, 0.25, 0.5, 0.75, 1], xlab: 'Total-score band (1 = lowest sixth, 6 = highest sixth)', ylab: 'Share “Often” or more', lines, labels });
+    return `<div class="vq-fig">${ch}<p class="vq-cap">Q${j + 1}, ${esc(ITEMS[j][0])} Fall screening, 2,000 students (${FR.reduce((a, b) => a + b, 0)} in French immersion).</p></div>`;
+  }
+  function mhFig() {
+    const rows = [8, 0, 10, 4].map((j) => ({ j, f: mhOf(j, FR), g: mhOf(j, GIRL) }));
+    const cell = (m) => `<td>${m.alpha.toFixed(2)}</td><td>${m.delta.toFixed(2)}</td><td class="${m.cat === 'C' ? 'low' : ''}">${m.cat}</td>`;
+    return `<div class="vq-fig vq-table"><table class="vq-mini"><thead><tr><th rowspan="2">Item</th><th colspan="3">Immersion vs English</th><th colspan="3">Girls vs boys</th></tr><tr><th>α<sub>MH</sub></th><th>Δ</th><th>ETS</th><th>α<sub>MH</sub></th><th>Δ</th><th>ETS</th></tr></thead><tbody>${rows.map(({ j, f, g }) => `<tr><td>Q${j + 1}</td>${cell(f)}${cell(g)}</tr>`).join('')}</tbody></table><p class="vq-cap">Matched on the total of the items you kept. “Endorse” = Often or Almost always.</p></div>`;
+  }
+  function catFig() {
+    const res = catRes(), n = fitOf('grm').idx.length;
+    return `<div class="vq-fig vq-table"><table class="vq-mini"><thead><tr><th>Stopping rule</th><th>Items (mean)</th><th>r with full test</th><th>Same referral decision</th></tr></thead><tbody>${res.map((r, i) => `<tr><td>${CAT_RULES[i].name}</td><td>${r.items.toFixed(1)}</td><td>${r.r.toFixed(3)}</td><td>${(100 * r.agree).toFixed(1)}%</td></tr>`).join('')}</tbody></table><p class="vq-cap">Post-hoc simulation on the 1,200 pilot students’ own answers, ${n}-item bank, cut at θ = ${cutTheta().toFixed(2)}. Most-exposed item: Q${res[0].topItem + 1} (shown to ${Math.round(100 * res[0].topExpo)}% of students).</p></div>`;
+  }
+  function angoffFig() {
+    const a = angoff();
+    return `<div class="vq-fig vq-table"><table class="vq-mini"><thead><tr><th>Panelist</th>${a.r1.map((_, i) => `<th>${i + 1}</th>`).join('')}</tr></thead><tbody><tr><td>Round 1</td>${a.r1.map((v) => `<td>${v}</td>`).join('')}</tr><tr class="best"><td>Round 2</td>${a.r2.map((v) => `<td>${v}</td>`).join('')}</tr></tbody></table><p class="vq-cap">Each total is a panelist’s sum of item estimates for a borderline student, on the ${fitOf('grm').idx.length} items you kept (0 to ${4 * fitOf('grm').idx.length}).</p></div>`;
+  }
+  function cutFig() {
+    const max = 4 * S.screen.kept.filter(Boolean).length, cut = local.cut != null ? local.cut : angoff().cut, c = classify(S.screen.rev, S.screen.kept, cut);
+    return `<div class="vq-fig"><label class="vq-slider">Cut score: <strong id="vq-cutv">${cut}</strong><input type="range" id="vq-cut" min="${Math.round(max * 0.35)}" max="${Math.round(max * 0.9)}" step="1" value="${cut}"></label>
+      <div class="vq-score vq-cutstats"><div><span>Referred</span><strong>${(100 * c.rate).toFixed(1)}%</strong></div><div><span>Anxious students found</span><strong>${c.tp} of ${c.tp + c.fn}</strong></div><div><span>Missed (false negatives)</span><strong>${c.fn}</strong></div><div><span>Extra referrals (false positives)</span><strong>${c.fp}</strong></div></div>
+      <p class="vq-cap">“Anxious” means an independent clinical interview found significant anxiety (191 of 1,200 pilot students). The panel’s cut is ${angoff().cut}.</p></div>`;
+  }
+
+  // The hearing: questions come from the player's own argument, weakest links first
+  const FIX = { claim: 'rewrite the claim so it matches the evidence', scoring: 'recheck the scoring rules with new data before scores are used', generalization: 'collect more evidence on precision before the next school year', extrapolation: 'gather more content, think-aloud and criterion evidence', decision: 'monitor referrals and what happens to the students who are flagged' };
+  function hearingQs() {
+    const weak = S.cards.filter((c) => !c.strong && c.level !== 11), strong = S.cards.filter((c) => c.strong && c.inf !== 'claim' && c.level !== 11);
+    const pick = weak.slice(0, 4);
+    strong.forEach((c) => { if (pick.length < 4 && !pick.some((p) => p.inf === c.inf)) pick.push(c); });
+    strong.forEach((c) => { if (pick.length < 4 && !pick.includes(c)) pick.push(c); });
+    return pick.map((c, i) => {
+      const name = c.inf === 'claim' ? 'the claim itself' : INFERENCES.find((x) => x.id === c.inf).name.toLowerCase();
+      const opts = c.strong ? [
+        { label: `Defend it: Our ${c.source.toLowerCase()} evidence supports it, and I can show the analysis.`, pts: 2, react: ['chair', 'Thank you. The analysis is in the file, and it holds up.'], why: 'When the evidence is there, say so and point to it.' },
+        { label: 'Qualify it: It may not hold, so we would rather not rely on it.', pts: 1, react: ['chair', 'You have evidence for it. Undercutting your own case helps no one.'], why: 'Over-hedging a supported claim weakens the argument for no reason.' },
+        { label: 'Withdraw it.', pts: 0, react: ['chair', 'Withdraw something you can support? The panel is puzzled.'], why: 'Withdrawing a supported link throws away evidence.' },
+      ] : [
+        { label: 'Defend it: The rest of the argument is strong enough to carry this link.', pts: 0, react: ['chair', 'The panel can read. This link has a gap, and you haven’t closed it.'], why: 'An open rebuttal can’t be defended away. Strong evidence on other links doesn’t fill this one.' },
+        { label: `Qualify it: Name the gap, narrow the claim, and commit to ${FIX[c.inf]}.`, pts: 2, react: ['chair', 'That is an honest answer. We will make it a condition of approval.'], why: 'Qualifying a claim and committing to new evidence is how validity arguments improve over time.' },
+        { label: 'Withdraw this part of the claim.', pts: 1, react: ['chair', 'Honest, but it leaves the screener without this link. Could you not qualify it instead?'], why: 'Withdrawing is honest, but the screener needs every link, so a qualified claim is usually better.' },
+      ];
+      const k = i % 3, choices = opts.slice(k).concat(opts.slice(0, k));
+      return { who: 'chair', key: 'h' + i, card: c, prompt: c.strong ? `On ${name}, your file says: “${esc(c.text)}”. Why should we accept that?` : `On ${name}, your own file lists an open rebuttal: “${esc(c.text)}”. How do you answer it?`, choices };
+    });
+  }
+  function verdictOf() {
+    const s = S.levels[11], qs = hearingQs(); if (!s || !qs.length) return null;
+    const pts = s.judge.reduce((a, b) => a + b, 0), pct = pts / (2 * qs.length);
+    const conds = qs.filter((q, i) => !q.card.strong && s.judge[i] === 2).map((q) => q.card.text);
+    const verdict = pct >= 0.85 && !conds.length ? 'Approved' : pct >= 0.6 ? 'Approved with conditions' : 'Sent back for more evidence';
+    return { verdict, pts, max: 2 * qs.length, conds };
+  }
+
   // ===================================================================
   // 5. Rendering helpers
   // ===================================================================
+  // ---- Voiced lines: each recorded line is stored under a hash of its name-free text ----
+  const AUDIO = new Set('12c4pw4 12evs7b 12h1t3d 136zqn4 15dey61 168qudo 17a6fk4 17zh8bk 1857rw1 18mdema 18ngybb 19n8psz 19pjr2z 1a8bgmx 1aajzb3 1by417a 1ckpusg 1cx5c96 1dv0e59 1ekueh5 1ervrb7 1esqkc 1ewa8vr 1f6itxv 1gg2x0c 1ggmshq 1gked7v 1h06mb5 1hc9xzb 1ifffut 1iifk7b 1jzgvm5 1k2k8ii 1k8fakj 1k9smj3 1khwmlc 1kvjabs 1ltal0c 1m942qa 1munosb 1nl8xo3 1nx2iwe 1o0jw7n 1orpyz 1poeo9y 1pt36fp 1pwyaxr 1pz9j4w 1q4jyvb 1ret8o6 1rptskt 1rw3ue4 1s6qd2k 1ti6lfo 1tt8lra 1uxrzqs 1v427gz 1vydjs 1wjd9uh 1xdmb0h 1xm6f9e 1xzjmi6 2qfydz 2v6pnv 37uxd6 397fb 3lvznk 3w1h2j 4ej5ds 4o37qa 59s02n 5ewqik 5m6di 5u4j1x 6q2fal 6tezm4 7bvpzj 7kehih 7p9r7i 82twyn 956a0e a3erej airhx amhelq c4e5oa c7abrm cl0x43 cwf85v cx6c5a d7bxp0 eyntwq fcpgxe g34yzn i21k8p i4vrwe i60hs2 je27fh jxu8g1 knl26y lo1nzo mkcjhu n68dtg nnc1gh ot8ty5 ott7tb p163dt p3gp9h p4p3o4 pizy2x q84orm r9wc8m srbaol sribdu tlfwbv tlqjmv u6t7p1 us1ro7 uvdmn1 v1r6h0 v1wqvf xaozj xz3sz3 y2sk8c y8uqqj ye7ire ysx7re zook4n'.split(' ').filter(Boolean));
+  const plain = (h) => String(h).replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const hashOf = (t) => { let x = 2166136261; for (const ch of t) { x ^= ch.codePointAt(0); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36); };
+  const spoken = (t) => { const n = S.name; S.name = ''; try { return plain(val(t)); } finally { S.name = n; } };
+  if (window.VQ_COLLECT) setTimeout(() => { window.VQ = { angoff, capacityCut, classify, S, fitOf, LEVELS, DEBRIEF, VERDICT_LINE, CLOSING, spoken, hashOf }; });
+  function audioOf(t) {
+    const text = spoken(t), k = hashOf(text);
+    if (window.VQ_COLLECT) (window.VQ_LINES = window.VQ_LINES || {})[k] = text;
+    return AUDIO.has(k) ? k : '';
+  }
+  const player = { el: null, queue: [], box: null };
+  function stopAudio() {
+    if (player.el) { player.el.pause(); player.el = null; }
+    player.queue = [];
+    host.querySelectorAll('.vq-speaking').forEach((b) => b.classList.remove('vq-speaking'));
+    host.querySelectorAll('.vq-playall').forEach((b) => { b.textContent = '▶ Play the briefing'; });
+  }
+  function playNext() {
+    host.querySelectorAll('.vq-speaking').forEach((b) => b.classList.remove('vq-speaking'));
+    const box = player.queue.shift();
+    if (!box || !box.isConnected) { stopAudio(); return; }
+    box.classList.add('vq-speaking');
+    player.el = new Audio(IMG('audio/' + box.dataset.audio + '.mp3'));
+    player.el.addEventListener('ended', playNext);
+    player.el.addEventListener('error', playNext);
+    const p = player.el.play(); if (p && p.catch) p.catch(() => stopAudio());
+  }
+  function playBoxes(boxes) { stopAudio(); player.queue = boxes; playNext(); }
+  const playAll = () => (AUDIO.size ? '<div class="vq-audio"><button class="btn btn-outline-secondary btn-sm vq-playall">▶ Play the briefing</button><span>Audio with captions. Each line also has its own ▶ button.</span></div>' : '');
+
   const face = (id, size = 56) => `<img class="vq-face" src="${IMG(PEOPLE[id].img)}" width="${size}" height="${size}" alt="${PEOPLE[id].name}">`;
-  const say = (id, html) => `<div class="vq-say">${face(id)}<div class="vq-bubble"><div class="vq-name">${PEOPLE[id].name} <span>${PEOPLE[id].role}</span></div><p>${html}</p></div></div>`;
+  const say = (id, t) => { const a = audioOf(t); return `<div class="vq-say${a ? ' vq-voiced' : ''}"${a ? ` data-audio="${a}"` : ''}>${face(id)}<div class="vq-bubble"><div class="vq-name">${PEOPLE[id].name} <span>${PEOPLE[id].role}</span>${a ? '<button class="vq-play" aria-label="Play this line" title="Play this line">▶</button>' : ''}</div><p>${val(t)}</p></div></div>`; };
   const banner = (scene, kicker, title) => `<div class="vq-banner" style="background-image:url('${IMG(SCENES[scene].img)}')"><div class="vq-banner-in"><span>${kicker}</span><strong>${title}</strong><em>${SCENES[scene].place}</em></div></div>`;
   const LAYERS = ['know', 'analyze', 'judge', 'transfer'];
   const LAYER_NAMES = { know: 'Know', analyze: 'Analyze', judge: 'Judge', transfer: 'Transfer' };
@@ -716,11 +1074,12 @@
   const levelScore = (n) => {
     const s = S.levels[n]; if (!s) return 0;
     const frac = (arr, max) => (max ? arr.reduce((a, b) => a + b, 0) / max : 0);
-    const def = LEVELS[n - 1];
+    const def = LEVELS[n - 1]; if (def.hearing) return 0;
     return Math.round(2 * frac(s.know, def.know.length) + 3 * frac(s.analyze, analyzeMax(def)) + 3 * frac(s.judge, 2 * def.judge.length) + 2 * frac(s.transfer, def.transfer.length));
   };
   const analyzeMax = (def) => (def.analyze[0].type === 'clinic' ? 3 : def.analyze.length);
-  const rank = () => { const d = LEVELS.filter((l) => S.levels[l.n] && S.levels[l.n].done).length; return d >= 9 ? 'Lead psychometrician' : d >= 6 ? 'Senior psychometrician' : d >= 3 ? 'Psychometrician' : 'Junior psychometrician'; };
+  const doneCount = () => LEVELS.filter((l) => !l.hearing && S.levels[l.n] && S.levels[l.n].done).length;
+  const rank = () => { const d = doneCount(); return d >= 9 ? 'Lead psychometrician' : d >= 6 ? 'Senior psychometrician' : d >= 3 ? 'Psychometrician' : 'Junior psychometrician'; };
 
   function argumentMap(compact) {
     const claimCard = S.cards.find((c) => c.inf === 'claim');
@@ -750,11 +1109,11 @@
         <p class="vq-small">Your progress is saved in this browser only. Nothing is sent anywhere, and nothing is graded.</p></div>`;
       host.innerHTML = h; return;
     }
-    h += `<div class="vq-status"><span>${esc(S.name || 'You')} · <strong>${rank()}</strong></span><span>${LEVELS.filter((l) => S.levels[l.n] && S.levels[l.n].done).length} of 10 levels done</span></div>`;
+    h += `<div class="vq-status"><span>${esc(S.name || 'You')} · <strong>${rank()}</strong></span><span>${doneCount()} of 10 levels done${S.verdict ? ' · Hearing: ' + S.verdict : ''}</span></div>`;
     h += '<div class="vq-levels">';
     LEVELS.forEach((l) => {
       const s = S.levels[l.n], open = unlocked(l.n), done = s && s.done;
-      h += `<button class="vq-lvl${done ? ' done' : ''}" data-level="${l.n}"${open ? '' : ' disabled'} style="background-image:url('${IMG(SCENES[l.scene].img)}')"><span class="vq-lvl-in"><span class="vq-lvl-n">Level ${l.n} · Lecture ${l.lecture}</span><strong>${l.title}</strong><span class="vq-lvl-s">${done ? '✓ Done · ' + levelScore(l.n) + ' / 10' : open ? (s && s.stage !== 'intro' ? 'Continue' : 'Start') : '🔒 Finish the level before'}</span></span></button>`;
+      h += `<button class="vq-lvl${done ? ' done' : ''}" data-level="${l.n}"${open ? '' : ' disabled'} style="background-image:url('${IMG(SCENES[l.scene].img)}')"><span class="vq-lvl-in"><span class="vq-lvl-n">${l.hearing ? 'Final · All lectures' : `Level ${l.n} · Lecture ${l.lecture}`}</span><strong>${l.title}</strong><span class="vq-lvl-s">${done ? (l.hearing ? '✓ ' + (S.verdict || 'Done') : '✓ Done · ' + levelScore(l.n) + ' / 10') : open ? (s && s.stage !== 'intro' ? 'Continue' : 'Start') : '🔒 Finish the level before'}</span></span></button>`;
     });
     LATER.forEach(([n, t, lec]) => { h += `<div class="vq-lvl later"><span class="vq-lvl-in"><span class="vq-lvl-n">${n === 'H' ? 'Final' : 'Level ' + n} · Lecture ${lec}</span><strong>${t}</strong><span class="vq-lvl-s">Coming later this term</span></span></div>`; });
     h += '</div>';
@@ -766,9 +1125,9 @@
 
   function levelHead(def, layer) {
     const s = lv(def.n);
-    const order = ['intro', ...LAYERS], at = s.stage === 'summary' ? 99 : order.indexOf(s.stage);
-    const steps = order.map((k, i) => `<span class="${i === at ? 'on' : i < at ? 'past' : ''}">${k === 'intro' ? 'Brief' : LAYER_NAMES[k]}</span>`).join('');
-    return `<div class="vq-top"><button class="vq-back" id="vq-home">← All levels</button><div class="vq-steps">${steps}</div></div>` + banner(def.scene, `Level ${def.n} · Lecture ${def.lecture}${layer ? ' · ' + layer : ''}`, def.title);
+    const order = def.hearing ? ['intro', 'judge'] : ['intro', ...LAYERS], at = s.stage === 'summary' ? 99 : order.indexOf(s.stage);
+    const steps = order.map((k, i) => `<span class="${i === at ? 'on' : i < at ? 'past' : ''}">${k === 'intro' ? 'Brief' : def.hearing ? 'Questions' : LAYER_NAMES[k]}</span>`).join('');
+    return `<div class="vq-top"><button class="vq-back" id="vq-home">← All levels</button><div class="vq-steps">${steps}</div></div>` + banner(def.scene, `${def.hearing ? 'Final · All lectures' : `Level ${def.n} · Lecture ${def.lecture}`}${layer ? ' · ' + layer : ''}`, def.title);
   }
 
   function levelScreen(keepScroll) {
@@ -779,7 +1138,7 @@
       return;
     }
     if (s.stage === 'intro') {
-      host.innerHTML = levelHead(def, '') + def.intro.map(([who, t]) => say(who, typeof t === 'function' ? t() : t)).join('') + `<div class="vq-next"><button class="btn btn-primary" id="vq-go">Begin: Know</button></div>`;
+      host.innerHTML = levelHead(def, '') + playAll() + def.intro.map(([who, t]) => say(who, t)).join('') + `<div class="vq-next"><button class="btn btn-primary" id="vq-go">${def.hearing ? 'Face the panel' : 'Begin: Know'}</button></div>`;
     } else if (s.stage === 'know' || s.stage === 'transfer') quizScreen(def, s.stage);
     else if (s.stage === 'analyze') analyzeScreen(def);
     else if (s.stage === 'judge') judgeScreen(def);
@@ -868,24 +1227,44 @@
 
   function judgeScreen(def) {
     const s = lv(def.n), d = def.judge[s.i];
-    let h = levelHead(def, 'Judge') + `<div class="vq-layer"><div class="vq-layer-h"><strong>Judge</strong> · Decision ${s.i + 1} of ${def.judge.length}<span>There is rarely one perfect answer. Choose what you can defend.</span></div>`;
+    const head = def.hearing ? `<strong>The hearing</strong> · Question ${s.i + 1} of ${def.judge.length}<span>Defend, qualify or withdraw. Honesty about gaps counts.</span>` : `<strong>Judge</strong> · Decision ${s.i + 1} of ${def.judge.length}<span>There is rarely one perfect answer. Choose what you can defend.</span>`;
+    let h = levelHead(def, def.hearing ? 'Questions' : 'Judge') + `<div class="vq-layer"><div class="vq-layer-h">${head}</div>`;
     h += say(d.who, d.prompt) + '<div class="vq-choices">';
     d.choices.forEach((c, k) => { const cls = local.pick == null ? '' : k === local.pick ? ' chosen' : ' dim'; h += `<button class="vq-choice${cls}" data-judge="${k}"${local.pick != null ? ' disabled' : ''}>${esc(c.label)}</button>`; });
     h += '</div>';
     if (local.pick != null) {
       const c = d.choices[local.pick];
-      h += say(c.react[0], c.react[1]) + `<div class="vq-why j${c.pts}"><strong>${['Weak call', 'Defensible', 'Strong call'][c.pts]}.</strong> ${c.why}</div><div class="vq-next"><button class="btn btn-primary" id="vq-jnext">${s.i + 1 < def.judge.length ? 'Next decision' : 'On to Transfer'}</button></div>`;
+      h += say(c.react[0], c.react[1]) + `<div class="vq-why j${c.pts}"><strong>${['Weak call', 'Defensible', 'Strong call'][c.pts]}.</strong> ${c.why}</div><div class="vq-next"><button class="btn btn-primary" id="vq-jnext">${s.i + 1 < def.judge.length ? (def.hearing ? 'Next question' : 'Next decision') : def.hearing ? 'Hear the verdict' : 'On to Transfer'}</button></div>`;
     }
     host.innerHTML = h + '</div>';
   }
 
+  const DEBRIEF = ['Excellent work. The panel will like what you added to the argument.', 'Solid work. Look at the amber cards: Those are the questions the panel will ask.', 'A rough day, but that’s what pilots are for. Replay the level any time to strengthen the argument.'];
+  const VERDICT_LINE = {
+    'Approved': 'The argument is complete and honest. The screener may be used as described in the claim.',
+    'Approved with conditions': 'The screener may be used, on the conditions below. We will review the new evidence in one year.',
+    'Sent back for more evidence': 'Your answers did not convince us that the gaps are understood and handled. Collect the missing evidence and come back to us.',
+  };
+  const CLOSING = () => `${S.name ? esc(S.name) + ', that' : 'That'} was the whole course in one argument: Scoring, generalization, extrapolation and decision, each with its evidence. Whatever the verdict, you now know where every number comes from and what it can and can’t support.`;
+  function hearingSummary(def) {
+    const v = verdictOf() || { verdict: 'No questions', pts: 0, max: 0, conds: [] };
+    const tone = v.verdict === 'Approved' ? 'ok' : v.verdict === 'Approved with conditions' ? 'j1' : 'no';
+    let h = levelHead(def, 'Verdict') + `<div class="vq-layer"><div class="vq-verdict ${tone}"><span>The panel’s verdict</span><strong>${v.verdict}</strong><em>${v.pts} of ${v.max} points in the hearing</em></div>`;
+    h += playAll() + say('chair', VERDICT_LINE[v.verdict] || VERDICT_LINE['Sent back for more evidence']);
+    if (v.conds.length) h += `<div class="vq-sec">Conditions of approval</div><ul class="vq-conds">${v.conds.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`;
+    h += say('rahman', CLOSING);
+    h += `<div class="vq-sec">Your final argument</div>${argumentMap(true)}<div class="vq-next"><button class="btn btn-outline-secondary" id="vq-replay">Face the panel again</button> <button class="btn btn-primary" id="vq-home">Back to all levels</button></div>`;
+    host.innerHTML = h + '</div>';
+  }
+
   function summaryScreen(def) {
+    if (def.hearing) return hearingSummary(def);
     const s = lv(def.n), sc = levelScore(def.n);
     const part = (k, max) => `${(s[k].reduce((a, b) => a + b, 0)).toFixed(k === 'analyze' ? 1 : 0).replace('.0', '')} / ${max}`;
     const next = LEVELS[def.n];
     let h = levelHead(def, 'Done') + `<div class="vq-layer"><div class="vq-score"><div><span>Level score</span><strong>${sc} / 10</strong></div><div><span>Know</span><strong>${part('know', def.know.length)}</strong></div><div><span>Analyze</span><strong>${part('analyze', analyzeMax(def))}</strong></div><div><span>Judge</span><strong>${part('judge', 2 * def.judge.length)}</strong></div><div><span>Transfer</span><strong>${s.transfer.length ? part('transfer', def.transfer.length) : 'Skipped'}</strong></div></div>`;
-    h += say('rahman', sc >= 8 ? 'Excellent work. The panel will like what you added to the argument.' : sc >= 5 ? 'Solid work. Look at the amber cards: Those are the questions the panel will ask.' : 'A rough day, but that’s what pilots are for. Replay the level any time to strengthen the argument.');
-    h += `<div class="vq-sec">The argument now</div>${argumentMap(true)}<div class="vq-next"><button class="btn btn-outline-secondary" id="vq-replay">Replay this level</button> ${next ? `<button class="btn btn-primary" data-level="${next.n}">Go to Level ${next.n}</button>` : '<button class="btn btn-primary" id="vq-home">Back to all levels</button>'}</div>`;
+    h += playAll() + say('rahman', DEBRIEF[sc >= 8 ? 0 : sc >= 5 ? 1 : 2]);
+    h += `<div class="vq-sec">The argument now</div>${argumentMap(true)}<div class="vq-next"><button class="btn btn-outline-secondary" id="vq-replay">Replay this level</button> ${next ? `<button class="btn btn-primary" data-level="${next.n}">${next.hearing ? 'Go to the hearing' : 'Go to Level ' + next.n}</button>` : '<button class="btn btn-primary" id="vq-home">Back to all levels</button>'}</div>`;
     host.innerHTML = h + '</div>';
   }
 
@@ -895,12 +1274,16 @@
   function finishLevel(def) {
     const s = lv(def.n);
     S.cards = S.cards.filter((c) => c.level !== def.n).concat(def.cards().map((c) => ({ ...c, level: def.n })));
-    s.done = true; s.stage = 'summary'; s.i = 0; save();
+    s.done = true; s.stage = 'summary'; s.i = 0;
+    if (def.hearing) { const v = verdictOf(); S.verdict = v && v.verdict; }
+    save();
   }
   function advance(def) {
     const s = lv(def.n);
     const order = ['intro', ...LAYERS];
-    const nextStage = order[order.indexOf(s.stage) + 1];
+    let at = order.indexOf(s.stage) + 1;
+    while (order[at] && !def[order[at]].length) at++;
+    const nextStage = order[at];
     local = {};
     if (!nextStage) { finishLevel(def); } else { s.stage = nextStage; s.i = 0; save(); }
     levelScreen();
@@ -916,8 +1299,10 @@
     const def = LEVELS[n - 1];
     S.levels[n] = { stage: 'intro', i: 0, know: [], analyze: [], judge: [], transfer: [], done: false };
     if (n === 3) S.screen = { rev: SENT_REVERSE.slice(), kept: Array(J).fill(true) };
+    else if (!def.hearing) def.judge.forEach((d) => (d.choices || []).forEach((c) => (c.drop || []).forEach((j) => { S.screen.kept[j] = true; })));
     S.cards = S.cards.filter((c) => c.level !== n);
-    def.judge.forEach((d) => { delete S.choices[d.key]; });
+    if (!def.hearing) def.judge.forEach((d) => { delete S.choices[d.key]; });
+    delete S.verdict;
     // a replay also clears later levels that depend on this one
     for (let m = n + 1; m <= LEVELS.length; m++) { delete S.levels[m]; S.cards = S.cards.filter((c) => c.level !== m); }
     save(); startLevel(n);
@@ -926,6 +1311,9 @@
   host.addEventListener('click', (e) => {
     const b = e.target.closest('button, tr.vq-row');
     if (!b) return;
+    if (b.classList.contains('vq-play')) { const box = b.closest('.vq-say'); if (box.classList.contains('vq-speaking')) stopAudio(); else playBoxes([box]); return; }
+    if (b.classList.contains('vq-playall')) { if (player.el) { stopAudio(); return; } playBoxes([...host.querySelectorAll('.vq-say.vq-voiced')]); b.textContent = '■ Stop'; return; }
+    stopAudio();
     if (b.id !== 'vq-reset') local.armed = false;
     if (b.id === 'vq-begin') { S.name = (host.querySelector('#vq-name').value || '').trim(); S.started = true; save(); startLevel(1); return; }
     if (b.id === 'vq-home') { view = { screen: 'home' }; local = {}; home(); host.scrollIntoView({ block: 'start' }); return; }
@@ -982,6 +1370,10 @@
   });
   host.addEventListener('change', (e) => {
     if (e.target.id === 'vq-citem') { local.citem = +e.target.value; levelScreen(true); }
+    if (e.target.id === 'vq-cut') { local.cut = +e.target.value; levelScreen(true); }
+  });
+  host.addEventListener('input', (e) => {
+    if (e.target.id === 'vq-cut') { const o = host.querySelector('#vq-cutv'); if (o) o.textContent = e.target.value; }
   });
   host.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.id === 'vq-num') host.querySelector('#vq-check').click();
