@@ -532,3 +532,13 @@ table { font-size: .95rem; }
 .vq-play:hover { background: #EEF7F5; }
 .vq-say.vq-speaking .vq-bubble { box-shadow: 0 0 0 2px #2E9E8F; }
 .vq-say.vq-speaking .vq-play { background: #2E9E8F; color: #fff; border-color: #2E9E8F; }
+.rb-lockwrap { position: relative; }
+.rb-locked { filter: grayscale(1); opacity: .35; pointer-events: none; user-select: none; }
+.rb-lock { position: absolute; inset: 0; margin: auto; max-width: 420px; height: fit-content; background: #fff; border: 1px solid #C9CED6; border-radius: .75rem; padding: 20px 22px; text-align: center; box-shadow: 0 8px 28px rgba(16, 34, 66, .18); }
+.rb-lock-icon { font-size: 1.8rem; }
+.rb-lock strong { display: block; font-size: 1.15rem; margin: 4px 0 6px; }
+.rb-lock p { color: #5B6B7F; margin-bottom: 12px; }
+.rb-lock label { display: block; font-size: .85rem; color: #5B6B7F; margin-bottom: 4px; }
+.rb-lock form span { display: flex; gap: 8px; justify-content: center; }
+.rb-lock input { border: 1px solid #C9CED6; border-radius: .4rem; padding: 4px 8px; width: 170px; }
+.rb-lock .rb-lock-msg { color: #C0302B; margin: 10px 0 0; }
