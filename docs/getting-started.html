@@ -357,11 +357,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>You will do most of the analyses in two mirtverse apps. They run on your own computer, don’t send your data anywhere and don’t use AI.</p>
 <p><strong><code>launch_ctt()</code></strong> walks you through a classical analysis in nine steps: Your data, Explore, Correlations, Item analysis, Reliability, Split-half, Validity, Fairness and Wrap up. Every step explains the idea, says what your result means, and shows the R code. At the end, download a report and an R script, or continue in the IRT workbench with the same items.</p>
 <p><strong><code>launch_workbench()</code></strong> fits IRT models with clicks: It compares models, explains the results in plain language, draws item and test plots, scores people, checks DIF and runs standard setting.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mirtverse)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">launch_ctt</span>()          <span class="co"># classical test theory</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">launch_workbench</span>()    <span class="co"># item response theory</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="a-quick-tour-of-the-ctt-app" class="level3">
 <h3 class="anchored" data-anchor-id="a-quick-tour-of-the-ctt-app">A quick tour of the CTT app</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mirtverse)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">launch_ctt</span>()          <span class="co"># classical test theory</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <video class="app-video" controls="" muted="" playsinline="" preload="metadata" poster="figures/apps/ctt-poster.jpg">
 <source src="figures/apps/ctt.mp4" type="video/mp4">
 </video>
@@ -406,6 +405,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="a-quick-tour-of-the-irt-workbench" class="level3">
 <h3 class="anchored" data-anchor-id="a-quick-tour-of-the-irt-workbench">A quick tour of the IRT workbench</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mirtverse)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">launch_workbench</span>()    <span class="co"># item response theory</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <video class="app-video" controls="" muted="" playsinline="" preload="metadata" poster="figures/apps/wb-poster.jpg">
 <source src="figures/apps/wb.mp4" type="video/mp4">
 </video>
@@ -455,8 +456,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>You will mostly click in the apps, and each app shows the R code it ran. These are the few things worth knowing to run that code yourself.</p>
 <p><strong>Scripts.</strong> Open a new script with <em>File &gt; New File &gt; R Script</em>. Run the current line with Ctrl+Enter (Cmd+Enter on a Mac). Save scripts so you can rerun an analysis later.</p>
 <p><strong>Objects.</strong> <code>&lt;-</code> stores a result under a name:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">9</span>, <span class="dv">18</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(scores)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">9</span>, <span class="dv">18</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(scores)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Packages.</strong> Install a package once with <code>install.packages("name")</code>, then load it in every session with <code>library(name)</code>.</p>
 <p><strong>Projects.</strong> Use <em>File &gt; New Project</em> to keep a course folder together. RStudio then reads and saves files in that folder, so you don’t need <code>setwd()</code>.</p>
 </section>

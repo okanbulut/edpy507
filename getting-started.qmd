@@ -50,13 +50,12 @@ You will do most of the analyses in two mirtverse apps. They run on your own com
 
 **`launch_workbench()`** fits IRT models with clicks: It compares models, explains the results in plain language, draws item and test plots, scores people, checks DIF and runs standard setting.
 
+### A quick tour of the CTT app
+
 ```r
 library(mirtverse)
 launch_ctt()          # classical test theory
-launch_workbench()    # item response theory
 ```
-
-### A quick tour of the CTT app
 
 <video class="app-video" controls muted playsinline preload="metadata" poster="figures/apps/ctt-poster.jpg">
   <source src="figures/apps/ctt.mp4" type="video/mp4">
@@ -73,6 +72,11 @@ launch_workbench()    # item response theory
 :::
 
 ### A quick tour of the IRT workbench
+
+```r
+library(mirtverse)
+launch_workbench()    # item response theory
+```
 
 <video class="app-video" controls muted playsinline preload="metadata" poster="figures/apps/wb-poster.jpg">
   <source src="figures/apps/wb.mp4" type="video/mp4">

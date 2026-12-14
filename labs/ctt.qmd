@@ -98,7 +98,7 @@ rel
 interpret(rel)
 ```
 
-The standard error of measurement turns reliability into score points. A person with a total of 80 most likely has a true score in this band:
+The standard error of measurement turns reliability into score points. A person with a total of 80 most likely has a true score in this band (95% confidence interval):
 
 ```{r}
 score_band(rel, 80)
