@@ -29,6 +29,13 @@ title: "1. Introduction to Measurement Theory"
 - The textbook chapters for this week are listed on Canvas.
 - [Book chapter 1: Measurement, scoring and classical item analysis](https://www.okanbulut.com/mirtverse/book/measurement.html)
 
+## Optional: Statistics refresher
+
+Has it been a while since your last statistics course? This short handout brings back the symbols that this course uses, with exercises to try. It is optional and not graded.
+
+- [Statistics refresher (PDF)](../resources/statistics-refresher.pdf): Handout and 13 exercises
+- [Answers (PDF)](../resources/statistics-refresher-answers.pdf): Worked solutions, for after you try the exercises
+
 ## Lab
 
 Install R, RStudio and mirtverse, then run the setup check on the [Start here](../getting-started.qmd) page. Open the CTT app with `launch_ctt()` and click through the welcome page and the example data.
