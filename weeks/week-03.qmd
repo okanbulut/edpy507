@@ -19,6 +19,11 @@ title: "3. Scaling Using CTT; Item Analysis"
 - Criterion-related validity, the correction for attenuation and the item validity index
 - Raw scores, norms and derived scores (percentiles, z, T and stanines)
 
+## Slides
+
+- [Lecture 3 slides](../slides/lecture-03.html): Use the arrow keys, or scroll on a phone. Some figures are interactive.
+- [PDF version](../slides/lecture-03.pdf) for printing and notes
+
 ## Readings
 
 - The textbook chapters for this week are listed on Canvas.
