@@ -19,6 +19,11 @@ title: "2. Classical Test Theory"
 - Split-half reliability and the Spearman-Brown formula
 - The standard error of measurement and score bands
 
+## Slides
+
+- [Lecture 2 slides](../slides/lecture-02.html): Use the arrow keys, or scroll on a phone. Some figures are interactive.
+- [PDF version](../slides/lecture-02.pdf) for printing and notes
+
 ## Readings
 
 - The textbook chapters for this week are listed on Canvas.
