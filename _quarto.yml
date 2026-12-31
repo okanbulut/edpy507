@@ -11,6 +11,7 @@ project:
     - "resources/**"
     - "figures/apps/**"
     - "assets/**"
+    - "slides/**"
 
 execute:
   freeze: auto

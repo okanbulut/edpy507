@@ -256,7 +256,7 @@
     "href": "schedule.html#week-by-week",
     "title": "Schedule",
     "section": "Week by week",
-    "text": "Week by week\n\n\n\nDate\nLecture\nDue\n\n\n\n\nJanuary 6\n1. Introduction to Measurement Theory\n\n\n\nJanuary 13\n2. Classical Test Theory\n\n\n\nJanuary 20\n3. Scaling Using CTT; Item Analysis\n\n\n\nJanuary 27\nNo lecture\nCTT Quiz (25%)\n\n\nFebruary 3\n4. Item Response Theory\n\n\n\nFebruary 10\n5. Scaling Using IRT; Item Analysis, Part I\n\n\n\nFebruary 17\nNo class\nReading Week\n\n\nFebruary 24\n6. Scaling Using IRT; Item Analysis, Part II\n\n\n\nMarch 3\n7. Item and Test Development (pre-recorded)\nAssignment I (10%)\n\n\nMarch 10\nNo lecture\nIRT Quiz (25%)\n\n\nMarch 17\n8. Test Fairness, DIF and Bias\n\n\n\nMarch 24\n9. Modern Test Administration\n\n\n\nMarch 31\n10. Standard Setting\nAssignment II (10%)\n\n\nApril 7\nNo lecture\nCumulative Quiz (30%)\n\n\n\nAll three quizzes are open-book and open-notes. They are held in person in ED 176 during class time and completed on Canvas, so bring your own fully charged laptop. Assignments are either completed individually or in groups of up to three."
+    "text": "Week by week\n\n\n\nDate\nLecture\nDue\n\n\n\n\nJanuary 6\n1. Introduction to Measurement TheorySlides: View, PDF\n\n\n\nJanuary 13\n2. Classical Test Theory\n\n\n\nJanuary 20\n3. Scaling Using CTT; Item Analysis\n\n\n\nJanuary 27\nNo lecture\nCTT Quiz (25%)\n\n\nFebruary 3\n4. Item Response Theory\n\n\n\nFebruary 10\n5. Scaling Using IRT; Item Analysis, Part I\n\n\n\nFebruary 17\nNo class\nReading Week\n\n\nFebruary 24\n6. Scaling Using IRT; Item Analysis, Part II\n\n\n\nMarch 3\n7. Item and Test Development (pre-recorded)\nAssignment I (10%)\n\n\nMarch 10\nNo lecture\nIRT Quiz (25%)\n\n\nMarch 17\n8. Test Fairness, DIF and Bias\n\n\n\nMarch 24\n9. Modern Test Administration\n\n\n\nMarch 31\n10. Standard Setting\nAssignment II (10%)\n\n\nApril 7\nNo lecture\nCumulative Quiz (30%)\n\n\n\nAll three quizzes are open-book and open-notes. They are held in person in ED 176 during class time and completed on Canvas, so bring your own fully charged laptop. Assignments are either completed individually or in groups of up to three."
   },
   {
     "objectID": "schedule.html#activities",
@@ -480,7 +480,7 @@
     "href": "index.html#how-this-site-works",
     "title": "EDPY 507: Measurement Theory I",
     "section": "How this site works",
-    "text": "How this site works\n\nSchedule lists every week with its lecture, readings and due dates.\nEach lecture page has the big idea, the topics, the readings, a hands-on lab and a short “Try this” exercise.\nThe Labs walk through complete analyses with mirtverse, an R package that adds point-and-click apps, plain-language interpretations and ready-made plots to the mirt package.\nStart here helps you install R, RStudio and mirtverse before the first class.\n\nLecture slides, readings and grades are on Canvas."
+    "text": "How this site works\n\nSchedule lists every week with its lecture, readings and due dates.\nEach lecture page has the big idea, the topics, the readings, a hands-on lab and a short “Try this” exercise.\nThe Labs walk through complete analyses with mirtverse, an R package that adds point-and-click apps, plain-language interpretations and ready-made plots to the mirt package.\nStart here helps you install R, RStudio and mirtverse before the first class.\n\nLecture slides are added to the schedule through the term. Readings and grades are on Canvas."
   },
   {
     "objectID": "index.html#instructor",
@@ -964,5 +964,12 @@
     "title": "9. Modern Test Administration",
     "section": "Check yourself",
     "text": "Check yourself\nPick an answer to see whether you are right. Nothing is recorded.\n\n1. A CAT usually picks the next item that:\n\nIs the hardest left\nWas used least often\nGives the most information at the current θ estimate, within the constraints\nComes next in the booklet\n\n\nInformation is highest for items near the person’s estimated level, subject to content and exposure rules.\n\n\n\n2. Exposure control in adaptive testing aims to:\n\nMake tests longer\nStop the same items from being overused and leaked\nRaise reliability\nRemove DIF\n\n\nWithout it, the most informative items would appear for almost everyone.\n\n\n\n3. Multistage testing differs from item-level CAT because it:\n\nDoesn’t use IRT\nRoutes people between preassembled modules\nGives everyone the same items\nHas no scoring\n\n\nModules can be reviewed by experts before use, and test takers can often revise answers within a module.\n\n\n\n\n\n\n\n\nThe validity question this week: Do delivery and scoring choices change what the scores mean?"
+  },
+  {
+    "objectID": "weeks/week-01.html#slides",
+    "href": "weeks/week-01.html#slides",
+    "title": "1. Introduction to Measurement Theory",
+    "section": "Slides",
+    "text": "Slides\n\nLecture 1 slides: Use the arrow keys, or scroll on a phone. Some figures are interactive.\nPDF version for printing and notes"
   }
 ]
