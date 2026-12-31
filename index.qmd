@@ -34,7 +34,7 @@ After this course, you should be able to:
 - The [Labs](labs/index.qmd) walk through complete analyses with [mirtverse](https://www.okanbulut.com/mirtverse/), an R package that adds point-and-click apps, plain-language interpretations and ready-made plots to the mirt package.
 - [Start here](getting-started.qmd) helps you install R, RStudio and mirtverse before the first class.
 
-Lecture slides, readings and grades are on Canvas.
+Lecture slides are added to the [schedule](schedule.qmd) through the term. Readings and grades are on Canvas.
 
 ## Instructor
 

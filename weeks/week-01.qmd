@@ -19,6 +19,11 @@ title: "1. Introduction to Measurement Theory"
 - Two test theories, one goal: A first look at CTT and IRT
 - Setting up R, RStudio and mirtverse
 
+## Slides
+
+- [Lecture 1 slides](../slides/lecture-01.html): Use the arrow keys, or scroll on a phone. Some figures are interactive.
+- [PDF version](../slides/lecture-01.pdf) for printing and notes
+
 ## Readings
 
 - The textbook chapters for this week are listed on Canvas.
