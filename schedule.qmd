@@ -49,7 +49,7 @@ The course follows one question from start to finish: **Can we trust these score
 | Date | Lecture | Due |
 |---|---|---|
 | January 6 | [1. Introduction to Measurement Theory](weeks/week-01.qmd)<br>Slides: [View](slides/lecture-01.html), [PDF](slides/lecture-01.pdf) |  |
-| January 13 | [2. Classical Test Theory](weeks/week-02.qmd) |  |
+| January 13 | [2. Classical Test Theory](weeks/week-02.qmd)<br>Slides: [View](slides/lecture-02.html), [PDF](slides/lecture-02.pdf) |  |
 | January 20 | [3. Scaling Using CTT; Item Analysis](weeks/week-03.qmd) |  |
 | January 27 | *No lecture* | CTT Quiz (25%) |
 | February 3 | [4. Item Response Theory](weeks/week-04.qmd) |  |
