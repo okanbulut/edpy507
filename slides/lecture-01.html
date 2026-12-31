@@ -1677,7 +1677,7 @@ margin-right: 0; }
 <div class="eq" id="eq"></div>
 <svg id="cvr" viewbox="0 0 560 130" width="600" height="139" style="margin:26px 0 20px" role="img" aria-label="Number line from minus 1 to 1 showing the CVR and the minimum needed"></svg>
 <p class="vrd" id="keep" style="font-size:34px"></p>
-<p class="sm" style="margin-top:20px">CVR runs from −1 to 1. For the whole instrument, average the CVR across all items.</p><p class="src">Lawshe (1975). Minimum values from Ayre &amp; Scally (2014).</p>
+<p class="sm" style="margin-top:20px">CVR is not the percentage. It runs from −1 to 1, and it is 0 when half of the experts agree. For the whole instrument, average the CVR across all items.</p><p class="src">Lawshe (1975). Minimum values from Ayre &amp; Scally (2014).</p>
 </div></div>
 <i class="fragment step"></i>
 </section>
@@ -1685,7 +1685,7 @@ margin-right: 0; }
 <h2>How many experts must agree?</h2>
 <p>To keep an item, its CVR should reach the critical value for the size of the panel.</p>
 <svg id="cvrmin" viewbox="0 0 1136 410" width="1094" height="395" role="img" aria-label="For panels of 5 to 25 experts, the minimum number who must rate an item essential and the critical CVR. For 10 experts, 9 must agree and the critical CVR is .80"></svg>
-<p style="margin-top:8px">Blue dots: experts who must say “essential.” Under each panel size is the critical CVR. With 10 experts, 9 must agree. <span class="src">Ayre &amp; Scally (<a href="https://doi.org/10.1177/0748175613513808">2014</a>)</span></p>
+<p style="margin-top:8px">Blue dots: experts who must say “essential.” Under each panel size is the critical CVR. With 10 experts, 9 must agree (90%), which gives a CVR of .80. <span class="src">Ayre &amp; Scally (<a href="https://doi.org/10.1177/0748175613513808">2014</a>)</span></p>
 
 </section>
 <section id="content-validity-index" class="slide level2">
@@ -3213,11 +3213,11 @@ window.QuartoSupport = function () {
       const m=S('path',{d:'M0 76 l-12 -20 h24 z',fill:'#F4A63A',stroke:'#14284B','stroke-width':1.5},h);m.style.transition='transform .5s';
       const seat='<svg viewBox="0 0 76 84"><circle cx="38" cy="24" r="17"/><path d="M8 82c0-22 12-34 30-34s30 12 30 34z"/></svg>';
       function render(){box.innerHTML='';for(let i=0;i<N;i++){const b=document.createElement('button');b.className='seat'+(on.has(i)?' on':'');b.innerHTML=seat;b.setAttribute('aria-pressed',on.has(i));b.setAttribute('aria-label','Expert '+(i+1)+' says essential');b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);render()};box.appendChild(b)}
-        const n=[...on].filter(i=>i<N).length,v=(n-N/2)/(N/2),c=crit[N];
-        $('#npan').textContent=N;$('#count').textContent=`${n} of ${N} experts say the item is essential.`;
+        const n=[...on].filter(i=>i<N).length,v=(n-N/2)/(N/2),c=crit[N],need=Math.round(N/2*(1+c)),pc=k=>`${k} of ${N} experts (${Math.round(k/N*100)}%)`;
+        $('#npan').textContent=N;$('#count').textContent=`${pc(n)} say “essential.”`;
         $('#eq').innerHTML=`<math display="block"><mrow><mi>CVR</mi><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mi>e</mi></msub><mo>−</mo><mi>N</mi><mo>/</mo><mn>2</mn></mrow><mrow><mi>N</mi><mo>/</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>${n}</mn><mo>−</mo><mn>${N/2}</mn></mrow><mn>${N/2}</mn></mfrac><mo>=</mo><mn>${dec(v)}</mn></mrow></math>`;
-        m.style.transform=`translateX(${X(v)}px)`;zone.setAttribute('x',X(c)-(c===1?6:0));zone.setAttribute('width',X(1)-X(c)+(c===1?6:0));zt.textContent=`Keep the item: ${dec(c)} or higher`;
-        const ok=v>=c-.0006;$('#keep').innerHTML=ok?`Keep the item<span>${dec(v)} meets the minimum of ${dec(c)} for ${N} experts.</span>`:`Revise or drop the item<span>${dec(v)} is below the minimum of ${dec(c)} for ${N} experts.</span>`}
+        m.style.transform=`translateX(${X(v)}px)`;zone.setAttribute('x',X(c)-(c===1?6:0));zone.setAttribute('width',X(1)-X(c)+(c===1?6:0));zt.textContent=`Keep the item: CVR of ${dec(c)} or higher`;
+        const ok=v>=c-.0006;$('#keep').innerHTML=ok?`Keep the item<span>${pc(n)} gives a CVR of ${dec(v)}. The minimum CVR is ${dec(c)}, which takes ${pc(need)}.</span>`:`Revise or drop the item<span>${pc(n)} gives a CVR of ${dec(v)}. The minimum CVR is ${dec(c)}, which takes ${pc(need)}.</span>`}
       $('#less').onclick=()=>{N=Math.max(5,N-1);render()};$('#more').onclick=()=>{N=Math.min(15,N+1);render()};
       render();draw.set(box.closest('section'),n=>{on=new Set([...Array(8+Math.min(n,1)).keys()]);if(PRINT)on=new Set([0,1,2,3,4,5,6,7]);N=10;render()});
     }}
