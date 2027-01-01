@@ -273,13 +273,6 @@
     "text": "Review game\n\nIRT Review Board: A team quiz game to review Lectures 4 to 6. We play it together in class on February 24. After that class, it opens to everyone for practice."
   },
   {
-    "objectID": "weeks/irt-quiz.html#practice-materials",
-    "href": "weeks/irt-quiz.html#practice-materials",
-    "title": "IRT Quiz",
-    "section": "Practice materials",
-    "text": "Practice materials\nTo be posted before the quiz."
-  },
-  {
     "objectID": "weeks/ctt-quiz.html",
     "href": "weeks/ctt-quiz.html",
     "title": "CTT Quiz",
@@ -1082,6 +1075,6 @@
     "href": "weeks/irt-quiz.html#summary-sheet",
     "title": "IRT Quiz",
     "section": "Summary sheet",
-    "text": "Summary sheet\n\nIRT summary sheet (PDF): The Rasch, 1PL, 2PL and 3PL models side by side, with their assumptions, parameters and information functions"
+    "text": "Summary sheet\n\nIRT summary sheet (PDF): The Rasch, 1PL, 2PL and 3PL models side by side, with their assumptions, parameters and information functions, plus the partial credit and graded response models with figures that show how they differ"
   }
 ]
