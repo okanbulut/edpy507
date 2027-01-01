@@ -20,3 +20,8 @@ Use these materials to get ready for the quiz on classical test theory. The quiz
 
 - [Practice questions (PDF)](../resources/ctt-quiz-practice-questions.pdf): 11 questions on item analysis and the standard error of measurement
 - [Answer key (PDF)](../resources/ctt-quiz-practice-answers.pdf): The answers with short explanations, for after you try the questions
+
+## More practice
+
+- **Check yourself questions:** Each lecture page has three short questions near the end. When you find the right answer, you see why it is right. Try them for [Lecture 1](week-01.qmd#check-yourself), [Lecture 2](week-02.qmd#check-yourself) and [Lecture 3](week-03.qmd#check-yourself).
+- **[The Test Doctor](../labs/test-doctor.qmd):** In this story game about classical test theory, you fix a flawed school screener case by case. It takes about 20 minutes.
