@@ -19,3 +19,7 @@ Use these materials to get ready for the quiz on item response theory. The quiz 
 ## Review game
 
 - [IRT Review Board](../labs/review-board.qmd): A team quiz game to review Lectures 4 to 6. We play it together in class on February 24. After that class, it opens to everyone for practice.
+
+## More practice
+
+- **Check yourself questions:** Each lecture page has three short questions near the end. When you find the right answer, you see why it is right. Try them for [Lecture 4](week-04.qmd#check-yourself), [Lecture 5](week-05.qmd#check-yourself) and [Lecture 6](week-06.qmd#check-yourself).
