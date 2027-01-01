@@ -1,0 +1,21 @@
+---
+title: "IRT Quiz"
+---
+
+::: {.week-meta}
+<span>March 10</span><span>9:00 AM, ED 176</span><span class="due">Worth 25%</span>
+:::
+
+Use these materials to get ready for the quiz on item response theory. The quiz is open-book and open-notes. You complete it on Canvas during class time, so bring your own fully charged laptop.
+
+## Quiz blueprint
+
+*To be posted before the quiz.*
+
+## Review game
+
+- [IRT Review Board](../labs/review-board.qmd): A team quiz game to review Lectures 4 to 6. We play it together in class on February 24, and the questions open there.
+
+## Practice materials
+
+*To be posted before the quiz.*

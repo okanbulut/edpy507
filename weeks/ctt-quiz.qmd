@@ -1,0 +1,22 @@
+---
+title: "CTT Quiz"
+---
+
+::: {.week-meta}
+<span>January 27</span><span>9:00 AM, ED 176</span><span class="due">Worth 25%</span>
+:::
+
+Use these materials to get ready for the quiz on classical test theory. The quiz is open-book and open-notes. You complete it on Canvas during class time, so bring your own fully charged laptop.
+
+## Quiz blueprint
+
+*To be posted before the quiz.*
+
+## Formula sheet
+
+- [Formula sheet (PDF)](../resources/ctt-quiz-formula-sheet.pdf): The main formulas from Lectures 2 and 3 on one page, with what each symbol means
+
+## Practice questions
+
+- [Practice questions (PDF)](../resources/ctt-quiz-practice-questions.pdf): 11 questions on item analysis and the standard error of measurement
+- [Answer key (PDF)](../resources/ctt-quiz-practice-answers.pdf): The answers with short explanations, for after you try the questions
