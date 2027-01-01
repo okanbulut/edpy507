@@ -52,7 +52,7 @@ The course follows one question from start to finish: **Can we trust these score
 | January 13 | [2. Classical Test Theory](weeks/week-02.qmd)<br>Slides: [View](slides/lecture-02.html), [PDF](slides/lecture-02.pdf) |  |
 | January 20 | [3. Scaling Using CTT; Item Analysis](weeks/week-03.qmd)<br>Slides: [View](slides/lecture-03.html), [PDF](slides/lecture-03.pdf) |  |
 | January 27 | *No lecture* | CTT Quiz (25%) |
-| February 3 | [4. Item Response Theory](weeks/week-04.qmd) |  |
+| February 3 | [4. Item Response Theory](weeks/week-04.qmd)<br>Slides: [View](slides/lecture-04.html), [PDF](slides/lecture-04.pdf) |  |
 | February 10 | [5. Scaling Using IRT; Item Analysis, Part I](weeks/week-05.qmd) |  |
 | February 17 | *No class* | Reading Week |
 | February 24 | [6. Scaling Using IRT; Item Analysis, Part II](weeks/week-06.qmd) |  |
