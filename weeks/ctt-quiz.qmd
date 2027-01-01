@@ -14,7 +14,7 @@ Use these materials to get ready for the quiz on classical test theory. The quiz
 
 ## Formula sheet
 
-- [Formula sheet (PDF)](../resources/ctt-quiz-formula-sheet.pdf): The main formulas from Lectures 2 and 3 on one page, with what each symbol means
+- [Formula sheet (PDF)](../resources/ctt-quiz-formula-sheet.pdf): The formulas from Lectures 1 to 3 on two pages, with what each symbol means
 
 ## Practice questions
 
