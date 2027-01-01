@@ -19,6 +19,11 @@ title: "4. Item Response Theory"
 - Estimating item parameters and comparing models (AIC, BIC, likelihood-ratio tests)
 - Why CTT and IRT usually agree on which items are hard
 
+## Slides
+
+- [Lecture 4 slides](../slides/lecture-04.html): Use the arrow keys, or scroll on a phone. Some figures are interactive.
+- [PDF version](../slides/lecture-04.pdf) for printing and notes
+
 ## Readings
 
 - The textbook chapters for this week are listed on Canvas.
