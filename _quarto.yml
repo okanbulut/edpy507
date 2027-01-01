@@ -37,13 +37,16 @@ website:
           - weeks/week-01.qmd
           - weeks/week-02.qmd
           - weeks/week-03.qmd
+          - weeks/ctt-quiz.qmd
           - weeks/week-04.qmd
           - weeks/week-05.qmd
           - weeks/week-06.qmd
           - weeks/week-07.qmd
+          - weeks/irt-quiz.qmd
           - weeks/week-08.qmd
           - weeks/week-09.qmd
           - weeks/week-10.qmd
+          - weeks/cumulative-quiz.qmd
       - text: Labs
         menu:
           - labs/index.qmd
