@@ -14,7 +14,7 @@ Use these materials to get ready for the quiz on item response theory. The quiz 
 
 ## Review game
 
-- [IRT Review Board](../labs/review-board.qmd): A team quiz game to review Lectures 4 to 6. We play it together in class on February 24, and the questions open there.
+- [IRT Review Board](../labs/review-board.qmd): A team quiz game to review Lectures 4 to 6. We play it together in class on February 24. After that class, it opens to everyone for practice.
 
 ## Practice materials
 
